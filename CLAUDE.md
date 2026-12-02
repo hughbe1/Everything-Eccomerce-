@@ -1,0 +1,65 @@
+# Everything-Ecommerce — Root Index (always loaded)
+
+> **Read this first, then load ONLY the files for the funnel stage you're working on.**
+> This file is the map. It stays short on purpose: every line here costs tokens in every session.
+
+## 1. What this business is
+A portfolio of Shopify stores run with as much automation as possible, using Claude for research, content,
+customer chat, analytics and decision support. A store only gets paid-ad money **after** it passes a validation gate.
+
+| Store | Folder | One-liner | Status |
+|---|---|---|---|
+| Sleep (premium sleep products) | `stores/sleep/` | Curated premium sleep shop: own stock + dropship + affiliate | 🟡 Planning |
+| Apparel (luxury quality, fair price) | `stores/apparel/` | Premium fabrics & construction, no designer markup, no logos/dupes | 🟡 Planning |
+| New store template | `stores/_template/` | Copy this folder to start any new niche | — |
+
+Status key: 🟡 Planning · 🔵 Validating (organic/no ad spend) · 🟠 Paid test · 🟢 Scaling · 🔴 Killed
+
+## 2. Routing table — "I'm working on X → read Y"
+Load the matching file(s) only. Each folder's `CLAUDE.md` is self-contained.
+
+| If the task is about… | Read | Funnel stage |
+|---|---|---|
+| Overall strategy, budget, validation gates, what to do next | `knowledge/00-strategy/CLAUDE.md` + `ROADMAP.md` | All |
+| Finding / scoring products, niche research | `knowledge/01-product-research/CLAUDE.md` | Pre-launch |
+| Suppliers, dropshipping, holding stock, 3PL, affiliate programs | `knowledge/02-sourcing-fulfillment/CLAUDE.md` | Pre-launch / Ops |
+| Shopify setup, theme, apps, launching a new store | `knowledge/03-store-build/CLAUDE.md` | Build |
+| The AI chat assistant on the stores | `knowledge/04-ai-chatbot/CLAUDE.md` | Conversion / Support |
+| AI models, UGC, product imagery, organic TikTok/Reels | `knowledge/05-creative-content/CLAUDE.md` | Awareness |
+| Meta & TikTok paid ads, ad automation | `knowledge/06-paid-ads/CLAUDE.md` | Acquisition |
+| A/B tests (ads, pages, prices), statistics rules | `knowledge/07-experimentation/CLAUDE.md` | All |
+| KPIs, dashboards, metric definitions | `knowledge/08-analytics-dashboards/CLAUDE.md` | All |
+| Email/SMS, reviews, repeat purchase | `knowledge/09-retention/CLAUDE.md` | Retention |
+| Company setup, tax, policies, ad/health/IP compliance | `knowledge/10-legal-ops/CLAUDE.md` | Foundation |
+| Which subscriptions/tools to pay for and when | `knowledge/tools-and-subscriptions/CLAUDE.md` | Foundation |
+| A specific store | `stores/<store>/CLAUDE.md` | — |
+| Logging/looking up a test | `experiments/CLAUDE.md` | — |
+| What has worked / failed before | `learnings/LEARNINGS.md` | — |
+| Why a big decision was made | `decisions/DECISIONS.md` | — |
+
+## 3. Rules for Claude in this repo (self-learning loop)
+1. **Check history before recommending.** Before proposing a tactic, grep `learnings/LEARNINGS.md` for the stage/store tag. Proven wins beat fresh ideas; repeated losses are not retried without a new reason.
+2. **Every test gets an ID and a file.** Use `experiments/_TEMPLATE.md` → `experiments/EXP-###-short-name.md`. Register it in `experiments/REGISTRY.md`.
+3. **Every concluded test produces a learning.** Append one row to `learnings/LEARNINGS.md` (format in that file). If it's a proven win (meets confidence rules in `knowledge/07-experimentation`), also add it to the **"Proven playbook"** section of the relevant stage `CLAUDE.md`.
+4. **Every big decision gets logged** in `decisions/DECISIONS.md` (what, why, alternatives, date, revisit-when).
+5. **No jargon dumps.** Files hold: decisions, rules, checklists, numbers with dates and sources. If it isn't actionable, it doesn't go in.
+6. **Date and source every number.** Prices and platform rules change. Format: `$39/mo (vendor site, checked 2026-12-02)`. Anything older than 6 months is "re-verify".
+7. **Stay in the user's lane.** Tasks in `ROADMAP.md` are small (≤45 min). When asked "what next?", give the next 1–3 unchecked tasks, not a lecture.
+8. **Compliance is non-negotiable:** no fake reviews/testimonials, AI-generated people are disclosed per platform rules, no health/medical claims on sleep products, no counterfeit/dupe/trademark use in apparel. Details: `knowledge/10-legal-ops/CLAUDE.md`.
+
+## 4. Repo layout
+```
+CLAUDE.md                ← you are here (index + rules)
+ROADMAP.md               ← the master to-do list, broken into small wins
+knowledge/NN-stage/      ← one CLAUDE.md per funnel stage: rules, playbooks, proven wins
+stores/<name>/           ← per-store brief, product list, store-specific learnings
+experiments/             ← one file per test + REGISTRY.md
+learnings/LEARNINGS.md   ← the win/loss ledger (the "memory" of what works)
+decisions/DECISIONS.md   ← decision log
+.claude/skills/          ← repeatable procedures Claude runs on request (score a product, log a test, weekly review)
+```
+
+## 5. Open questions for the owner (answer these early — they change a lot)
+- **Launch market/country** (UK, US, EU?) → affects tax/VAT, shipping, ad rules, currency. Logged as ROADMAP task P0-03.
+- **Business entity** already set up? → P0-04.
+- **Weekly hours available** → sets roadmap pace.
