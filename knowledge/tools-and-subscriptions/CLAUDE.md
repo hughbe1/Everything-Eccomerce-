@@ -17,6 +17,9 @@
 Sources: [Anthropic help: Claude Code with Pro/Max](https://support.claude.com/en/articles/11049741), third-party plan comparisons (dev.to, superblocks.com) — limits change often; check claude.com/pricing.
 
 ## 2. Full stack by phase (≈ monthly cost)
+> Most vendors bill UK customers in GBP or USD; USD figures below are vendor list prices. One-off UK setup costs:
+> Companies House £100, ICO fee ~£52/yr, domain ~£10–15/yr, optional UK IPO trademark ~£170+ per class.
+> SEO tools: owner may already have Semrush/Ahrefs; if not, start with free GSC + free tiers, buy only once SEO is a weekly task.
 ### Phase 0–1: Foundation & Research (~$20–60/mo)
 | Tool | Purpose | Cost |
 |---|---|---|
@@ -30,7 +33,7 @@ Sources: [Anthropic help: Claude Code with Pro/Max](https://support.claude.com/e
 | Tool | Purpose | Cost |
 |---|---|---|
 | Claude Max 5x | Heavy building, content, analysis | $100 |
-| Shopify Basic (per store) | Store | ~$39 monthly / ~$29 annual (free trial first) |
+| Shopify Basic (per store) — **UK** | Store | **~£25/mo monthly or ~£19/mo annual**; Shopify Payments UK online cards ~2% + 25p on Basic (third-party gateway adds 2%) — verify at shopify.com/uk/pricing |
 | Klaviyo free / Shopify Email | Email | $0 to start |
 | Judge.me | Reviews | Free tier |
 | ONE AI video tool: Creatify (~$39) **or** HeyGen (~$29+) | UGC-style + avatar videos | $30–40 |

@@ -29,6 +29,11 @@
 
 Kill rule: fail a gate twice with different angles → mark 🔴, log the learning, move on. No emotional rescues.
 
+**Competitor-proven shortcut (D-008, proposed):** if a product is modelled on a UK competitor with the same product
+advertised **≥ 60 days** in Meta Ad Library (strong evidence of profitable demand), G1 can be cut to **2 weeks** of
+organic posting, and a **£300-capped** G2 micro-test may start from week 3. Margin rules still apply.
+All money in this file is GBP (£); treat $ thresholds above as £ at the same number for simplicity.
+
 ## 4. Unit economics (fill these in for every product — the numbers that decide everything)
 ```
 Price (inc. tax if B2C UK/EU)          P

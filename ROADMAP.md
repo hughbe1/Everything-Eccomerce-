@@ -9,16 +9,19 @@
 > - Say **"what's next?"** and Claude gives you the next 3 unticked tasks.
 > - Each phase ends with a 🎉 milestone. Celebrate it.
 
+> **🚀 Week 1 = `LAUNCH-WEEK.md`.** It pulls the essential tasks from Phases 0–3 into a 6-day UK launch plan.
+> Tasks done there get ticked here too. Pace: 20 h/week ≈ 25–30 tasks/week.
+
 ---
 
 ## PHASE 0 — Foundation (week 1) · 🎯 Accounts ready, key decisions made
 - [ ] **P0-01** ⚡🧑 Subscribe to Claude Pro ($20/mo). *(Upgrade to Max 5x at P2 — see `knowledge/tools-and-subscriptions`)*
 - [ ] **P0-02** ⚡🧑 Read root `CLAUDE.md` and `knowledge/00-strategy/CLAUDE.md` (10 min skim)
-- [ ] **P0-03** ⚡🧑 Decide launch market (UK / US / EU) → tell Claude → 🤖 updates legal + tool files
-- [ ] **P0-04** 🧑 Confirm/create business entity + business bank account
+- [x] **P0-03** ⚡🧑 Decide launch market → **UK** (2026-12-02) 🏆
+- [ ] **P0-04** 🧑 Create the UK Ltd + business bank account (LAUNCH-WEEK L1-03, L2-07)
 - [ ] **P0-05** ⚡🧑 Get a business card/virtual card used only for subscriptions & ads
 - [ ] **P0-06** 🤝 Book a 30-min call with an accountant re: VAT/sales tax + import duties (Claude preps questions)
-- [ ] **P0-07** ⚡🧑 Set weekly hours you can give + preferred work days → Claude paces the roadmap
+- [x] **P0-07** ⚡🧑 Weekly hours → **20 h/week** (2026-12-02) 🏆
 - [ ] **P0-08** 🤝 Confirm or edit budget split (`00-strategy` §5) → mark D-003 Accepted
 - [ ] **P0-09** ⚡🤝 Review the decision log (`decisions/DECISIONS.md`) → accept or change D-001…D-005
 - [ ] **P0-10** ⚡🧑 Create a Google Drive folder structure: `/Brand /Products /Creatives/{store} /Exports /Receipts`
@@ -167,7 +170,7 @@
 ### Progress tracker
 | Phase | Tasks | Done | Status |
 |---|---|---|---|
-| P0 Foundation | 10 | 0 | ⬜ |
+| P0 Foundation | 10 | 2 | 🟨 |
 | P1 Research | 14 | 0 | ⬜ |
 | P2 Build | 19 | 0 | ⬜ |
 | P3 Organic | 15 | 0 | ⬜ |

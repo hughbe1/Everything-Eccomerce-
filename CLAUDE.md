@@ -15,12 +15,23 @@ customer chat, analytics and decision support. A store only gets paid-ad money *
 
 Status key: 🟡 Planning · 🔵 Validating (organic/no ad spend) · 🟠 Paid test · 🟢 Scaling · 🔴 Killed
 
+### Owner context (confirmed 2026-12-02)
+- **Market:** United Kingdom · **Currency:** GBP (£). Vendor prices quoted in $ are labelled as such.
+- **Entity:** UK Ltd, being set up in launch week (`LAUNCH-WEEK.md`).
+- **Time:** 20 h/week. Plan ~3.5 h/day over 6 days, or the equivalent.
+- **Growth channels:** organic social + paid (Meta, TikTok) + **SEO (owner has SEO skills)**.
+- **Approach:** model UK stores that already make good revenue, **strategy not assets** (`knowledge/11-competitor-research`).
+- **Right now:** working through `LAUNCH-WEEK.md`. When asked "what's next?", use that file until it's done, then `ROADMAP.md`.
+
 ## 2. Routing table — "I'm working on X → read Y"
 Load the matching file(s) only. Each folder's `CLAUDE.md` is self-contained.
 
 | If the task is about… | Read | Funnel stage |
 |---|---|---|
+| **This week's launch tasks** | `LAUNCH-WEEK.md` | Launch |
 | Overall strategy, budget, validation gates, what to do next | `knowledge/00-strategy/CLAUDE.md` + `ROADMAP.md` | All |
+| Finding & tearing down successful competitor stores | `knowledge/11-competitor-research/CLAUDE.md` | Pre-launch / ongoing |
+| SEO, Google Merchant Center, AI-search visibility | `knowledge/12-seo/CLAUDE.md` | Acquisition (free) |
 | Finding / scoring products, niche research | `knowledge/01-product-research/CLAUDE.md` | Pre-launch |
 | Suppliers, dropshipping, holding stock, 3PL, affiliate programs | `knowledge/02-sourcing-fulfillment/CLAUDE.md` | Pre-launch / Ops |
 | Shopify setup, theme, apps, launching a new store | `knowledge/03-store-build/CLAUDE.md` | Build |
@@ -46,10 +57,12 @@ Load the matching file(s) only. Each folder's `CLAUDE.md` is self-contained.
 6. **Date and source every number.** Prices and platform rules change. Format: `$39/mo (vendor site, checked 2026-12-02)`. Anything older than 6 months is "re-verify".
 7. **Stay in the user's lane.** Tasks in `ROADMAP.md` are small (≤45 min). When asked "what next?", give the next 1–3 unchecked tasks, not a lecture.
 8. **Compliance is non-negotiable:** no fake reviews/testimonials, AI-generated people are disclosed per platform rules, no health/medical claims on sleep products, no counterfeit/dupe/trademark use in apparel. Details: `knowledge/10-legal-ops/CLAUDE.md`.
+9. **Model competitors, never copy their assets** (photos, videos, copy, branding). Details: `knowledge/11-competitor-research/CLAUDE.md`.
 
 ## 4. Repo layout
 ```
 CLAUDE.md                ← you are here (index + rules)
+LAUNCH-WEEK.md           ← day-by-day plan: company + Sleep store live in 6 days (20 h)
 ROADMAP.md               ← the master to-do list, broken into small wins
 knowledge/NN-stage/      ← one CLAUDE.md per funnel stage: rules, playbooks, proven wins
 stores/<name>/           ← per-store brief, product list, store-specific learnings
@@ -59,7 +72,6 @@ decisions/DECISIONS.md   ← decision log
 .claude/skills/          ← repeatable procedures Claude runs on request (score a product, log a test, weekly review)
 ```
 
-## 5. Open questions for the owner (answer these early — they change a lot)
-- **Launch market/country** (UK, US, EU?) → affects tax/VAT, shipping, ad rules, currency. Logged as ROADMAP task P0-03.
-- **Business entity** already set up? → P0-04.
-- **Weekly hours available** → sets roadmap pace.
+## 5. Open questions for the owner
+- VAT: voluntary registration or not? (accountant call, ROADMAP P0-06)
+- Free-returns / 30-night trial offer on own-stock items? (P2-12)
