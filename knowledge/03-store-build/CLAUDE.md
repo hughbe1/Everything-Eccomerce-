@@ -14,6 +14,21 @@ Plans (reported 2026, US; verify): Basic ~$39/mo monthly or ~$29/mo annual; Grow
 Third-party payment gateway fees 2% (Basic) if not using Shopify Payments → **use Shopify Payments**.
 Start every store on **Basic**. Upgrade only when the fee savings beat the plan difference.
 
+## 1b. Tech stack (accepted 2026-12-02, D-001). Principle: **rent the plumbing, build the brain**
+| Layer | Choice | Why / notes |
+|---|---|---|
+| Store, checkout, payments, orders, tax | Shopify Basic + Shopify Payments (UK) | Reliability, Shop Pay, native Meta/TikTok/Google channels, dropship apps |
+| Theme | Free Shopify theme (Horizon/Dawn family), styled to `stores/<store>/brand.md` | Fast. Custom sections only where tests justify them |
+| Claude ↔ store | Claude Code + Shopify AI Toolkit (Dev MCP / Admin API) | Claude creates products, collections, pages and metafields from repo files |
+| Source of truth | **This repo** (product data, copy, brand, prices) → pushed to Shopify | Avoids lock-in; migration stays possible |
+| AI shopping assistant | Small serverless backend (Cloudflare Workers or Vercel function) + Claude API (Haiku 5.5 default) + theme app embed widget | Prototype of the UX: `mockups/sleep-store/index.html`. See `04-ai-chatbot` |
+| Email/SMS | Klaviyo (free tier) | Flows in `09-retention` |
+| Reviews | Judge.me (free) | Verified buyers only |
+| Automation glue | n8n Cloud | Daily digest, alerts, content briefs |
+| Analytics | Shopify Analytics → GA4 + Looker Studio → (later) Polar/Triple Whale | `08-analytics-dashboards` |
+| Creative | Creatify or HeyGen + CapCut + own phone footage | `05-creative-content` |
+| Escape hatch | Headless Shopify (Storefront API + custom front end), or Medusa | Revisit if platform fees > ~£1,500/mo, 5+ stores, or a need Shopify can't meet |
+
 ## 2. Minimum viable premium store (launch checklist)
 - [ ] Domain bought, connected, SSL on, branded email (e.g. hello@brand.com)
 - [ ] Clean, fast theme (Shopify free "Dawn"/"Horizon"-family themes are fine to start — speed > fancy)

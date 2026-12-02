@@ -1,6 +1,6 @@
 # Store: Sleep (premium sleep products)
 
-> Load when: anything specific to the sleep store. Brand name: TBD (task P1-01). Status: 🟡 Planning
+> Load when: anything specific to the sleep store. Working brand: **Evenfall** (D-011). Status: 🟡 Planning → launching via `LAUNCH-WEEK.md`
 > Last reviewed: 2026-12-02
 
 ## 1. Positioning (draft — test angles in G1)
@@ -20,10 +20,19 @@
 | Big-ticket | Mattresses, smart beds, sleep trackers | **Affiliate only** | Too heavy/capital-intensive to stock |
 | Supplements | Magnesium, melatonin | ❌ Not at launch | Regulatory risk |
 
-**Hero bundle idea:** "Cool Sleep Kit" — silk/cooling pillowcase + eye mask + spray (high AOV, giftable, easy to film).
+**Hero bundle (D-010):** The Silk Sleep Set (pillowcase + mask + pouch + gift box). Sprays dropped: UK cosmetics rules (see `products.md`).
 
 ## 3. Seasonality
 Peaks: January (new year), Black Friday/Christmas (gifting), clock changes, summer heatwaves (cooling products).
 
-## 4. Files for this store (create as tasks reach them)
-`brand.md` (name, voice, colours) · `products.md` (scored candidate list) · `apps.md` · `learnings.md` (store-specific notes, mirrored to `learnings/LEARNINGS.md`)
+## 4. Files for this store
+| File | What |
+|---|---|
+| `brand.md` | Name shortlist, voice, visual identity, taglines |
+| `products.md` | Scored shortlist, unit economics, silk sourcing plan |
+| `competitors/landscape.md` | UK competitor map, what to model, seasonality |
+| `angles.md` | Angle bank, hooks, first scripts |
+| `../../mockups/sleep-store/index.html` | Clickable prototype (homepage, product page, assistant) |
+| `apps.md`, `learnings.md` | Create when needed |
+
+**Lead product:** The Silk Sleep Set, £59 (D-010).

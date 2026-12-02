@@ -10,22 +10,24 @@
 
 ---
 
+> **Prototype:** `mockups/sleep-store/index.html` shows the planned homepage, product page and AI assistant.
+
 ## DAY 1 — The company exists (3.5 h)
 - [ ] **L1-01** ⚡🧑 Pick a **holding company name** (e.g. "[Surname] Ventures Ltd"). One Ltd can run every store under different trading/brand names, so you never have to wait for the brand name. (15 m)
 - [ ] **L1-02** 🧑 Verify your identity with GOV.UK One Login (directors must be ID-verified) (20–30 m)
 - [ ] **L1-03** 🧑 Incorporate the Ltd online at Companies House: **£100** (digital fee from 1 Feb 2026). SIC code **47910** (retail sale via mail order or the internet). Usually approved within ~24 h. (45 m)
-- [ ] **L1-04** 🤖 *(meanwhile)* Competitor discovery: 20 UK sleep stores that look like they make good revenue, using the signals in `knowledge/11-competitor-research` §2 (P1-06)
-- [ ] **L1-05** 🤖 30 brand-name ideas for the sleep store, checked against domain (.co.uk/.com), UK IPO trademarks and @handles (P1-01)
+- [x] **L1-04** *(done 2026-12-02 → `stores/sleep/competitors/landscape.md`; browser checks in its §5)* 🤖 *(meanwhile)* Competitor discovery: 20 UK sleep stores that look like they make good revenue, using the signals in `knowledge/11-competitor-research` §2 (P1-06)
+- [x] **L1-05** *(done → `stores/sleep/brand.md`; availability checks still needed)* 🤖 30 brand-name ideas for the sleep store, checked against domain (.co.uk/.com), UK IPO trademarks and @handles (P1-01)
 - [ ] **L1-06** ⚡🧑 Shortlist 3 names (P1-02)
 - [ ] **L1-07** 🧑 Create a Google account/Workspace for the business; make a Drive folder structure (P0-10) (20 m)
 - [ ] **L1-08** ⚡🧑 Upgrade Claude to **Max 5x** (this week is heavy) (P2-01)
 
 ## DAY 2 — Model the winners & pick products (3.5 h)
 - [ ] **L2-01** 🧑 Review Claude's 20 competitors and pick **3 to model** (30 m)
-- [ ] **L2-02** 🤖 Full teardown of the 3 (template in `knowledge/11-competitor-research` §4): products, prices, offers, bundles, page structure, ad angles running 30+ days, organic content formats, ranking keywords
+- [ ] **L2-02** *(half done: segment-level teardown in `competitors/landscape.md`; per-brand teardowns need the browser checks)* 🤖 Full teardown of the 3 (template in `knowledge/11-competitor-research` §4): products, prices, offers, bundles, page structure, ad angles running 30+ days, organic content formats, ranking keywords
 - [ ] **L2-03** 🧑 Read the teardown summary; star what you like (30 m)
 - [ ] **L2-04** 🧑 Pick the brand name. Buy the domain and claim TikTok/IG/YouTube/Pinterest handles (P1-03) (30 m)
-- [ ] **L2-05** 🤖 Launch product list: 6–10 own/dropship products (from **UK/EU-warehouse suppliers only**: CJ UK warehouse, Spocket UK/EU, Faire UK brands) + 5–10 affiliate products. Run `score-product` on each (P1-07, P1-10)
+- [x] **L2-05** *(done → `stores/sleep/products.md`; costs are estimates until quotes)* 🤖 Launch product list: 6–10 own/dropship products (from **UK/EU-warehouse suppliers only**: CJ UK warehouse, Spocket UK/EU, Faire UK brands) + 5–10 affiliate products. Run `score-product` on each (P1-07, P1-10)
 - [ ] **L2-06** 🧑 Order samples of the top 3–5 with fast UK delivery (~£100–250) (P1-11) (30 m)
 - [ ] **L2-07** 🧑 Apply for a **business bank account** once the incorporation certificate arrives (Tide / Starling / Monzo Business usually open in 1–3 days) (P0-04) (30 m)
 
@@ -48,7 +50,7 @@
 - [ ] **L4-07** 🧑 Google Search Console + GA4 + **Google Merchant Center** (free Shopping listings) via the Shopify Google channel. Also connect the Meta + TikTok channels for pixels now (P2-15) (60 m)
 
 ## DAY 5 — Content engine (3 h)
-- [ ] **L5-01** 🤖 Angle bank from the competitor teardown: 5 angles × 10 hooks + 10 video scripts (AI presenter = explainer, never a fake customer) (P3-02, P3-03)
+- [x] **L5-01** *(draft → `stores/sleep/angles.md`)* 🤖 Angle bank from the competitor teardown: 5 angles × 10 hooks + 10 video scripts (AI presenter = explainer, never a fake customer) (P3-02, P3-03)
 - [ ] **L5-02** 🧑 Start one AI video tool trial (Creatify or HeyGen); make 3–5 videos (P3-01, P3-04) (75 m)
 - [ ] **L5-03** 🧑 If samples have arrived, film 3 phone clips: unboxing, texture, cool-touch (P3-05) (30 m)
 - [ ] **L5-04** 🤝 CapCut template for captions + brand end-card (P3-06) (30 m)
