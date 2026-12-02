@@ -31,8 +31,9 @@ Peaks: January (new year), Black Friday/Christmas (gifting), clock changes, summ
 | `brand.md` | Name shortlist, voice, visual identity, taglines |
 | `products.md` | Scored shortlist, unit economics, silk sourcing plan |
 | `competitors/landscape.md` | UK competitor map, what to model, seasonality |
+| `competitors/reformed.md` | Reformed teardown: design system, offer engine, launch cadence we model |
 | `angles.md` | Angle bank, hooks, first scripts |
-| `../../mockups/sleep-store/index.html` | Clickable prototype (homepage, product page, assistant) |
+| `../../mockups/sleep-store/index.html` | Clickable prototype v2 (Reformed-inspired; AI mock-up images in `img/`) |
 | `apps.md`, `learnings.md` | Create when needed |
 
 **Lead product:** The Silk Sleep Set, £59 (D-010).

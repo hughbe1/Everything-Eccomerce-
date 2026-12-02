@@ -37,6 +37,16 @@
 - **Weekly (30 min):** run `.claude/skills/weekly-review` → wins/losses → LEARNINGS → next week's 3 priorities.
 - **Monthly:** unit economics re-check per product; gate decisions; tool subscription audit.
 
+## 4b. Own the data from day 1 (D-014: the future data/API business)
+The platform can change; the dataset is the asset. Build it so it could one day be sold as an API.
+| Layer | What | When |
+|---|---|---|
+| Capture | Shopify webhooks (orders, products, refunds) + GA4/Meta/TikTok exports + chatbot transcripts + every EXP-### result | Week 2+ (n8n) |
+| Store | Our own Postgres (e.g. Supabase free tier) with a fixed schema: `stores`, `products`, `orders`, `ad_spend`, `experiments`, `learnings` | Week 2+ |
+| Read | Dashboards read from our DB, not the platform, so a Shopify → Medusa move loses nothing | Phase 6 |
+| Sell (later) | Aggregated, anonymised benchmarks only (e.g. "silk set CVR by angle", CPA ranges by category). **Never personal data**: UK GDPR, our own privacy policy, and platform terms (Shopify/Meta data cannot be resold raw) | After ~6 months of multi-store data + legal review |
+Rule: every experiment and learning is stored as structured rows too, not only markdown. That ledger is the product.
+
 ## 5. Proven playbook (append wins here)
 | Learning ID | Rule | Evidence |
 |---|---|---|

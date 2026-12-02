@@ -25,11 +25,13 @@ Calm, precise, honest. We talk about **materials and measurements** (momme, grad
 - ✅ "Most people find silk feels cooler and smoother than cotton."
 - ❌ "Cures insomnia." ❌ "Best sleep of your life, guaranteed." ❌ fake urgency.
 
-## 3. Visual identity (as prototyped)
-- Palette: night ink `#161B27`, mist `#EEF0F4`, dusk blue `#3E4C6E`, silk champagne `#A9854E`.
-- Type: Bodoni Moda (display), Figtree (body), IBM Plex Mono (specs: momme, sizes, cert numbers).
-- Motif: quiet night sky; silk sheen gradients until real photography replaces them.
-- Photography rule: our own photos of real samples. No supplier stock images (L-002, duplicate-content SEO risk).
+## 3. Visual identity (v2, 2026-12-02: modelled on Reformed's system, see `competitors/reformed.md`; D-012)
+- **Palette:** warm grounds linen `#F6F3EE` / sand `#EFEAE2`, ink `#1F1D1B`, muted `#6B645D`, taupe band `#7B6F65`.
+  **One signature colour:** midnight `#1E2A44` (gift box, announcement bar, footer, "most chosen" tag). Champagne `#A8865A` for small accents only.
+- **Type:** Tenor Sans (display: light, humanist, Optima-like), Inter 300–600 (body). No serif-on-dark "luxury" clichés.
+- **Components:** square black all-caps CTAs (letter-spaced), outlined ghost buttons with a thin arrow, 1px line icons, hairline dividers, a giant wordmark in the footer.
+- **Imagery does the work:** cinematic lifestyle in real UK bedrooms + product on a stone-grey seamless backdrop + silk macro. Never CSS gradients or icons standing in for product (that read as "vibe coded": L-008).
+- **Photography rule:** launch with our own photos of real samples. The prototype uses AI-generated mock-ups (labelled). AI images may be used in ads only with platform AI labels and never as "customers" (L-002). No supplier stock images.
 
 ## 4. Taglines to test
 "Hotel-quality sleep without the hotel prices." · "Luxury silk, honestly priced." · "Sleep cooler. Wake better." · "The silk, without the markup."
