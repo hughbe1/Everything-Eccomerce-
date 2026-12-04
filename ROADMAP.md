@@ -1,5 +1,7 @@
 # ROADMAP — the master to-do list (small wins edition)
 
+> ⚠️ 2026-12-04: platform changed to **Medusa** (D-014). Shopify-specific tasks in P2 (and Shopify mentions in P5–P7) are replaced by `FOUNDATION.md` F-tasks; read "Shopify" as "our Medusa store" elsewhere.
+
 > **How to use this (ADHD-friendly):**
 > - Each task is **≤ 45 min**. If one feels bigger, ask Claude to split it.
 > - Pick **3 tasks a day max**. Tick them `[x]`. Every tick is a win. 🏆

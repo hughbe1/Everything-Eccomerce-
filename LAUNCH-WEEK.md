@@ -1,5 +1,7 @@
 # LAUNCH WEEK — Sleep store live in 6 working days (20 hours)
 
+> ⚠️ **Superseded 2026-12-04 by `FOUNDATION.md`** (owner chose Medusa over Shopify, D-014). Days 1–2 owner tasks still apply and are mirrored there; Days 3–6 (Shopify) are replaced.
+
 > **Goal by end of Day 6:** UK Ltd company registered, Sleep store live on Shopify (soft launch, no ad spend),
 > products modelled on proven UK competitors, SEO foundations in, first organic videos posted.
 > **Budget this week:** ~£300–500 (company £100, domain ~£15, samples ~£100–250, Claude Max £~80–90, Shopify trial).
@@ -13,7 +15,7 @@
 > **Prototype:** `mockups/sleep-store/index.html` shows the planned homepage, product page and AI assistant.
 
 ## DAY 1 — The company exists (3.5 h)
-- [ ] **L1-01** ⚡🧑 Pick a **holding company name** (e.g. "[Surname] Ventures Ltd"). One Ltd can run every store under different trading/brand names, so you never have to wait for the brand name. (15 m)
+- [x] **L1-01** *(done 2026-12-04: Quiet Space Ltd, D-017)* ⚡🧑 Pick a **holding company name** (e.g. "[Surname] Ventures Ltd"). One Ltd can run every store under different trading/brand names, so you never have to wait for the brand name. (15 m)
 - [ ] **L1-02** 🧑 Verify your identity with GOV.UK One Login (directors must be ID-verified) (20–30 m)
 - [ ] **L1-03** 🧑 Incorporate the Ltd online at Companies House: **£100** (digital fee from 1 Feb 2026). SIC code **47910** (retail sale via mail order or the internet). Usually approved within ~24 h. (45 m)
 - [x] **L1-04** *(done 2026-12-02 → `stores/sleep/competitors/landscape.md`; browser checks in its §5)* 🤖 *(meanwhile)* Competitor discovery: 20 UK sleep stores that look like they make good revenue, using the signals in `knowledge/11-competitor-research` §2 (P1-06)

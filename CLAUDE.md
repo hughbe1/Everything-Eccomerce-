@@ -4,7 +4,7 @@
 > This file is the map. It stays short on purpose: every line here costs tokens in every session.
 
 ## 1. What this business is
-A portfolio of Shopify stores run with as much automation as possible, using Claude for research, content,
+A portfolio of ecommerce stores on one self-hosted Medusa backend run with as much automation as possible, using Claude for research, content,
 customer chat, analytics and decision support. A store only gets paid-ad money **after** it passes a validation gate.
 
 | Store | Folder | One-liner | Status |
@@ -17,24 +17,26 @@ Status key: 🟡 Planning · 🔵 Validating (organic/no ad spend) · 🟠 Paid 
 
 ### Owner context (confirmed 2026-12-02)
 - **Market:** United Kingdom · **Currency:** GBP (£). Vendor prices quoted in $ are labelled as such.
-- **Entity:** UK Ltd, being set up in launch week (`LAUNCH-WEEK.md`).
+- **Entity:** **Quiet Space Ltd** (D-017), being registered; every store trades under its own brand name.
+- **Platform:** **Medusa v2**, self-hosted (Railway + Supabase + Vercel), Stripe + PayPal (D-014, D-016). Shopify is no longer the plan.
+- **Long-term goal:** become a data company: sell aggregated, anonymised ecommerce benchmarks via a paid API (`knowledge/08-analytics-dashboards` §4b).
 - **Time:** 20 h/week. Plan ~3.5 h/day over 6 days, or the equivalent.
 - **Growth channels:** organic social + paid (Meta, TikTok) + **SEO (owner has SEO skills)**.
 - **Approach:** model UK stores that already make good revenue, **strategy not assets** (`knowledge/11-competitor-research`).
-- **Right now:** working through `LAUNCH-WEEK.md`. When asked "what's next?", use that file until it's done, then `ROADMAP.md`.
+- **Right now:** working through `FOUNDATION.md` (3 weeks to a live Medusa store). When asked "what's next?", use that file until it's done, then `ROADMAP.md`.
 
 ## 2. Routing table — "I'm working on X → read Y"
 Load the matching file(s) only. Each folder's `CLAUDE.md` is self-contained.
 
 | If the task is about… | Read | Funnel stage |
 |---|---|---|
-| **This week's launch tasks** | `LAUNCH-WEEK.md` | Launch |
+| **Current launch plan** | `FOUNDATION.md` (`LAUNCH-WEEK.md` is superseded) | Launch |
 | Overall strategy, budget, validation gates, what to do next | `knowledge/00-strategy/CLAUDE.md` + `ROADMAP.md` | All |
 | Finding & tearing down successful competitor stores | `knowledge/11-competitor-research/CLAUDE.md` | Pre-launch / ongoing |
 | SEO, Google Merchant Center, AI-search visibility | `knowledge/12-seo/CLAUDE.md` | Acquisition (free) |
 | Finding / scoring products, niche research | `knowledge/01-product-research/CLAUDE.md` | Pre-launch |
 | Suppliers, dropshipping, holding stock, 3PL, affiliate programs | `knowledge/02-sourcing-fulfillment/CLAUDE.md` | Pre-launch / Ops |
-| Shopify setup, theme, apps, launching a new store | `knowledge/03-store-build/CLAUDE.md` | Build |
+| Medusa store build, hosting, integrations, launching a new store | `knowledge/03-store-build/CLAUDE.md` | Build |
 | The AI chat assistant on the stores | `knowledge/04-ai-chatbot/CLAUDE.md` | Conversion / Support |
 | AI models, UGC, product imagery, organic TikTok/Reels | `knowledge/05-creative-content/CLAUDE.md` | Awareness |
 | Meta & TikTok paid ads, ad automation | `knowledge/06-paid-ads/CLAUDE.md` | Acquisition |
@@ -62,7 +64,8 @@ Load the matching file(s) only. Each folder's `CLAUDE.md` is self-contained.
 ## 4. Repo layout
 ```
 CLAUDE.md                ← you are here (index + rules)
-LAUNCH-WEEK.md           ← day-by-day plan: company + Sleep store live in 6 days (20 h)
+FOUNDATION.md            ← current plan: company + Medusa sleep store live in ~3 weeks
+LAUNCH-WEEK.md           ← superseded 6-day Shopify plan (kept for history)
 ROADMAP.md               ← the master to-do list, broken into small wins
 knowledge/NN-stage/      ← one CLAUDE.md per funnel stage: rules, playbooks, proven wins
 stores/<name>/           ← per-store brief, product list, store-specific learnings
@@ -73,5 +76,5 @@ decisions/DECISIONS.md   ← decision log
 ```
 
 ## 5. Open questions for the owner
-- VAT: voluntary registration or not? (accountant call, ROADMAP P0-06)
-- Free-returns / 30-night trial offer on own-stock items? (P2-12)
+- VAT: voluntary registration or not? Owner: decide later (P0-06)
+- Sleep store brand name: owner deciding later. Needed by mid week 2 of `FOUNDATION.md`

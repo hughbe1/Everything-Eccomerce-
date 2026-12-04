@@ -35,6 +35,22 @@
 | **Apparel IP** | No designer names in ads/SEO ("dupe"), no look-alike logos/trade dress, no counterfeits. Compete on materials & process |
 | **Environmental claims** | CMA Green Claims Code: no vague "eco/sustainable" without proof |
 
+## 2b. "Roll a 6, your order's free" promotion (D-015): rules
+A purchase-linked prize promotion. It is **not a lottery only if nobody pays more than the normal price to take part**
+(Gambling Act 2005, Sch. 2: buying goods at their normal price is not "paying to enter"). The CAP Code, section 8, also applies to every ad and page that mentions it.
+Not legal advice: get one review (solicitor or Trading Standards Primary Authority) before launch. Sources to re-verify: legislation.gov.uk (Gambling Act 2005 Sch. 2), asa.org.uk (CAP Code s.8), checked 2026-12-04.
+
+| Rule | How we meet it |
+|---|---|
+| No price uplift | Same prices with or without the promotion. Never raise prices to fund it. Log prices before launch as evidence |
+| Honest odds | Always say "1 in 6 chance". Never just "free order". The roll is genuinely random |
+| Fair, can't be gamed | Roll generated **server-side** (crypto random) once per paid order, stored on the order with a timestamp. The page only displays it. No re-rolls, no refresh exploit |
+| Significant terms shown before purchase (CAP 8.17) | On product page + basket: who can enter (UK, 18+), one roll per order, what is won (refund of item price, not postage), when it's paid (within 3 working days to the original payment method), start/end date, promoter = Quiet Space Ltd, link to full T&Cs |
+| Prize actually awarded | Automated refund via Stripe/PayPal API + email. Weekly check: wins ≈ 1/6 of orders, all paid |
+| Returns/cancellation interplay | Statutory 14-day cancellation still applies. If a winner cancels, they get any money still held; no double refunds |
+| Records | Keep roll log, wins, refunds for 2 years (disputes, CMA/ASA questions) |
+| Accounting | Book refunds as a promotion cost. Budget ≈ 16.7% of item revenue |
+
 ## 3. Operations SOPs (create as needed)
 Customer service macros (Claude-drafted) · returns process (14-day) · supplier reorder · monthly VAT-threshold watch (rolling 12-month turnover vs £90k) · weekly finance check.
 

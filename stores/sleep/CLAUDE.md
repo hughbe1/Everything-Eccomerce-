@@ -6,7 +6,7 @@
 ## 1. Positioning (draft — test angles in G1)
 - **Promise:** "Hotel-quality sleep at home, without hotel prices" / "Sleep cooler, wake better" — to be tested.
 - **Customer:** 25–55, values comfort, hot sleepers, couples with different needs, people upgrading their bedroom, gift buyers.
-- **Why us:** expert curation (fewer, better products), 30-night trial on own-stock items, sleep-kit bundles, helpful AI sleep assistant.
+- **Why us:** expert curation (fewer, better products), every spec on the label, "Roll a 6, your order's free" (D-015), gift-boxed sets, helpful AI sleep assistant. Returns: 14 days (D-018).
 
 ## 2. Product category map (first pass — score each with the `score-product` skill)
 | Category | Example products | Likely model | Notes |
