@@ -111,14 +111,24 @@ section{padding:clamp(56px,9vw,112px) 0}
 
 /* comparison */
 .cmp-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
-table.cmp{width:100%;border-collapse:collapse;min-width:560px;font-size:.9rem}
+table.cmp{width:100%;border-collapse:collapse;min-width:680px;font-size:.9rem}
 .cmp th,.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .cmp thead th{font:500 .7rem/1.3 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .cmp thead th.us{color:var(--sig-fg);background:var(--sig)}
 .cmp td.us{background:color-mix(in srgb,var(--sig) 7%,transparent);font-weight:500}
 .cmp tbody tr:last-child td,.cmp tbody tr:last-child th{border-bottom:0}
-.cmp tbody th{font-weight:400;color:var(--muted);width:24%}
+.cmp tbody th{font-weight:400;color:var(--muted);width:18%}
 .src{font-size:.75rem;color:var(--muted);margin-top:12px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:32px}
+.why div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.why b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+@media (max-width:860px){.why{grid-template-columns:1fr 1fr}}
+.rolllog{margin-top:18px;padding:14px 16px;border:1px solid var(--line);background:var(--surface);font-size:.84rem;color:var(--muted)}
+.rolllog b{color:var(--ink);font-weight:500}
+.trustline{font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px}
+.check{display:flex;gap:10px;align-items:start;margin-top:10px;padding:12px 14px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--ink)}
+.size-help{font-size:.8rem;color:var(--muted);margin-top:8px}
 
 /* materials */
 .mat .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
@@ -243,7 +253,7 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .chips button:hover{border-color:var(--ink)}
 </style>
 
-<div class="ann" id="top">Dispatched from the UK · Free delivery over £50 · Gift-boxed as standard</div>
+<div class="ann" id="top">Every order: a 1 in 6 chance it’s free · Free UK delivery over £35 · Gift-boxed as standard</div>
 
 <header class="hdr">
   <div class="wrap">
@@ -265,9 +275,9 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     <img src="img/hero.jpg" alt="A woman sitting on a made bed at dusk, smoothing a champagne silk pillowcase (AI-generated mock-up image)">
     <div class="wrap">
       <div class="eyebrow">The evening ritual, upgraded</div>
-      <h1>You already go to bed. Make it feel like this.</h1>
-      <p>Pure mulberry silk for the eight hours you spend there anyway. Gift-boxed, dispatched from the UK, with every spec on the label.</p>
-      <a class="btn light" href="#product">Shop the Silk Sleep Set <svg class="arrow" viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
+      <h1>The silk sleep set, with every number on the label.</h1>
+      <p>A 22 momme mulberry silk pillowcase and eye mask, gift-boxed and dispatched from our UK stock. Every order has a 1 in 6 chance of being free.</p>
+      <a class="btn light" href="#product">Shop the set · £59 <svg class="arrow" viewBox="0 0 16 10" fill="none" stroke="currentColor"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
     </div>
     <span class="proto">Prototype · AI-generated mock-up image</span>
   </div>
@@ -277,7 +287,7 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       <li><svg viewBox="0 0 26 26"><path d="M4 18c4-1 6-6 9-6s5 5 9 6"/><path d="M4 12c4-1 6-6 9-6s5 5 9 6"/></svg><span>22 momme, grade 6A mulberry silk</span></li>
       <li><svg viewBox="0 0 26 26"><path d="M3 8h13v10H3zM16 11h4l3 3v4h-7"/><circle cx="7" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg><span>Dispatched from the UK in 1–2 working days</span></li>
       <li><svg viewBox="0 0 26 26"><rect x="4" y="9" width="18" height="13"/><path d="M4 13h18M13 9v13M13 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><span>Gift-boxed as standard with a handwritten card</span></li>
-      <li><svg viewBox="0 0 26 26"><path d="M5 13l5 5 11-11"/></svg><span>Specs and certificate on every product</span></li>
+      <li><svg viewBox="0 0 26 26"><path d="M5 13l5 5 11-11"/></svg><span>Woven in China from mulberry silk, held and dispatched in the UK</span></li>
     </ul>
   </div>
 
@@ -294,7 +304,7 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
         </a>
         <a class="card" href="#product">
           <div class="ph"><img src="img/pillowcase.jpg" alt="Midnight silk pillowcase on a pillow" loading="lazy"></div>
-          <div class="meta"><div><h3>Silk Pillowcase</h3><small>22 momme · 6 colours</small></div><span class="price">£39</span></div>
+          <div class="meta"><div><h3>Silk Pillowcase</h3><small>22 momme · 2 colours at launch</small></div><span class="price">£39</span></div>
         </a>
         <a class="card" href="#product">
           <div class="ph"><img src="img/mask.jpg" alt="Mist-grey silk eye mask resting on a silk pouch" loading="lazy"></div>
@@ -309,17 +319,18 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       <div class="ph"><img src="img/set.jpg" alt="The Silk Sleep Set laid out with its gift box" loading="lazy"></div>
       <div>
         <div class="eyebrow">Roll a 6, your order’s free</div>
-        <h2>One in six orders is on us.</h2>
-        <p class="lede">Every order gets one dice roll after you pay. Roll a 6 and we refund everything except postage. Same everyday price whether you win or not.</p>
+        <h2>Every order has a 1 in 6 chance of being free.</h2>
+        <p class="lede">After you pay, our server rolls one dice for your order and the result appears on your confirmation page and email. Roll a 6 and we refund the full price of your items within 3 working days. The price is the same whether you roll or not.</p>
         <ul class="incl">
           <li><span>Mulberry silk pillowcase, 22 momme</span><span>£39</span></li>
           <li><span>Contoured silk eye mask</span><span>£24</span></li>
           <li><span>Silk travel pouch and midnight gift box</span><span>Included</span></li>
-          <li class="gift"><span>Your dice roll: 1 in 6 chance the order is free</span><span>Refund minus postage</span></li>
+          <li class="gift"><span>Your dice roll: 1 in 6 chance the order is free</span><span>Items refunded</span></li>
         </ul>
         <div class="pricing"><strong>£59</strong><span>£4 less than buying the pieces separately · about 16p a night over a year</span></div>
         <a class="btn block" href="#product" style="margin-top:18px">Build your set</a>
-        <p class="fine">UK, 18+, one roll per order, decided at random by our server after payment. Winners are refunded within 3 working days. Full terms apply. Prices are the same every day: no countdown timers, no inflated “was” prices.</p>
+        <p class="fine">UK residents 18+. One roll per paid order, decided at random by our server after payment; no re-rolls. A 6 refunds the price of the items to your original payment method within 3 working days. Delivery is free over £35; if you paid for delivery, that part is not refunded. Promoter: Quiet Space Ltd. Runs from [launch date] until further notice, with 30 days’ notice of any end date. Full terms: [link]. Everyday prices: we don’t run sales, so nobody pays more than anyone else.</p>
+        <div class="rolllog"><b>The roll log.</b> Once we’re trading, we publish every Monday: orders rolled, sixes rolled and refunds paid. Real numbers only.</div>
       </div>
     </div>
   </section>
@@ -327,22 +338,29 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   <section>
     <div class="wrap">
       <div class="sec-head">
-        <h2>Designer-grade silk, without the designer mark-up.</h2>
-        <p>What actually decides how a pillowcase feels is the weight, the grade and the stitching, not the logo.</p>
+        <h2>How we compare, honestly.</h2>
+        <p>Real silk is sold at three price levels in the UK. Here is where we sit, and what the difference pays for.</p>
       </div>
       <div class="cmp-wrap">
         <table class="cmp">
-          <thead><tr><th></th><th class="us">Evenfall</th><th>Luxury silk brands</th><th>Budget “silky” cases</th></tr></thead>
+          <thead><tr><th></th><th class="us">Evenfall</th><th>Luxury silk brands</th><th>Value silk brands</th><th>Budget “silky” cases</th></tr></thead>
           <tbody>
-            <tr><th>Fabric</th><td class="us">100% mulberry silk</td><td>100% mulberry silk</td><td>Often polyester satin</td></tr>
-            <tr><th>Weight</th><td class="us">22 momme, stated</td><td>19–25 momme</td><td>Rarely stated</td></tr>
-            <tr><th>Grade</th><td class="us">6A, stated</td><td>6A</td><td>Not stated</td></tr>
-            <tr><th>Ships from</th><td class="us">UK, 1–2 days</td><td>UK</td><td>Often overseas, 7–15 days</td></tr>
-            <tr><th>Set price</th><td class="us">£59</td><td>£119–£192</td><td>£10–£25</td></tr>
+            <tr><th>Fabric</th><td class="us">100% mulberry silk</td><td>100% mulberry silk</td><td>100% mulberry silk</td><td>Often polyester satin</td></tr>
+            <tr><th>Weight</th><td class="us">22 momme, stated</td><td>19–25 momme</td><td>19–22 momme, sometimes stated</td><td>Rarely stated</td></tr>
+            <tr><th>Grade</th><td class="us">6A, stated</td><td>6A</td><td>Varies</td><td>Not stated</td></tr>
+            <tr><th>Gift-boxed</th><td class="us">Yes, with a handwritten card</td><td>Usually</td><td>Sometimes</td><td>Rarely</td></tr>
+            <tr><th>Ships from</th><td class="us">UK, 1–2 days</td><td>UK</td><td>UK or overseas</td><td>Often overseas, 7–15 days</td></tr>
+            <tr><th>Case + mask set</th><td class="us">£59</td><td>£89–£149</td><td>£40–£50</td><td>£10–£25</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src">Competitor ranges from UK silk retailer sites, checked 2 Dec 2026 (see stores/sleep/competitors/landscape.md). Our specs are planned and are verified when samples arrive.</p>
+      <p class="src">Price ranges from UK retailer and brand listings, checked 4 Dec 2026; no brand is named (see stores/sleep/optimization/ROUNDS.md). Our specs are planned and are verified when samples arrive.</p>
+      <div class="why">
+        <div><b>Two pieces, not one</b>A contoured silk eye mask and a silk travel pouch come in the set.</div>
+        <div><b>Ready to give</b>A rigid midnight gift box and a handwritten card, prices hidden.</div>
+        <div><b>UK stock</b>Held in the UK and dispatched in 1–2 working days, tracked.</div>
+        <div><b>Numbers you can check</b>Momme, grade and a certificate number you can look up yourself.</div>
+      </div>
     </div>
   </section>
 
@@ -388,6 +406,12 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
         <p>Reviews will appear here from verified orders only. We never write, buy or filter them, and we show the bad ones too.</p>
         <p style="color:var(--muted)">Until then, every spec is printed on the product page, and you have 14 days to change your mind.</p>
       </div>
+      <div></div>
+      <div class="box">
+        <div class="eyebrow">Who you’re buying from</div>
+        <p>Evenfall is a trading name of Quiet Space Ltd, registered in England and Wales (company number shown here once incorporated). Returns go to a UK address.</p>
+        <p style="color:var(--muted)">Questions are answered by a real person, usually within one working day. The certificate number for our silk is printed on every product page so you can check it yourself.</p>
+      </div>
     </div>
   </section>
 
@@ -395,7 +419,8 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     <div class="wrap" style="max-width:860px">
       <div class="sec-head"><h2>Questions</h2></div>
       <details><summary>What does “22 momme” mean?</summary><div class="ans">Momme is the weight of the silk. 19 is common, 22 is heavier and more durable, and 25 is the top end. We state the momme on every product.</div></details>
-      <details><summary>Where do orders ship from?</summary><div class="ans">From our UK stock, within 1–2 working days. Royal Mail Tracked 48 is free over £50; otherwise it is £3.95, shown before checkout.</div></details>
+      <details><summary>Where do orders ship from, and where is it made?</summary><div class="ans">The silk is woven and sewn in China from mulberry silk. We hold the stock in the UK and dispatch within 1–2 working days. Royal Mail Tracked 48 is free over £35; otherwise it is £3.95, shown before checkout.</div></details>
+      <details><summary>How does the dice roll work?</summary><div class="ans">After you pay, our server rolls once for your order. You see the result on the confirmation page and in your email. A 6 (a 1 in 6 chance) means we refund the price of your items within 3 working days. UK, 18+, one roll per order, full terms apply.</div></details>
       <details><summary>How do I wash silk?</summary><div class="ans">Turn it inside out, put it in the pouch, and machine wash at 30° on a delicate cycle with a pH-neutral detergent. Dry flat, away from direct sun.</div></details>
       <details><summary>Can I return it?</summary><div class="ans">Yes. You have 14 days from delivery to return unused items in their original packaging for a full refund.</div></details>
     </div>
@@ -403,8 +428,8 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
   <section class="letter">
     <div class="wrap grid">
-      <div><div class="eyebrow">The Evening Letter</div><h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin-top:10px">One short email a month on making evenings calmer.</h2></div>
-      <form onsubmit="event.preventDefault();toast('Prototype: sign-up isn’t connected yet.')"><label class="sr" for="em" hidden>Email</label><input id="em" type="email" placeholder="Email address" autocomplete="email"><button class="btn" type="submit">Join</button></form>
+      <div><div class="eyebrow">The 2-minute silk checklist</div><h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin-top:10px">Know what to check before you buy silk.</h2><p style="color:var(--muted);margin-top:10px;max-width:46ch">Momme, grade and certificates on one page, sent now. Then one email on launch day and one short letter a month. Unsubscribe any time.</p></div>
+      <form onsubmit="event.preventDefault();toast('Prototype: sign-up isn’t connected yet.')"><label class="sr" for="em" hidden>Email</label><input id="em" type="email" placeholder="Email address" autocomplete="email"><button class="btn" type="submit">Send it</button></form>
     </div>
   </section>
 </main>
@@ -428,9 +453,8 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
           <div class="swatches" id="swatches">
             <button class="sw" type="button" data-c="Champagne" style="background:#D8C7AE" aria-pressed="true" aria-label="Champagne"></button>
             <button class="sw" type="button" data-c="Midnight" style="background:#1E2A44" aria-pressed="false" aria-label="Midnight"></button>
-            <button class="sw" type="button" data-c="Mist" style="background:#B9B8B4" aria-pressed="false" aria-label="Mist"></button>
-            <button class="sw" type="button" data-c="Oat" style="background:#E7DDCD" aria-pressed="false" aria-label="Oat"></button>
           </div>
+          <p class="size-help">Mist and Oat arrive later. Join the list to hear first.</p>
         </div>
 
         <div class="opt">
@@ -439,6 +463,7 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
             <button type="button" aria-pressed="true">Standard</button>
             <button type="button" aria-pressed="false">King</button>
           </div>
+          <p class="size-help">Measure your pillow: up to 75 cm long, choose Standard; up to 90 cm, choose King. One free size swap if you get it wrong.</p>
         </div>
 
         <div class="opt">
@@ -449,17 +474,22 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
           </div>
         </div>
 
-        <div class="gift-note"><svg viewBox="0 0 18 18"><rect x="2" y="6" width="14" height="10"/><path d="M2 9h14M9 6v10"/></svg><span><b style="font-weight:500">Roll a 6, your order’s free.</b> One random roll per order after payment; a 6 refunds everything except postage (1 in 6 chance). UK, 18+, terms apply.</span></div>
+        <label class="check"><input type="checkbox" id="addon"><span><b style="font-weight:500">Add a second pillowcase, £29</b><br><span style="color:var(--muted)">Same silk and colour, so both sides of the bed match.</span></span></label>
+        <label class="check"><input type="checkbox" id="gift"><span><b style="font-weight:500">This is a gift</b><br><span style="color:var(--muted)">Free handwritten card, and prices are hidden on the delivery note.</span></span></label>
+
+        <div class="gift-note"><svg viewBox="0 0 18 18"><rect x="2" y="6" width="14" height="10"/><path d="M2 9h14M9 6v10"/></svg><span><b style="font-weight:500">Every order has a 1 in 6 chance of being free.</b> One random roll per paid order, made by our server after payment. A 6 refunds the price of your items within 3 working days (paid delivery isn’t refunded). UK residents 18+. Promoter: Quiet Space Ltd. <a href="#home">Full terms</a>.</span></div>
 
         <div class="deliver"><svg viewBox="0 0 18 18"><path d="M1 5h10v8H1zM11 8h3l3 3v2h-6"/><circle cx="4.5" cy="14" r="1.5"/><circle cx="13.5" cy="14" r="1.5"/></svg><span id="deliver-text">Order today for delivery in 2–3 working days.</span></div>
 
         <button class="btn block" type="button" id="add">Add to bag · <span id="add-price">£59</span></button>
+        <p class="trustline">Free UK delivery over £35 · 14-day returns · Card, Apple Pay, Google Pay or PayPal</p>
 
         <div class="facts"><div><b>22</b>momme</div><div><b>6A</b>grade</div><div><b>UK</b>dispatch</div></div>
 
         <details open><summary>What’s in the box</summary><div class="ans">Mulberry silk pillowcase (22 momme, hidden zip) · contoured silk eye mask (19 momme, soft wrapped band) · silk travel pouch · rigid midnight gift box with a card.</div></details>
         <details><summary>Material and care</summary><div class="ans">100% grade 6A mulberry silk on both sides. Machine wash at 30° in the pouch on a delicate cycle, pH-neutral detergent, dry flat. OEKO-TEX certificate number shown here once supplier samples are verified.</div></details>
-        <details><summary>Delivery and returns</summary><div class="ans">Free Royal Mail Tracked 48 over £50, otherwise £3.95, shown before checkout. Dispatched from the UK in 1–2 working days. 14-day returns on unused items.</div></details>
+        <details><summary>Delivery and returns</summary><div class="ans">Free Royal Mail Tracked 48 over £35, otherwise £3.95, shown before checkout. Dispatched from the UK in 1–2 working days. 14-day returns on unused items, and one free Standard/King size swap.</div></details>
+        <details><summary>Where it’s made</summary><div class="ans">Woven and sewn in China from grade 6A mulberry silk, then held and dispatched from our UK stock. We say so because you should know. The OEKO-TEX certificate number appears here once samples are verified, with a link to check it on the OEKO-TEX website.</div></details>
         <details><summary>A note on claims</summary><div class="ans">Silk feels smooth and cool, and many people simply prefer sleeping on it. We don’t make health or skin claims, because we sell a pillowcase, not a treatment.</div></details>
       </div>
     </div>
@@ -516,12 +546,13 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     b.onclick=()=>{main.src=`img/${n}.jpg`;main.alt=a;$$("#thumbs button").forEach(x=>x.setAttribute("aria-current",x===b))};th.appendChild(b)});
 
   // options
-  const st={c:"Champagne",s:"Standard",p:59};
-  const sync=()=>{$("#price").textContent=$("#add-price").textContent="£"+st.p;$("#colour-name").textContent=st.c;$("#sticky-sub").textContent=`${st.c} · ${st.s} · £${st.p}`};
+  const st={c:"Champagne",s:"Standard",p:59,a:false};
+  const sync=()=>{const t=st.p+(st.a?29:0);$("#price").textContent=$("#add-price").textContent="£"+t;$("#colour-name").textContent=st.c;$("#sticky-sub").textContent=`${st.c} · ${st.s} · £${st.p+(st.a?29:0)}`};
   const group=(sel,fn)=>$$(sel).forEach(b=>b.addEventListener("click",()=>{$$(sel).forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b)}));
   group("#swatches .sw",b=>{st.c=b.dataset.c;sync()});
   group("#sizes button",b=>{st.s=b.textContent;sync()});
   group("#tiers .tier",b=>{st.p=+b.dataset.p;$("#price-note").textContent=b.dataset.note;sync()});
+  $("#addon").addEventListener("change",e=>{st.a=e.target.checked;sync()});
   const add=()=>toast("Prototype: added to bag (checkout isn’t connected).");
   $("#add").onclick=add; $("#add2").onclick=add;
 
@@ -536,7 +567,7 @@ body.pdp-view .chat-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     ["Which size do I need?","Standard (50 × 75 cm) fits most UK pillows. If your pillow is longer than 80 cm, choose King (50 × 90 cm)."],
     ["Is it good as a gift?","Every set comes in a rigid midnight gift box with a card. Add a message at checkout and we’ll handwrite it. Gift receipts never show the price."],
     ["Will it help my skin?","I can’t promise that, and we don’t make skin or health claims. What we can say: it’s smooth 22 momme mulberry silk, and lots of people prefer how it feels."],
-    ["When will it arrive?","Orders ship from the UK in 1–2 working days by Royal Mail Tracked 48. Delivery is free over £50."],
+    ["When will it arrive?","Orders ship from the UK in 1–2 working days by Royal Mail Tracked 48. Delivery is free over £35."],
     ["How do I wash it?","Inside out, in the pouch, at 30° on a delicate cycle with a pH-neutral detergent. Dry flat, out of direct sun."]
   ];
   const log=$("#log"), chips=$("#chips");

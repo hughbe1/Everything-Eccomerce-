@@ -48,6 +48,7 @@ Load the matching file(s) only. Each folder's `CLAUDE.md` is self-contained.
 | A specific store | `stores/<store>/CLAUDE.md` | — |
 | Logging/looking up a test | `experiments/CLAUDE.md` | — |
 | Multi-agent build (who owns what, agent prompts) | `handover/HANDOVER.md` | Build |
+| What the research/optimiser/marketing agents found | `findings/README.md` → one file per agent | All |
 | What has worked / failed before | `learnings/LEARNINGS.md` | — |
 | Why a big decision was made | `decisions/DECISIONS.md` | — |
 
