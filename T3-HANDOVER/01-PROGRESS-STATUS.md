@@ -54,7 +54,8 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 | 7 | Before launch: back the "Most chosen" tag with data or reword it (D-027 compliance flag) | 🧑 | 5 m | D-027 |
 | 8 | Owner accounts: Supabase, Railway, Vercel, Cloudflare (after A6's guide) | 🧑 | 40 m | F1-06 |
 | 9 | Create marketing accounts together with the coordinator: Meta Business portfolio + Page + Instagram, TikTok Business Center + TikTok Shop Seller Center. **After** the brand name (handles) and company registration (TikTok Shop needs Companies House details + business bank account) | 🧑 + 🤖 | 45 m | D-028 |
-| 10 | Later: AI video ads with Higgsfield, once suppliers, products, volumes and distribution are set | 🧑 + 🤖 | — | D-030 |
+| 10 | By ~2 Jan 2027 (OrbStack trial ends): pay OrbStack Pro ($8/mo) or switch to a free alternative (A6 recommends) | 🧑 | 15 m | OrbStack licence |
+| 11 | Later: AI video ads with Higgsfield, once suppliers, products, volumes and distribution are set | 🧑 + 🤖 | — | D-030 |
 
 ## 4. Blocked / waiting
 | Blocker | Blocks | Unblocked by |
@@ -67,7 +68,8 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 ## 5. Numbers to remember (dated)
 - Silk Sleep Set £59, estimated contribution ≈ £35 before the roll; the dice roll costs ≈ £9.80/order on average → ≈ £25 (`stores/sleep/products.md`, 2026-12-04).
 - Cheap UK silk exists: Quince 22 momme pillowcase £30, set £50 (search results, checked 2026-12-04). We compete on gift-readiness, UK stock, specs and the roll, not price.
-- Hosting target ≤ £40/month at launch (D-016; prices to verify).
+- Hosting target ≤ £40/month at launch (D-016); now Hetzner from day 1 (D-032), prices to verify.
+- OrbStack: Pro trial started 2026-12-05; no card, no auto-charge; drops to Free (personal use only) after 30 days. Business use needs Pro at $8/user/mo or a free alternative (docs.orbstack.dev/licensing, checked 2026-12-05).
 
 ## 6. Session log (append one line per session)
 | Date | Session | Outcome |
@@ -76,3 +78,4 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 | 2026-12-05 | Coordinator (T3) | Took over oversight. A1, A6, A7 running; PRs #1–#3 open (draft). Saved not-started prompts to `handover/AGENT-PROMPTS.md`. Owner decided D-022…D-027 (£35 free delivery, 4 colours, £69 pair + £29 add-on, launch 5 Jan 2027, whole UK + islands, keep "Most chosen" with a compliance flag); sent to A1 and A7. Dice dates deferred |
 | 2026-12-05 | Coordinator (T3) | Owner direction: sell on own store + Meta + TikTok Shop (D-028); model well-reviewed, sticky, clean competitors and TikTok Shop bestsellers (D-029); Higgsfield video-ad guide saved and parked (D-030); dice on own store only proposed (D-031). Agents briefed |
 | 2026-12-05 | Coordinator (T3) | Owner accepted D-031 (dice on own store only). Started A8 inspiration research (agent/research) |
+| 2026-12-05 | Coordinator (T3) | OrbStack set up (Docker). Owner chose Hetzner hosting from day 1 (D-032); A6 told to redo the deploy plan and cost sheet |
