@@ -1,6 +1,6 @@
 # 01 · PROGRESS STATUS (living file: update at the end of every session)
 
-> Last updated: **2026-12-05** by the planning session. Phase: **end of planning → start of build**.
+> Last updated: **2026-12-05** by the coordinator chat (the only chat that edits this file). Phase: **build, week 1 (Foundation)**.
 > Phase map: Planning ✅ → **Foundation build (3 weeks, `FOUNDATION.md`)** ⏳ → Soft launch (organic, waitlist) → G1 validation → paid micro-test → store #2.
 
 ## 1. Done ✅
@@ -18,20 +18,40 @@
 | Optimisation | 13 concepts scored against competitors; 5 real A/B tests drafted for launch | `stores/sleep/optimization/`, `findings/01-…` |
 | Portfolio focus | Wellness niche: sleep → studio (fitness) → daily ritual | `02-WELLNESS-PORTFOLIO.md`, D-020/D-021 |
 
-## 2. Not started (the build phase starts here) ⏳
-**No application code exists yet.** `store/`, `data/`, `infra/` and `content/` are all still to be created (see `04-BUILD-PHASE-PLAN.md`).
+## 2. Build in progress ⏳
+### Open pull requests (draft, not merged)
+| PR | What | Branch → base | State |
+|---|---|---|---|
+| #1 | Storefront base (Next.js 16, design tokens, layout) | agent/storefront-scaffold → claude/affectionate-sagan-4fbj8v | Draft, waiting for owner OK to merge first |
+| #2 | Product page `/products/[handle]` | agent/product-page → agent/storefront-scaffold | Draft; retarget to main branch after #1 merges |
+| #3 | Basket, checkout, thank-you (Stripe test mode, dice preview mocked) | agent/checkout → agent/storefront-scaffold | Draft; retarget after #1 merges |
+#2 + #3 were test-merged together locally: no conflicts; lint, typecheck and build pass. No CI yet (A6 adds it).
+Merge order: #1 → #2, #3 → A7, A5, A6, A4 (when ready) → A1 → A2 → A3. Only with the owner's yes.
+
+### Agent chats
+| Agent | Branch | Status (2026-12-05) |
+|---|---|---|
+| Coordinator | claude/affectionate-sagan-4fbj8v | Running: reviews, merges (with owner OK), keeps this file current |
+| A1 Backend (Medusa) | agent/backend | Running. Needs OrbStack opened once for Docker |
+| A6 Infra, CI & costs | agent/infra | Running |
+| A7 Content, legal & SEO | agent/content | Running |
+| A5 Data layer | agent/data | Not started (wave 1, when owner has review time) |
+| A4 Waitlist | agent/waitlist | Not started (wave 1, when owner has review time) |
+| A2 Payments + dice | agent/payments | Not started (wave 2, after A1 merges) |
+| A3 Storefront completion | agent/storefront | Not started (wave 2, after A1, ideally after A2) |
+Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 
 ## 3. Next tasks
 | # | Task | Who | Time | Source |
 |---|---|---|---|---|
-| 1 | Verify identity with GOV.UK One Login | 🧑 | 20–30 m | F1-02 |
-| 2 | Register Quiet Space Ltd at Companies House (£100, SIC 47910) | 🧑 | 45 m | F1-03 |
-| 3 | Order silk samples (3 suppliers, express); add silk hair samples if approved | 🧑 | 30 m | F1-04 |
-| 4 | Answer the open questions in `03-…` (launch date, dice dates, camera, brand name) | 🧑 | 15 m | 03 |
-| 5 | Scaffold Medusa backend with multi-store sales channels | 🤖 | 1 session | F1-07, A1 |
-| 6 | Waitlist page + email capture into Supabase | 🤖 | 1 session | F1-09, A4 |
-| 7 | Data schema (analytics + wellness benchmarks foundation) | 🤖 | 1 session | F1-08, A5 |
-| 8 | Owner accounts: Supabase, Railway, Vercel, Cloudflare (A6 writes the guide first) | 🧑 | 40 m | F1-06 |
+| 1 | Open OrbStack once (lets A1 run Docker) | 🧑 | 5 m | A1 |
+| 2 | Answer pending decisions batch 1 (delivery threshold, colours, offer prices) | 🧑 | 10 m | 03 §2 |
+| 3 | Verify identity with GOV.UK One Login | 🧑 | 20–30 m | F1-02 |
+| 4 | Register Quiet Space Ltd at Companies House (£100, SIC 47910) | 🧑 | 45 m | F1-03 |
+| 5 | Order silk samples (3 suppliers, express) | 🧑 | 30 m | F1-04 |
+| 6 | Answer batch 2 (launch date, dice dates, delivery area, "Most chosen" tag) | 🧑 | 10 m | 03 §3 |
+| 7 | Review + OK merge of PR #1, then #2 and #3 | 🧑 + coordinator | 15 m | — |
+| 8 | Owner accounts: Supabase, Railway, Vercel, Cloudflare (after A6's guide) | 🧑 | 40 m | F1-06 |
 
 ## 4. Blocked / waiting
 | Blocker | Blocks | Unblocked by |
@@ -50,3 +70,4 @@
 | Date | Session | Outcome |
 |---|---|---|
 | 2026-12-02…05 | Planning (cloud) | Everything in §1. Handover to T3 Code build session |
+| 2026-12-05 | Coordinator (T3) | Took over oversight. A1, A6, A7 running; PRs #1–#3 open (draft). Saved not-started prompts to `handover/AGENT-PROMPTS.md`. Owner decisions batch 1 asked |
