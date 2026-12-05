@@ -23,6 +23,7 @@ internal: true
 | 22 momme silk pillowcase | Transactional | `/products/silk-pillowcase` | Secondary | | |
 | silk pillowcase king size | Transactional | `/products/silk-pillowcase` (King variant) | Secondary | | |
 | silk pillowcase with zip | Transactional | `/products/silk-pillowcase` | Secondary | | |
+| silk pillowcase set of 2 / silk pillowcases pair | Commercial | `/products/silk-pillowcase-pair` | Primary | | |
 | silk eye mask | Commercial | `/products/contoured-eye-mask` | Primary | | |
 | contoured sleep mask / contoured eye mask | Transactional | `/products/contoured-eye-mask` | Secondary | | |
 | mulberry silk eye mask | Commercial | `/products/contoured-eye-mask` | Secondary | | |

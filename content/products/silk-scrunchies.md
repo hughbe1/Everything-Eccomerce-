@@ -40,7 +40,7 @@ Wear as you would any hair tie. Hand wash in cool water with a pH-neutral deterg
 
 ## Delivery and returns
 
-Royal Mail Tracked 48 is £3.95 on this item alone, or free when your order reaches {{FREE_DELIVERY_THRESHOLD}}. 14 days from delivery to change your mind.
+Royal Mail Tracked 48 is £3.95 on this item alone, or free when your order reaches £35. 14 days from delivery to change your mind.
 
 ## Pairs with
 

@@ -29,7 +29,7 @@ We don't run sales. Our prices are the same for everyone, all year. Instead, eve
 
 [Shop the Silk Sleep Set →]({{DOMAIN}}/products/silk-sleep-set?utm_source=klaviyo&utm_medium=email&utm_campaign=welcome_3) · £59 · gift-boxed
 
-That's the last email in this welcome series. From here, about one a month: new colours (Mist and Oat are coming later), care tips, and honest numbers from the roll.
+That's the last email in this welcome series. From here, about one a month: care tips, new pieces, and honest numbers from the roll.
 
 {{FOUNDER_FIRST_NAME}}
 {{BRAND_NAME}}

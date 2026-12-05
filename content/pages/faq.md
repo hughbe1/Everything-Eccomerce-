@@ -34,7 +34,10 @@ We don't make those claims. Silk feels smooth and cool to the touch, and many pe
 Measure your pillow from seam to seam. Up to 75 cm long: Standard (50 × 75 cm). Up to 90 cm: King (50 × 90 cm).
 
 ### What colours do you have?
-Champagne and Midnight. Mist and Oat are coming later. Join our list to hear first.
+Four: Champagne, Midnight, Mist and Oat.
+
+### Can I buy two matching pillowcases?
+Yes. The [Silk Pillowcase Pair](/products/silk-pillowcase-pair) is two cases in the same colour and size for £69. If you're buying The Silk Sleep Set, you can add a second matching pillowcase for £29.
 
 ## Care
 
@@ -47,7 +50,7 @@ Yes, on a cool setting, on the reverse, while slightly damp.
 ## Delivery
 
 ### How much is delivery?
-Royal Mail Tracked 48 is free on orders of {{FREE_DELIVERY_THRESHOLD}} or more; otherwise it's £3.95. You see the cost before you pay.
+Royal Mail Tracked 48 is free on orders of £35 or more; otherwise it's £3.95. You see the cost before you pay.
 
 ### How fast is it?
 We dispatch from the UK in 1–2 working days. Orders placed by 2pm on a working day usually arrive in 2–3 working days.

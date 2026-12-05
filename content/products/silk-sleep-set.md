@@ -4,8 +4,7 @@ description: A 22 momme mulberry silk pillowcase and contoured silk eye mask, in
 slug: silk-sleep-set
 last_reviewed: 2026-12-05
 price_gbp: 59
-colours_launch: [Champagne, Midnight]
-colours_later: [Mist, Oat]
+colours_launch: [Champagne, Midnight, Mist, Oat]
 sizes: ["Standard 50 × 75 cm", "King 50 × 90 cm"]
 status: draft
 ---
@@ -37,7 +36,7 @@ A 22 momme mulberry silk pillowcase and a contoured silk eye mask, packed in a s
 
 ## Colour
 
-**Champagne** and **Midnight** at launch. Mist and Oat are coming later: join the list to hear first.
+Four colours: **Champagne**, **Midnight**, **Mist** and **Oat**. The pillowcase and mask in each set are the same colour.
 
 ## Size
 
@@ -47,6 +46,12 @@ A 22 momme mulberry silk pillowcase and a contoured silk eye mask, packed in a s
 | King | 50 × 90 cm |
 
 Measure your pillow from seam to seam. If it's up to 75 cm long, choose Standard. Up to 90 cm, choose King.
+
+## Add a second pillowcase, £29
+
+Same 22 momme silk, same colour and size as the pillowcase in your set, so both sides of the bed match. £10 less than a single [Silk Pillowcase](/products/silk-pillowcase) bought on its own (£39). Available only with the set, one per set. It's packed with your set, not in its own gift box.
+
+<!-- Add-on approved in D-024 (owner, 2026-12-05). "One per set" and "packed with your set" are assumptions: confirm with the owner and the storefront (A3) before launch. -->
 
 ## The numbers
 
@@ -65,7 +70,7 @@ The silk is woven and sewn in China from grade 6A mulberry silk. We hold the sto
 
 ## Delivery and returns
 
-Royal Mail Tracked 48: free on orders of {{FREE_DELIVERY_THRESHOLD}} or more, otherwise £3.95, shown before checkout. Dispatched in 1–2 working days. 14 days from delivery to change your mind ([returns](/policies/returns)).
+Royal Mail Tracked 48: free on orders of £35 or more, otherwise £3.95, shown before checkout. Dispatched in 1–2 working days. 14 days from delivery to change your mind ([returns](/policies/returns)).
 
 ## A note on claims
 

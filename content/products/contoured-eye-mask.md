@@ -1,11 +1,10 @@
 ---
 title: Contoured Eye Mask
-description: A contoured 19 momme mulberry silk eye mask shaped to sit away from the eyes, with a silk-wrapped band. Champagne or Midnight. £24.
+description: A contoured 19 momme mulberry silk eye mask shaped to sit away from the eyes, with a silk-wrapped band. Champagne, Midnight, Mist or Oat. £24.
 slug: contoured-eye-mask
 last_reviewed: 2026-12-05
 price_gbp: 24
-colours_launch: [Champagne, Midnight]
-colours_later: [Mist, Oat]
+colours_launch: [Champagne, Midnight, Mist, Oat]
 sizes: ["One size"]
 status: draft
 ---
@@ -23,7 +22,7 @@ A mulberry silk eye mask with a contoured shape that sits away from your eyes, a
 - 19 momme, grade 6A mulberry silk outer
 - Contoured cups so the mask doesn't press on your eyelids
 - Silk-wrapped elastic band, one size
-- Champagne or Midnight; Mist and Oat coming later
+- Champagne, Midnight, Mist or Oat
 - Dispatched from the UK in 1–2 working days
 
 ## Specification
@@ -47,7 +46,7 @@ Hand wash in cool water with a pH-neutral detergent, or machine wash at 30° in 
 
 ## Delivery and returns
 
-Royal Mail Tracked 48 is £3.95 on this item alone, or free when your order reaches {{FREE_DELIVERY_THRESHOLD}}. Shown before checkout. 14 days from delivery to change your mind.
+Royal Mail Tracked 48 is £3.95 on this item alone, or free when your order reaches £35. Shown before checkout. 14 days from delivery to change your mind.
 
 ## Better together
 

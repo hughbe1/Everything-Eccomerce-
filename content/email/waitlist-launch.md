@@ -24,13 +24,15 @@ Hi,
 [Image: real photo of the Silk Sleep Set gift box. No AI images in emails.]
 
 **The Silk Sleep Set · £59**
-A 22 momme mulberry silk pillowcase and a contoured 19 momme silk eye mask, in a silk pouch and a midnight gift box. Grade 6A, silk on both sides, in Champagne or Midnight.
+A 22 momme mulberry silk pillowcase and a contoured 19 momme silk eye mask, in a silk pouch and a midnight gift box. Grade 6A, silk on both sides, in Champagne, Midnight, Mist or Oat.
 
 [SHOP THE SET →]({{DOMAIN}}/products/silk-sleep-set?utm_source=klaviyo&utm_medium=email&utm_campaign=launch_waitlist)
 
+Want both sides of the bed to match? Add a second pillowcase to the set for £29, or choose the [Silk Pillowcase Pair]({{DOMAIN}}/products/silk-pillowcase-pair) (£69 for two).
+
 Also available on their own: the [Silk Pillowcase]({{DOMAIN}}/products/silk-pillowcase) (£39), the [Contoured Eye Mask]({{DOMAIN}}/products/contoured-eye-mask) (£24) and [Silk Scrunchies]({{DOMAIN}}/products/silk-scrunchies) (£15 for three).
 
-**Delivery:** Royal Mail Tracked 48 from our UK stock, free on orders of {{FREE_DELIVERY_THRESHOLD}} or more, otherwise £3.95. 14 days to change your mind.
+**Delivery:** Royal Mail Tracked 48 from our UK stock, free on orders of £35 or more, otherwise £3.95. 14 days to change your mind.
 
 **Roll a 6, your order's free.** Every paid order gets one random roll, made by our server after payment. A 6 (a 1 in 6 chance) refunds the price of your items to your original payment method within 3 working days; delivery charges aren't refunded. UK residents 18+. One roll per order, no re-rolls. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Same prices with or without the roll. [Full terms]({{DOMAIN}}/policies/roll-a-6-terms)
 

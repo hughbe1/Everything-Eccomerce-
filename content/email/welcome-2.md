@@ -28,7 +28,7 @@ Full guide: [How to wash a silk pillowcase]({{DOMAIN}}/journal/how-to-wash-silk?
 
 Our silk is woven and sewn in China from grade 6A mulberry silk. We hold the stock in the UK and dispatch it from here in 1–2 working days, by Royal Mail Tracked 48. We'd rather tell you than leave you guessing.
 
-[See the Silk Pillowcase →]({{DOMAIN}}/products/silk-pillowcase?utm_source=klaviyo&utm_medium=email&utm_campaign=welcome_2) · £39 · free delivery on orders of {{FREE_DELIVERY_THRESHOLD}} or more, otherwise £3.95
+[See the Silk Pillowcase →]({{DOMAIN}}/products/silk-pillowcase?utm_source=klaviyo&utm_medium=email&utm_campaign=welcome_2) · £39 · free delivery on orders of £35 or more, otherwise £3.95
 
 {{FOUNDER_FIRST_NAME}}
 {{BRAND_NAME}}

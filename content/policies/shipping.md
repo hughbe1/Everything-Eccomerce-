@@ -1,6 +1,6 @@
 ---
 title: Delivery
-description: Royal Mail Tracked 48 from our UK stock. Free over {{FREE_DELIVERY_THRESHOLD}}, otherwise £3.95, always shown before checkout.
+description: Royal Mail Tracked 48 from our UK stock. Free over £35, otherwise £3.95, always shown before checkout.
 slug: shipping
 last_reviewed: 2026-12-05
 status: draft
@@ -15,7 +15,7 @@ status: draft
 | | |
 |---|---|
 | Service | Royal Mail Tracked 48 |
-| Cost | **Free** on orders of {{FREE_DELIVERY_THRESHOLD}} or more. Otherwise **£3.95** |
+| Cost | **Free** on orders of £35 or more. Otherwise **£3.95** |
 | Dispatch | From our UK stock in 1–2 working days |
 | Cut-off | Orders placed by 2pm on a working day are usually dispatched the same or next working day |
 | Typical delivery | 2–3 working days from your order |
@@ -23,7 +23,7 @@ status: draft
 
 The delivery cost is shown on the product page, in your basket and before you pay. There are no other fees.
 
-<!-- Prices are our planned customer prices, not Royal Mail's rates (stores/sleep/products.md, 2026-12-04). The storefront config currently uses a £35 threshold (store/storefront/brands/sleep.ts on agent/storefront-scaffold); HANDOVER.md says £50. The owner confirms the value. -->
+<!-- Delivery prices are our customer prices, not Royal Mail rates. Free-delivery threshold £35: D-022 (owner, 2026-12-05). -->
 
 ## Working days
 

@@ -28,7 +28,7 @@ You must be 18 or over and buying as a consumer, with a delivery address in {{DE
 
 ## 4. Prices
 
-- Prices are in pounds sterling (GBP) and are the total you pay for the item. Delivery is shown separately on the product page, in the basket and before you pay: free on orders of {{FREE_DELIVERY_THRESHOLD}} or more, otherwise £3.95.
+- Prices are in pounds sterling (GBP) and are the total you pay for the item. Delivery is shown separately on the product page, in the basket and before you pay: free on orders of £35 or more, otherwise £3.95.
 - Quiet Space Ltd is not currently registered for VAT, so no VAT is charged. <!-- Update if the company registers for VAT (P0-06). -->
 - We sell at the same everyday price to everyone. We don't run "was/now" sales or countdown offers.
 - If we make an obvious pricing error, we'll contact you before dispatching and you can choose to go ahead at the correct price or cancel for a full refund.

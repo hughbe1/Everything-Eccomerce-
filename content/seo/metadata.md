@@ -16,12 +16,13 @@ internal: true
 |---|---|---|---|
 | `/` | Mulberry Silk Pillowcases & Sleep Sets \| {{BRAND_NAME}} | 22 momme, grade 6A mulberry silk pillowcases, eye masks and gift sets, dispatched from the UK. Every order has a 1 in 6 chance of being free. | Yes |
 | `/products/silk-sleep-set` | Silk Pillowcase & Eye Mask Gift Set, 22 Momme \| {{BRAND_NAME}} | A 22 momme mulberry silk pillowcase and contoured eye mask in a pouch and gift box. £59, dispatched from the UK in 1–2 working days. | Yes |
-| `/products/silk-pillowcase` | 22 Momme Mulberry Silk Pillowcase, UK \| {{BRAND_NAME}} | Grade 6A mulberry silk on both sides, hidden zip, Standard or King. £39 in Champagne or Midnight, dispatched from the UK. | Yes |
+| `/products/silk-pillowcase` | 22 Momme Mulberry Silk Pillowcase, UK \| {{BRAND_NAME}} | Grade 6A mulberry silk on both sides, hidden zip, Standard or King. £39 in four colours, dispatched from the UK. | Yes |
+| `/products/silk-pillowcase-pair` | Silk Pillowcase Pair, 22 Momme Mulberry Silk \| {{BRAND_NAME}} | Two 22 momme mulberry silk pillowcases in one colour and size. £69 for two, free UK delivery, dispatched from the UK. | Yes |
 | `/products/contoured-eye-mask` | Contoured Mulberry Silk Eye Mask \| {{BRAND_NAME}} | A contoured 19 momme mulberry silk eye mask that sits away from your eyes, with a silk-wrapped band. £24, dispatched from the UK. | Yes |
 | `/products/silk-scrunchies` | Mulberry Silk Scrunchies, 3-Pack \| {{BRAND_NAME}} | Three mulberry silk scrunchies with a covered elastic core and no metal join. £15 for three, dispatched from the UK. | Yes |
 | `/pages/faq` | Questions: Silk, Sizes, Delivery & Returns \| {{BRAND_NAME}} | What momme and grade 6A mean, which pillowcase size to choose, how to wash silk, delivery, returns and how the dice roll works. | Yes |
 | `/pages/about` | About Us: Silk With the Numbers on the Label \| {{BRAND_NAME}} | A small UK silk shop that prints momme, grade and certificate on every product. Run by Quiet Space Ltd. | Yes |
-| `/pages/delivery` | Delivery & Returns \| {{BRAND_NAME}} | Royal Mail Tracked 48 from the UK, free over {{FREE_DELIVERY_THRESHOLD}}, otherwise £3.95. 14 days from delivery to change your mind. | Yes |
+| `/pages/delivery` | Delivery & Returns \| {{BRAND_NAME}} | Royal Mail Tracked 48 from the UK, free over £35, otherwise £3.95. 14 days from delivery to change your mind. | Yes |
 | `/journal/how-to-choose-a-silk-pillowcase` | How to Choose a Silk Pillowcase: Momme, Grade, Labels | What momme, grade 6A and certificates mean, how 19 and 22 momme differ, and how to tell silk from satin before you buy. | Yes |
 | `/journal/how-to-wash-silk` | How to Wash a Silk Pillowcase (Machine & Hand) | Step-by-step: washing silk by machine or by hand, which detergent to use, how to dry and iron it, and the mistakes that damage it. | Yes |
 | `/policies/returns` | Returns & Refunds \| {{BRAND_NAME}} | 14 days from delivery to change your mind, how to return an item, refunds and faulty goods. | Yes |
@@ -35,7 +36,7 @@ internal: true
 ## Structured data
 
 - Product pages: `Product` with `offers` (price, `priceCurrency: GBP`, availability), `brand: {{BRAND_NAME}}`, `material: "Mulberry silk"`. **No `aggregateRating` or `review` until real verified reviews exist.**
-- Shipping and returns: `OfferShippingDetails` (Tracked 48, £3.95, free over {{FREE_DELIVERY_THRESHOLD}}) and `MerchantReturnPolicy` (14 days) on each offer.
+- Shipping and returns: `OfferShippingDetails` (Tracked 48, £3.95, free over £35) and `MerchantReturnPolicy` (14 days) on each offer.
 - FAQ page: `FAQPage` markup is optional; Google shows FAQ rich results to few sites, but the structure helps AI answers.
 - Articles: `Article` with `datePublished`, `dateModified` and a real named author once the owner decides on bylines.
 

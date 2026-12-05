@@ -30,4 +30,4 @@ Registered office: {{REGISTERED_ADDRESS}}.
 - [ ] Footer above, with both unsubscribe links working.
 - [ ] No health, sleep-improvement, skin or hair claims. No countdowns, "was" prices or false scarcity.
 - [ ] Any mention of the dice includes the block above (or links to it directly next to the mention, for very short mentions such as a preview line).
-- [ ] Every price shown includes the delivery position (free over {{FREE_DELIVERY_THRESHOLD}} or £3.95).
+- [ ] Every price shown includes the delivery position (free over £35 or £3.95).

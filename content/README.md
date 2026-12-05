@@ -15,7 +15,7 @@ Markdown the storefront renders (agent A3) and that Klaviyo emails are built fro
 | Folder | Files | Rendered at |
 |---|---|---|
 | `policies/` | `returns`, `shipping`, `privacy`, `cookies`, `terms-of-sale`, `roll-a-6-terms` | `/policies/<slug>` |
-| `products/` | `silk-sleep-set`, `silk-pillowcase`, `contoured-eye-mask`, `silk-scrunchies` | `/products/<slug>` (long description) |
+| `products/` | `silk-sleep-set` (incl. the £29 second-pillowcase add-on), `silk-pillowcase`, `silk-pillowcase-pair`, `contoured-eye-mask`, `silk-scrunchies` | `/products/<slug>` (long description) |
 | `pages/` | `faq`, `about`, `delivery` | `/pages/<slug>` |
 | `seo/` | `keyword-map`, `metadata` (internal) · `articles/how-to-choose-a-silk-pillowcase`, `articles/how-to-wash-silk` | Articles at `/journal/<slug>` |
 | `email/` | `waitlist-launch`, `welcome-1..3`, `_footer` (internal) | Not rendered; copied into Klaviyo |
@@ -30,7 +30,7 @@ Markdown the storefront renders (agent A3) and that Klaviyo emails are built fro
 | `last_reviewed` | Date the content was last checked (YYYY-MM-DD) |
 | `status: draft` | Show nothing publicly marked draft without the owner's sign-off |
 | `internal: true` | Planning file; the storefront must not render it |
-| Product extras | `price_gbp`, `colours_launch`, `colours_later`, `sizes`, `pack` (the backend's product data is the source of truth; these are for checking) |
+| Product extras | `price_gbp`, `colours_launch`, `sizes`, `pack` (the backend's product data is the source of truth; these are for checking) |
 | Email extras | `send` (timing and audience) |
 
 Rendering notes for the storefront:
@@ -43,14 +43,13 @@ Rendering notes for the storefront:
 | Placeholder | What it is | Current value / status | Who decides |
 |---|---|---|---|
 | `{{BRAND_NAME}}` | Sleep store trading name | Working name "Evenfall"; final name by mid week 2 (F2-01) | Owner |
-| `{{FREE_DELIVERY_THRESHOLD}}` | Order value for free delivery, e.g. "£35" | **£35 in the storefront** (`brands/sleep.ts`), £50 in HANDOVER.md; still to be confirmed | Owner |
 | `{{PROMO_START}}` | "Roll a 6" start date | Undecided. Suggested: launch day | Owner (M-3) |
 | `{{PROMO_END}}` | "Roll a 6" end date | Undecided. Suggested: 31 Mar 2027, then review | Owner (M-3) |
 | `{{LAUNCH_DATE}}` | Store launch date | Undecided: Tue 29 Dec or Tue 5 Jan (5 Jan recommended) | Owner |
 | `{{COMPANY_NUMBER}}` | Quiet Space Ltd company number | After incorporation (F1-03) | Companies House |
 | `{{REGISTERED_ADDRESS}}` | Registered office address | After incorporation | Owner |
 | `{{OEKO_TEX_CERT}}` | Certificate sentence, e.g. "OEKO-TEX® STANDARD 100, certificate no. XXXX, check it at oeko-tex.com." | **No certificate claim until the number is verified** in the OEKO-TEX Label Check. If none, replace with "Certificate details will appear here once verified." | Owner, after samples |
-| `{{DELIVERY_AREA}}` | Where we deliver | UK including Northern Ireland; **Channel Islands and Isle of Man undecided**. Proposed text: "the UK (England, Scotland, Wales and Northern Ireland)" | Owner |
+| `{{DELIVERY_AREA}}` | Where we deliver | **Undecided**: Great Britain at least; Northern Ireland, Channel Islands and Isle of Man all undecided | Owner |
 | `{{SUPPORT_EMAIL}}` | Customer service address | Needs the domain | Owner |
 | `{{PRIVACY_EMAIL}}` | Data-rights address (can be the same as support) | Needs the domain | Owner |
 | `{{DOMAIN}}` | Store domain, e.g. `https://…` | Needs the brand name | Owner |
@@ -60,6 +59,7 @@ Rendering notes for the storefront:
 | `{{PROMO_ORDER_CAP}}` | Optional max refund per winning order | **Undecided** (commented-out clause) | Owner |
 | `{{WAITLIST_PERK_LINE}}` | Launch-email line about any waitlist perk | Undecided (M-2). Recommended: 24-hour early access, no discount | Owner |
 | `{{FOUNDER_FIRST_NAME}}` | Email sign-off | Owner's choice of name/persona | Owner |
+| `{{PAIR_PACKAGING}}` | How the Pillowcase Pair is packed (gift box, sleeve or pouch) | Undecided | Owner |
 | `{{SCRUNCHIE_SPEC}}` | Scrunchie momme/size | From the approved sample | Owner, after samples |
 | `{{SCRUNCHIE_PACK_COLOURS}}` | Colours in the 3-pack | From the approved sample | Owner |
 | `{{EYE_MASK_FILLING}}` | Mask inner layer/filling | From the approved sample | Owner, after samples |
@@ -77,4 +77,5 @@ Planned specs (22 momme pillowcase, 19 momme mask, grade 6A, hidden zip, sizes 5
 - No OEKO-TEX (or any certificate) claim until verified.
 - Every mention of the dice roll states "1 in 6" and links to the full terms; significant terms block in `email/_footer.md`.
 - Competitor structure modelled, never their wording. No competitor names in public copy.
-- Copy for the £110 two-set tier, £69 Pillowcase Pair and £29 second-pillowcase add-on is **not written**: those offers aren't approved.
+- Decided values used directly: free delivery from £35 (D-022); four Set colours Champagne, Midnight, Mist, Oat (D-023); Pillowcase Pair £69 and second-pillowcase add-on £29 (D-024).
+- Copy for the £110 two-set and £79 Complete Set is **not written** (held back as later tests, D-024).

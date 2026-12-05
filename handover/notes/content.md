@@ -16,7 +16,14 @@
 
 Every file has frontmatter `title`, `description`, `slug`, `last_reviewed` (+ `status: draft`, `internal: true` for planning files).
 
-**Not written on purpose:** copy for the £110 two-set tier, £69 Pillowcase Pair and £29 add-on (not approved); the "one free size swap" (proposed, not approved); any certificate claim.
+**Not written on purpose:** copy for the £110 two-set and £79 Complete Set (held back, D-024); the "one free size swap" (not approved); any certificate claim.
+
+**Update 2026-12-05 (owner decisions from the coordinator):** D-022 free delivery from £35 is now written in everywhere (the placeholder is gone). D-023: four colours (Champagne, Midnight, Mist, Oat). D-024: new `content/products/silk-pillowcase-pair.md` (£69) and a "second pillowcase, £29" section on the set page, plus FAQ, launch email, metadata and keyword-map entries. Delivery area placeholder now also leaves Northern Ireland undecided.
+
+**Assumptions to confirm (coordinator/owner):**
+- D-023 names the Set. I applied the four colours to the single Pillowcase, Pair and Eye Mask too, since they're the same silk stock. Change back if singles launch in fewer colours.
+- The £29 add-on: same colour and size as the set's pillowcase, only with the set, one per set, packed with the set (no own gift box). Matches the prototype; A3 should build the same rules.
+- Pair packaging is a placeholder `{{PAIR_PACKAGING}}`.
 
 ## 2. How to check it
 - Placeholders: `grep -rhoE "\{\{[A-Z0-9_]+\}\}" content | sort -u` → all listed in `content/README.md`.
@@ -28,10 +35,10 @@ Every file has frontmatter `title`, `description`, `slug`, `last_reviewed` (+ `s
 | # | Where | Issue | Suggested fix |
 |---|---|---|---|
 | 1 | `store/storefront/brands/sleep.ts` (agent/storefront-scaffold) `promotion.terms` | Missing **start/end dates**, "to your **original payment method**" and a **link to full T&Cs**, all required before purchase by §2b / CAP 8.17 | Use the "Summary" paragraph in `content/policies/roll-a-6-terms.md` (or the block in `content/email/_footer.md`) verbatim, plus a link to `/policies/roll-a-6-terms` |
-| 2 | `brands/sleep.ts` `shipping.freeOverPence: 3500` and announcement "Free UK delivery over £35" vs `handover/HANDOVER.md` "free over £50" | Threshold undecided (optimiser proposal) | Owner decides; content uses `{{FREE_DELIVERY_THRESHOLD}}`. Storefront should read the same config value into content |
+| 2 | `brands/sleep.ts` £35 vs `handover/HANDOVER.md` £50 | **Resolved by D-022 (£35).** HANDOVER.md still says £50 | Coordinator: update HANDOVER.md |
 | 3 | `brands/sleep.ts` "UK residents 18+" | Matches content, but the delivery area (Channel Islands / Isle of Man) is undecided | Use the same `{{DELIVERY_AREA}}` value in both |
 | 4 | Prototype `mockups/sleep-store/index.html` promo fine print: "Runs from [launch date] until further notice, with 30 days' notice of any end date" | §2b needs a stated end date | Use `{{PROMO_START}}`–`{{PROMO_END}}` as in the terms |
-| 5 | Prototype product page: "One free size swap", "Two sets £110", "Add a second pillowcase, £29" | Not approved offers | Don't carry into the storefront until the owner approves |
+| 5 | Prototype product page: "One free size swap", "Two sets £110" | Not approved (D-024 approves only the £69 pair and £29 add-on) | Don't carry these two into the storefront. Prototype also shows only Champagne and "Mist and Oat arrive later"; D-023 makes all four launch colours |
 | 6 | `marketing/email/04` and `07` link to `{{DOMAIN}}/promotion-terms` and `{{DOMAIN}}/privacy` | Content slugs are `/policies/roll-a-6-terms` and `/policies/privacy` | Pick one URL scheme (or add redirects) |
 | 7 | `marketing/email/` 01–03 and 07 overlap with `content/email/` | Two launch emails | Proposal: `marketing/email/` = pre-launch waitlist sequence (incl. launch day); `content/email/welcome-1..3` = the store's **post-launch** welcome flow; `content/email/_footer.md` = the one footer + promo block. Coordinator picks one launch email |
 | 8 | `stores/sleep/brand.md` §4 taglines "Hotel-quality sleep…" and "Sleep cooler. Wake better." | Sleep-improvement claims under §2c | Retire them; keep "Luxury silk, honestly priced." |
@@ -42,8 +49,9 @@ Every file has frontmatter `title`, `description`, `slug`, `last_reviewed` (+ `s
 ## 4. Questions for the owner (plain English, recommended option first)
 1. **Return postage:** when someone simply changes their mind, who pays to post it back? *Recommended: the customer pays, unless the item is faulty or wrong.* (If we don't say, the law says we pay.)
 2. **Dice dates:** when does "Roll a 6" start and end? *Recommended: launch day to 31 March 2027, then review.* The terms must state both.
-3. **Free delivery:** £35 or £50? *Recommended: £35, as the optimiser suggested (every silk piece ships free).*
-4. **Where we deliver:** UK including Northern Ireland, yes. Channel Islands and Isle of Man? *Recommended: not at launch (customs paperwork and Royal Mail pricing differ).*
+3. ~~Free delivery threshold~~ Answered: £35 (D-022).
+4. **Where we deliver:** Great Britain, yes. Northern Ireland, Channel Islands and Isle of Man? *Recommended: include Northern Ireland (Royal Mail Tracked 48 covers it at the same price; EU product-safety rules apply there, so check supplier paperwork); leave out the Channel Islands and Isle of Man at launch (customs paperwork).*
+7. **Pillowcase Pair packaging:** gift box, or a simpler sleeve? *Recommended: the same midnight gift box, so the pair works as a gift too (check the cost per box with the supplier).*
 5. **Cap on a winning order:** should a 6 refund be capped (for example, at £150 of items)? *Recommended: yes, a cap, so one big order can't cost more than we budgeted.*
 6. **Emails across brands:** when Studio and Ritual launch, should Sleep customers ever hear about them? *Recommended: only if they tick a separate, unticked box. Never automatically.*
 

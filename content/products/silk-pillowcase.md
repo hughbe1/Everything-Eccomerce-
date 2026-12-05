@@ -1,11 +1,10 @@
 ---
 title: Silk Pillowcase
-description: 22 momme, grade 6A mulberry silk pillowcase with a hidden zip. Silk on both sides. Standard or King, Champagne or Midnight. £39.
+description: 22 momme, grade 6A mulberry silk pillowcase with a hidden zip. Silk on both sides. Standard or King, Champagne, Midnight, Mist or Oat. £39.
 slug: silk-pillowcase
 last_reviewed: 2026-12-05
 price_gbp: 39
-colours_launch: [Champagne, Midnight]
-colours_later: [Mist, Oat]
+colours_launch: [Champagne, Midnight, Mist, Oat]
 sizes: ["Standard 50 × 75 cm", "King 50 × 90 cm"]
 status: draft
 ---
@@ -23,7 +22,7 @@ A 22 momme mulberry silk pillowcase with silk on both sides and a hidden zip tha
 - 22 momme, grade 6A, 100% mulberry silk on both sides
 - Hidden zip closure
 - Standard (50 × 75 cm) or King (50 × 90 cm)
-- Champagne or Midnight; Mist and Oat coming later
+- Champagne, Midnight, Mist or Oat
 - Dispatched from the UK in 1–2 working days
 
 ## Specification
@@ -59,7 +58,7 @@ Woven and sewn in China from grade 6A mulberry silk, then held and dispatched fr
 
 ## Delivery and returns
 
-Royal Mail Tracked 48: free on orders of {{FREE_DELIVERY_THRESHOLD}} or more, otherwise £3.95. 14 days from delivery to change your mind.
+Royal Mail Tracked 48: free on orders of £35 or more, otherwise £3.95. 14 days from delivery to change your mind.
 
 ## A note on claims
 
