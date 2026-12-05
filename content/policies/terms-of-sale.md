@@ -18,7 +18,7 @@ These terms apply to orders placed with {{BRAND_NAME}} through our website by co
 
 ## 2. Who can buy
 
-You must be 18 or over and buying as a consumer, with a delivery address in {{DELIVERY_AREA}}.
+You must be 18 or over and buying as a consumer, with a delivery address in the UK, the Channel Islands or the Isle of Man. For Channel Islands orders, any import duty or GST charged by island customs is payable by you on delivery (see our [delivery policy](/policies/shipping)).
 
 ## 3. Products
 

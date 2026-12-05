@@ -20,6 +20,12 @@ Every file has frontmatter `title`, `description`, `slug`, `last_reviewed` (+ `s
 
 **Update 2026-12-05 (owner decisions from the coordinator):** D-022 free delivery from £35 is now written in everywhere (the placeholder is gone). D-023: four colours (Champagne, Midnight, Mist, Oat). D-024: new `content/products/silk-pillowcase-pair.md` (£69) and a "second pillowcase, £29" section on the set page, plus FAQ, launch email, metadata and keyword-map entries. Delivery area placeholder now also leaves Northern Ireland undecided.
 
+**Update 2 (2026-12-05):** D-025 launch Tue 5 Jan 2027 is written into the launch email. D-026: delivery policy, delivery page, FAQ and terms of sale now cover the whole UK plus the Channel Islands and Isle of Man, with the Channel Islands customs line (possible import duty/GST paid on delivery, longer delivery). `{{LAUNCH_DATE}}` and `{{DELIVERY_AREA}}` placeholders are gone. Dice dates stay `{{PROMO_START}}`/`{{PROMO_END}}`.
+
+**⚠️ Compliance flags for the coordinator:**
+- **"Most chosen" tag (D-027).** Not used anywhere in `content/`. In the storefront/prototype it's a factual claim ("more people choose this than anything else"). With no sales before launch it can't be true, so it's a misleading-practice risk under the DMCC Act 2024 / CPRs (knowledge/10-legal-ops §2). **Before launch: either back it with real order data (e.g. most units sold in the last 30 days, checked and dated) or change it to a non-factual label such as "Our pick" or "Start here".** A3 should make the label text a brand-config value so it can change without code.
+- **Dice roll and island orders (D-026).** The promotion terms are written for UK law (Gambling Act 2005), which doesn't cover Jersey, Guernsey or the Isle of Man; they have their own gambling laws. I wrote the terms so **island orders don't get a roll** (safest default, matches the storefront's "UK residents 18+"). This needs: owner OK (question 8 below), legal review, and A2/A3 to skip the roll and show the exclusion for JE/GY/IM postcodes.
+
 **Assumptions to confirm (coordinator/owner):**
 - D-023 names the Set. I applied the four colours to the single Pillowcase, Pair and Eye Mask too, since they're the same silk stock. Change back if singles launch in fewer colours.
 - The £29 add-on: same colour and size as the set's pillowcase, only with the set, one per set, packed with the set (no own gift box). Matches the prototype; A3 should build the same rules.
@@ -36,7 +42,7 @@ Every file has frontmatter `title`, `description`, `slug`, `last_reviewed` (+ `s
 |---|---|---|---|
 | 1 | `store/storefront/brands/sleep.ts` (agent/storefront-scaffold) `promotion.terms` | Missing **start/end dates**, "to your **original payment method**" and a **link to full T&Cs**, all required before purchase by §2b / CAP 8.17 | Use the "Summary" paragraph in `content/policies/roll-a-6-terms.md` (or the block in `content/email/_footer.md`) verbatim, plus a link to `/policies/roll-a-6-terms` |
 | 2 | `brands/sleep.ts` £35 vs `handover/HANDOVER.md` £50 | **Resolved by D-022 (£35).** HANDOVER.md still says £50 | Coordinator: update HANDOVER.md |
-| 3 | `brands/sleep.ts` "UK residents 18+" | Matches content, but the delivery area (Channel Islands / Isle of Man) is undecided | Use the same `{{DELIVERY_AREA}}` value in both |
+| 3 | `brands/sleep.ts` "UK residents 18+" vs D-026 island delivery | Island orders would see the dice terms but aren't UK residents | Show "UK delivery addresses only" in the promo text; A2 skips the roll for JE/GY/IM postcodes (see compliance flags) |
 | 4 | Prototype `mockups/sleep-store/index.html` promo fine print: "Runs from [launch date] until further notice, with 30 days' notice of any end date" | §2b needs a stated end date | Use `{{PROMO_START}}`–`{{PROMO_END}}` as in the terms |
 | 5 | Prototype product page: "One free size swap", "Two sets £110" | Not approved (D-024 approves only the £69 pair and £29 add-on) | Don't carry these two into the storefront. Prototype also shows only Champagne and "Mist and Oat arrive later"; D-023 makes all four launch colours |
 | 6 | `marketing/email/04` and `07` link to `{{DOMAIN}}/promotion-terms` and `{{DOMAIN}}/privacy` | Content slugs are `/policies/roll-a-6-terms` and `/policies/privacy` | Pick one URL scheme (or add redirects) |
@@ -50,10 +56,11 @@ Every file has frontmatter `title`, `description`, `slug`, `last_reviewed` (+ `s
 1. **Return postage:** when someone simply changes their mind, who pays to post it back? *Recommended: the customer pays, unless the item is faulty or wrong.* (If we don't say, the law says we pay.)
 2. **Dice dates:** when does "Roll a 6" start and end? *Recommended: launch day to 31 March 2027, then review.* The terms must state both.
 3. ~~Free delivery threshold~~ Answered: £35 (D-022).
-4. **Where we deliver:** Great Britain, yes. Northern Ireland, Channel Islands and Isle of Man? *Recommended: include Northern Ireland (Royal Mail Tracked 48 covers it at the same price; EU product-safety rules apply there, so check supplier paperwork); leave out the Channel Islands and Isle of Man at launch (customs paperwork).*
-7. **Pillowcase Pair packaging:** gift box, or a simpler sleeve? *Recommended: the same midnight gift box, so the pair works as a gift too (check the cost per box with the supplier).*
+4. ~~Where we deliver~~ Answered: whole UK + Channel Islands + Isle of Man (D-026).
 5. **Cap on a winning order:** should a 6 refund be capped (for example, at £150 of items)? *Recommended: yes, a cap, so one big order can't cost more than we budgeted.*
 6. **Emails across brands:** when Studio and Ritual launch, should Sleep customers ever hear about them? *Recommended: only if they tick a separate, unticked box. Never automatically.*
+7. **Pillowcase Pair packaging:** gift box, or a simpler sleeve? *Recommended: the same midnight gift box, so the pair works as a gift too (check the cost per box with the supplier).*
+8. **Dice roll for island orders:** orders to the Channel Islands and Isle of Man would be covered by their own gambling laws, which we haven't checked. Should those orders get a dice roll? *Recommended: no roll for island orders at launch (the terms already say so); revisit after legal advice.*
 
 ## 5. Owner tasks this creates
 - [ ] Answer the 6 questions above (10 m)

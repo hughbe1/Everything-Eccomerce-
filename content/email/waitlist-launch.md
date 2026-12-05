@@ -1,11 +1,11 @@
 ---
 title: Waitlist launch email
-description: Internal. Sent to the waitlist (consented contacts only) on {{LAUNCH_DATE}} when the store opens.
+description: Internal. Sent to the waitlist (consented contacts only) on Tue 5 Jan 2027 when the store opens.
 slug: email-waitlist-launch
 last_reviewed: 2026-12-05
 internal: true
 status: draft
-send: "{{LAUNCH_DATE}}, 08:00, waitlist segment (consented only)"
+send: "Tue 5 Jan 2027, 08:00, waitlist segment (consented only)"
 ---
 
 > Overlap: `marketing/email/07-launch-day.md` covers the same send. The coordinator picks one for Klaviyo (see handover/notes/content.md). This version uses the policy paths in `content/`.

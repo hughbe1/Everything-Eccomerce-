@@ -19,7 +19,7 @@ status: draft
 | Dispatch | From our UK stock in 1–2 working days |
 | Cut-off | Orders placed by 2pm on a working day are usually dispatched the same or next working day |
 | Typical delivery | 2–3 working days from your order |
-| Where we deliver | {{DELIVERY_AREA}} |
+| Where we deliver | The UK, the Channel Islands and the Isle of Man |
 
 The delivery cost is shown on the product page, in your basket and before you pay. There are no other fees.
 
@@ -35,7 +35,21 @@ When your order is dispatched we email you a Royal Mail tracking link. Royal Mai
 
 ## Where we deliver
 
-We deliver to {{DELIVERY_AREA}}. We don't ship outside this area yet. If your address isn't accepted at checkout, please email {{SUPPORT_EMAIL}} and we'll tell you if we can help.
+We deliver to the UK (England, Scotland, Wales and Northern Ireland), the Channel Islands and the Isle of Man, at the same prices. We don't ship outside this area yet.
+
+### Channel Islands
+
+Jersey, Guernsey and the other Channel Islands are outside the UK for VAT and customs. Orders to them travel with a customs declaration, may take a few days longer than the times above, and your island's customs may charge import duty or GST, which you pay to the carrier or customs on delivery. We don't collect these charges at checkout.
+
+### Isle of Man
+
+Orders to the Isle of Man don't need a customs declaration. Delivery may take a day or two longer than on the mainland.
+
+### Scottish Highlands and islands, Northern Ireland
+
+Same price and service. Royal Mail delivery can take a day longer to some remote addresses.
+
+<!-- D-026 (owner, 2026-12-05). Re-check Royal Mail Tracked 48 coverage, transit times and customs requirements for Jersey/Guernsey on royalmail.com before launch, and after the first island orders check whether a surcharge is needed (D-026 revisit). --> If your address isn't accepted at checkout, please email {{SUPPORT_EMAIL}} and we'll tell you if we can help.
 
 ## Gift orders
 

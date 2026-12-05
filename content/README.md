@@ -45,11 +45,9 @@ Rendering notes for the storefront:
 | `{{BRAND_NAME}}` | Sleep store trading name | Working name "Evenfall"; final name by mid week 2 (F2-01) | Owner |
 | `{{PROMO_START}}` | "Roll a 6" start date | Undecided. Suggested: launch day | Owner (M-3) |
 | `{{PROMO_END}}` | "Roll a 6" end date | Undecided. Suggested: 31 Mar 2027, then review | Owner (M-3) |
-| `{{LAUNCH_DATE}}` | Store launch date | Undecided: Tue 29 Dec or Tue 5 Jan (5 Jan recommended) | Owner |
 | `{{COMPANY_NUMBER}}` | Quiet Space Ltd company number | After incorporation (F1-03) | Companies House |
 | `{{REGISTERED_ADDRESS}}` | Registered office address | After incorporation | Owner |
 | `{{OEKO_TEX_CERT}}` | Certificate sentence, e.g. "OEKO-TEX® STANDARD 100, certificate no. XXXX, check it at oeko-tex.com." | **No certificate claim until the number is verified** in the OEKO-TEX Label Check. If none, replace with "Certificate details will appear here once verified." | Owner, after samples |
-| `{{DELIVERY_AREA}}` | Where we deliver | **Undecided**: Great Britain at least; Northern Ireland, Channel Islands and Isle of Man all undecided | Owner |
 | `{{SUPPORT_EMAIL}}` | Customer service address | Needs the domain | Owner |
 | `{{PRIVACY_EMAIL}}` | Data-rights address (can be the same as support) | Needs the domain | Owner |
 | `{{DOMAIN}}` | Store domain, e.g. `https://…` | Needs the brand name | Owner |
@@ -77,5 +75,5 @@ Planned specs (22 momme pillowcase, 19 momme mask, grade 6A, hidden zip, sizes 5
 - No OEKO-TEX (or any certificate) claim until verified.
 - Every mention of the dice roll states "1 in 6" and links to the full terms; significant terms block in `email/_footer.md`.
 - Competitor structure modelled, never their wording. No competitor names in public copy.
-- Decided values used directly: free delivery from £35 (D-022); four Set colours Champagne, Midnight, Mist, Oat (D-023); Pillowcase Pair £69 and second-pillowcase add-on £29 (D-024).
+- Decided values used directly: launch Tue 5 Jan 2027 (D-025); delivery to the whole UK plus the Channel Islands and Isle of Man (D-026), with the promotion limited to UK addresses pending owner/legal sign-off; free delivery from £35 (D-022); four Set colours Champagne, Midnight, Mist, Oat (D-023); Pillowcase Pair £69 and second-pillowcase add-on £29 (D-024).
 - Copy for the £110 two-set and £79 Complete Set is **not written** (held back as later tests, D-024).

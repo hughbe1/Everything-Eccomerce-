@@ -56,7 +56,7 @@ Royal Mail Tracked 48 is free on orders of £35 or more; otherwise it's £3.95. 
 We dispatch from the UK in 1–2 working days. Orders placed by 2pm on a working day usually arrive in 2–3 working days.
 
 ### Where do you deliver?
-{{DELIVERY_AREA}}. More in our [delivery policy](/policies/shipping).
+To the UK (England, Scotland, Wales and Northern Ireland), the Channel Islands and the Isle of Man. Channel Islands orders go through customs, so they may take a few days longer and island customs may charge import duty or GST on delivery. More in our [delivery policy](/policies/shipping).
 
 ### Can I send it as a gift?
 Yes. Everything is gift-boxed or neatly packed. Tick "This is a gift" at checkout to add a card and leave prices off the delivery note.
@@ -81,7 +81,7 @@ No. Our prices are the same with or without it, and we never raise prices to pay
 No. One roll per paid order, and the result is fixed once it's made.
 
 ### Who can take part?
-UK residents aged 18 or over, ordering between {{PROMO_START}} and {{PROMO_END}}. [Full terms](/policies/roll-a-6-terms).
+UK residents aged 18 or over, with a UK delivery address (orders to the Channel Islands and Isle of Man aren't included), ordering between {{PROMO_START}} and {{PROMO_END}}. [Full terms](/policies/roll-a-6-terms).
 
 ### Do I have to send the items back if I win?
 No. You keep them.

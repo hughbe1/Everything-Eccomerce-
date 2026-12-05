@@ -13,7 +13,7 @@ status: draft
 - **Royal Mail Tracked 48**, dispatched from our UK stock in 1–2 working days.
 - **Free** on orders of £35 or more. Otherwise **£3.95**. The cost is always shown before you pay.
 - Order by **2pm** on a working day and it usually arrives in **2–3 working days**.
-- We deliver to {{DELIVERY_AREA}}.
+- We deliver to the UK, the Channel Islands and the Isle of Man. Channel Islands orders go through customs: they may take longer and island customs may charge import duty or GST on delivery.
 - You get a tracking link by email when your order leaves us.
 
 Full details: [delivery policy](/policies/shipping).
