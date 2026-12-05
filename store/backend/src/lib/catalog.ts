@@ -35,15 +35,25 @@ export type Offer = {
   active: boolean
 }
 
+export type DeliveryZone = {
+  code: string
+  name: string
+  countries: string[]
+  price_gbp: number
+  description: string
+}
+
 export type Catalog = {
   sales_channel: string
   pillar: string
+  channel: {
+    launch_date: string | null
+    dice_roll: { enabled: boolean; starts_at: string | null; ends_at: string | null }
+  }
   delivery: {
-    name: string
-    description: string
-    price_gbp: number
     free_delivery_threshold_gbp: number
-    countries: string[]
+    option_name: string
+    zones: DeliveryZone[]
   }
   option_values: Record<string, OptionValue[]>
   products: CatalogProduct[]
@@ -140,4 +150,19 @@ export function disabledValues(c: Catalog = catalog): string[] {
     .flat()
     .filter((v) => !v.enabled)
     .map((v) => v.value)
+}
+
+/** Every country we deliver to (Medusa region countries), from the delivery zones. */
+export function deliveryCountries(c: Catalog = catalog): string[] {
+  return [...new Set(c.delivery.zones.flatMap((z) => z.countries))]
+}
+
+/** Channel metadata the storefront and the dice roll read (launch date, dice dates). */
+export function channelMetadata(c: Catalog = catalog) {
+  const { launch_date, dice_roll } = c.channel
+  return {
+    launch_date,
+    dice_roll: { enabled: dice_roll.enabled, starts_at: dice_roll.starts_at, ends_at: dice_roll.ends_at },
+    pillar: c.pillar,
+  }
 }

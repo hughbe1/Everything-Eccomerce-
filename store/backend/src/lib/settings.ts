@@ -24,10 +24,19 @@ export const VAT_REGISTERED = bool(process.env.VAT_REGISTERED, false)
 
 export const UK_VAT_STANDARD_RATE = 20 // % (gov.uk VAT rates, checked 2026-12-05)
 
-export function ukTaxRate() {
-  return VAT_REGISTERED
-    ? { name: "UK VAT standard rate", code: "GB-VAT-20", rate: UK_VAT_STANDARD_RATE }
-    : { name: "No VAT (seller not VAT-registered)", code: "GB-NO-VAT", rate: 0 }
+/** Countries inside the UK VAT area. Jersey and Guernsey are outside it (exports). */
+export const UK_VAT_AREA = ["gb", "im"]
+
+/**
+ * Default tax rate for a delivery country. Not registered: 0% everywhere.
+ * Registered: 20% for GB and the Isle of Man; 0% for Jersey and Guernsey,
+ * which are outside the UK VAT area (gov.uk VAT Notice 703, checked 2026-12-05;
+ * confirm with the accountant before registering).
+ */
+export function taxRateFor(country: string) {
+  if (!VAT_REGISTERED) return { name: "No VAT (seller not VAT-registered)", code: "NO-VAT", rate: 0 }
+  if (UK_VAT_AREA.includes(country)) return { name: "UK VAT standard rate", code: "GB-VAT-20", rate: UK_VAT_STANDARD_RATE }
+  return { name: "Outside UK VAT area (export)", code: "EXPORT-0", rate: 0 }
 }
 
 /** Names used by the seed and by other agents (storefront, payments, data). */

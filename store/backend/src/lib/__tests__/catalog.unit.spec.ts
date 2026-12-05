@@ -1,4 +1,4 @@
-import { catalog, disabledValues, offerDiscount, planCatalog } from "../catalog"
+import { catalog, channelMetadata, deliveryCountries, disabledValues, offerDiscount, planCatalog } from "../catalog"
 
 describe("sleep catalogue plan", () => {
   const plan = planCatalog()
@@ -57,13 +57,24 @@ describe("sleep catalogue plan", () => {
     expect(byHandle["silk-sleep-set"].variants.map((v) => v.storefront_id)).toContain("silk-sleep-set--champagne-standard")
   })
 
-  it("free delivery from £35 (D-022), Tracked 48 £3.95, UK only", () => {
+  it("free delivery from £35 (D-022), £3.95 placeholder rate in every zone", () => {
     expect(catalog.delivery.free_delivery_threshold_gbp).toBe(35)
-    expect(catalog.delivery.price_gbp).toBe(3.95)
-    expect(catalog.delivery.countries).toEqual(["gb"])
+    expect(catalog.delivery.zones.every((z) => z.price_gbp === 3.95)).toBe(true)
   })
 
-  it("does not show an unearned 'Most chosen' badge by default", () => {
-    expect(catalog.products.find((p) => p.handle === "silk-sleep-set")!.badge).toBeNull()
+  it("delivers to the whole UK, Channel Islands and Isle of Man (D-026)", () => {
+    expect(deliveryCountries().sort()).toEqual(["gb", "gg", "im", "je"])
+    expect(catalog.delivery.zones.map((z) => z.code)).toEqual(["gb", "je", "gg", "im"])
+  })
+
+  it("launch date 5 Jan 2027 (D-025); dice dates stay open", () => {
+    expect(channelMetadata()).toMatchObject({
+      launch_date: "2027-01-05",
+      dice_roll: { enabled: true, starts_at: null, ends_at: null },
+    })
+  })
+
+  it("keeps the owner's 'Most chosen' badge (D-027, compliance check pending)", () => {
+    expect(catalog.products.find((p) => p.handle === "silk-sleep-set")!.badge).toBe("Most chosen")
   })
 })

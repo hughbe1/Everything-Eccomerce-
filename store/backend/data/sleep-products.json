@@ -1,18 +1,64 @@
 {
-  "_readme": "Sleep store catalogue, offers and delivery settings: the one place to change prices. GBP in pounds, VAT-inclusive. Sources: stores/sleep/products.md (2026-12-04), owner decisions D-022 to D-024 (2026-12-05), storefront mock catalog (PR #1). Specs are planned and get verified when samples arrive. Weights and stock are placeholders. After editing: fresh DB -> npm run db:reset; existing DB -> npm run settings:apply (delivery + offers) or edit products in Admin.",
+  "_readme": "Sleep store catalogue, offers and delivery settings: the one place to change prices. GBP in pounds, VAT-inclusive. Sources: stores/sleep/products.md (2026-12-04), owner decisions D-022 to D-027 (2026-12-05), storefront mock catalog (PR #1). Specs are planned and get verified when samples arrive. Weights and stock are placeholders. After editing: fresh DB -> npm run db:reset; existing DB -> npm run settings:apply (delivery + offers) or edit products in Admin.",
   "_not_seeded": "Later tests, not at launch (D-024): Couple's Set two sets £110, Complete Set £79.",
   "sales_channel": "sleep",
   "pillar": "rest",
+  "channel": {
+    "_readme": "Per-store settings written to the sales channel's metadata (seed + npm run settings:apply), so the storefront and the dice roll (A2) read them per store.",
+    "launch_date": "2027-01-05",
+    "_launch_note": "D-025 (owner, 2026-12-05): Tue 5 Jan 2027.",
+    "dice_roll": {
+      "enabled": true,
+      "starts_at": null,
+      "ends_at": null,
+      "_note": "Dates still open (owner). null = not scheduled. ISO dates, e.g. 2027-01-05T00:00:00Z. Read by A2 from sales_channel.metadata.dice_roll."
+    }
+  },
   "delivery": {
-    "_readme": "Royal Mail Tracked 48. Free delivery when the items total (after discounts, VAT-inclusive) reaches the threshold: GBP 35 (D-022, owner 2026-12-05).",
-    "name": "Royal Mail Tracked 48",
-    "description": "Tracked, usually 2-3 working days",
-    "price_gbp": 3.95,
+    "_readme": "D-026 (owner, 2026-12-05): whole UK + Channel Islands + Isle of Man. One zone per territory so each rate can change on its own. Rates are placeholders until carrier prices are checked. Free delivery from the threshold in every zone (D-022). Northern Ireland is part of country code GB, so it shares the GB zone (a separate NI rate would need a BT-postcode zone).",
     "free_delivery_threshold_gbp": 35,
-    "countries": [
-      "gb"
-    ],
-    "_countries_note": "Placeholder: delivery area not decided yet (UK mainland only vs whole UK incl. Highlands/NI/islands). Medusa region countries; seed-time only."
+    "option_name": "Royal Mail Tracked 48",
+    "zones": [
+      {
+        "code": "gb",
+        "name": "UK (Great Britain and Northern Ireland)",
+        "countries": [
+          "gb"
+        ],
+        "price_gbp": 3.95,
+        "description": "Tracked, usually 2-3 working days"
+      },
+      {
+        "code": "je",
+        "name": "Jersey",
+        "countries": [
+          "je"
+        ],
+        "price_gbp": 3.95,
+        "description": "Tracked, usually 3-5 working days",
+        "_note": "Placeholder rate and timing. Needs a customs declaration (CN22); the customer may pay Jersey GST on import."
+      },
+      {
+        "code": "gg",
+        "name": "Guernsey",
+        "countries": [
+          "gg"
+        ],
+        "price_gbp": 3.95,
+        "description": "Tracked, usually 3-5 working days",
+        "_note": "Placeholder rate and timing. Needs a customs declaration (CN22)."
+      },
+      {
+        "code": "im",
+        "name": "Isle of Man",
+        "countries": [
+          "im"
+        ],
+        "price_gbp": 3.95,
+        "description": "Tracked, usually 2-4 working days",
+        "_note": "Placeholder rate and timing. Inside the UK VAT area; no customs declaration."
+      }
+    ]
   },
   "option_values": {
     "Colour": [
@@ -72,8 +118,8 @@
         "grade": "6A mulberry silk",
         "care": "Machine wash 30° in the pouch"
       },
-      "_badge_note": "Placeholder, undecided: e.g. 'Most chosen'. Leave null until it is true (no unearned social proof). Copied to product.metadata.badge when set.",
-      "badge": null
+      "_badge_note": "D-027 (owner, 2026-12-05): keep 'Most chosen'. COMPLIANCE CHECK PENDING: with no sales it is an unsupported factual claim (DMCC). Before launch, back it with order data or reword (e.g. 'Our pick'). Set to null to remove.",
+      "badge": "Most chosen"
     },
     {
       "handle": "silk-pillowcase",

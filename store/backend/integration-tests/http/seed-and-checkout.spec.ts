@@ -36,10 +36,10 @@ medusaIntegrationTestRunner({
       return data.products[0].variants.find((v: any) => v.sku === planned.sku).id as string
     }
 
-    async function cartWith(items: { variant_id: string; quantity: number }[]) {
+    async function cartWith(items: { variant_id: string; quantity: number }[], to: typeof address = address) {
       const { data } = await api.post(
         "/store/carts",
-        { region_id: seed.regionId, email: "buyer@example.com", items, shipping_address: address, billing_address: address },
+        { region_id: seed.regionId, email: "buyer@example.com", items, shipping_address: to, billing_address: to },
         headers
       )
       const cartId = data.cart.id
@@ -71,7 +71,7 @@ medusaIntegrationTestRunner({
         })
         expect(regions).toHaveLength(1)
         expect(regions[0]).toMatchObject({ name: "United Kingdom", currency_code: "gbp" })
-        expect(regions[0].countries!.map((c: any) => c.iso_2)).toEqual(["gb"])
+        expect(regions[0].countries!.map((c: any) => c.iso_2).sort()).toEqual(["gb", "gg", "im", "je"])
 
         const prefs = await container
           .resolve(Modules.PRICING)
@@ -79,10 +79,16 @@ medusaIntegrationTestRunner({
         expect(prefs[0].is_tax_inclusive).toBe(true)
 
         const taxRates = await container.resolve(Modules.TAX).listTaxRates({})
-        expect(taxRates.map((r) => r.rate)).toEqual([0])
+        expect(taxRates.map((r) => r.rate)).toEqual([0, 0, 0, 0])
 
         const channels = await container.resolve(Modules.SALES_CHANNEL).listSalesChannels({
           name: ["sleep", "studio", "ritual"],
+        })
+        const sleep = channels.find((c) => c.name === "sleep")!
+        expect(sleep.metadata).toMatchObject({
+          launch_date: "2027-01-05",
+          dice_roll: { enabled: true, starts_at: null, ends_at: null },
+          pillar: "rest",
         })
         const disabled = Object.fromEntries(channels.map((c) => [c.name, c.is_disabled]))
         expect(disabled).toEqual({ sleep: false, studio: true, ritual: true })
@@ -158,6 +164,50 @@ medusaIntegrationTestRunner({
         await applySettings(getContainer(), catalog)
         const { option: atDefault } = await cartWith([{ variant_id: pillowcase, quantity: 1 }])
         expect(atDefault.amount).toBe(0)
+      })
+    })
+
+    describe("delivery area (D-026)", () => {
+      const islands = [
+        { country_code: "je", city: "St Helier", postal_code: "JE2 3AB" },
+        { country_code: "gg", city: "St Peter Port", postal_code: "GY1 1AA" },
+        { country_code: "im", city: "Douglas", postal_code: "IM1 1AA" },
+      ]
+
+      it.each(islands)("delivers to $country_code: £3.95 under £35, free from £35, order places", async (place) => {
+        const to = { ...address, ...place }
+        const mask = await variantId("contoured-eye-mask", { Colour: "Midnight" })
+        const { option: paid } = await cartWith([{ variant_id: mask, quantity: 1 }], to)
+        expect(paid.amount).toBe(3.95)
+
+        const set = await variantId("silk-sleep-set", { Colour: "Champagne", "Pillow size": "King" })
+        const { cartId, option } = await cartWith([{ variant_id: set, quantity: 1 }], to)
+        expect(option.amount).toBe(0)
+        await pay(cartId, "pp_system_default")
+        const { data } = await api.post(`/store/carts/${cartId}/complete`, {}, headers)
+        expect(data.type).toBe("order")
+        expect(data.order.total).toBe(59)
+      })
+
+      it("Northern Ireland (BT postcode) uses the UK zone", async () => {
+        const to = { ...address, city: "Belfast", postal_code: "BT1 1AA" }
+        const mask = await variantId("contoured-eye-mask", { Colour: "Midnight" })
+        const { option } = await cartWith([{ variant_id: mask, quantity: 1 }], to)
+        expect(option.amount).toBe(3.95)
+      })
+
+      it("each zone's rate is its own setting", async () => {
+        const jersey = { ...catalog.delivery.zones.find((z) => z.code === "je")!, price_gbp: 6.5 }
+        const changed: Catalog = {
+          ...catalog,
+          delivery: { ...catalog.delivery, zones: catalog.delivery.zones.map((z) => (z.code === "je" ? jersey : z)) },
+        }
+        await applySettings(getContainer(), changed)
+        const mask = await variantId("contoured-eye-mask", { Colour: "Midnight" })
+        const { option: je } = await cartWith([{ variant_id: mask, quantity: 1 }], { ...address, ...islands[0] })
+        expect(je.amount).toBe(6.5)
+        const { option: gb } = await cartWith([{ variant_id: mask, quantity: 1 }])
+        expect(gb.amount).toBe(3.95)
       })
     })
 

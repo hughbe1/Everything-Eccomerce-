@@ -1,4 +1,4 @@
-# Backend notes (agent A1, 2026-12-05; updated for D-022 to D-024 the same day)
+# Backend notes (agent A1, 2026-12-05; updated for D-022 to D-027 the same day)
 
 > Branch `agent/backend`. Owns `store/backend/**` and `store/docker-compose.yml`. Run instructions: `store/backend/README.md`.
 > Nothing here is final. The coordinator copies accepted rows into `decisions/DECISIONS.md` / `learnings/LEARNINGS.md`.
@@ -7,17 +7,19 @@
 - **Medusa 2.23.2** backend in `store/backend` (official starter, pinned), Node ≥ 22.22, plus `store/docker-compose.yml` (Postgres 16, Redis 7).
 - **One command** after `docker compose up -d`: `npm run local` (makes `.env` with random secrets, migrates, seeds, creates the admin user, starts server + admin on :9000).
 - **Multi-store** (T3-HANDOVER/04 §3): sales channels `sleep` (on), `studio`, `ritual` (off). Tags `pillar:rest|movement|ritual`. Only Sleep products seeded. B2B customer group "B2B: studios" + draft price list "Studio trade prices (stub)" with no prices.
-- **UK region**, GBP, prices VAT-inclusive, GB tax **0%**. One switch: `VAT_REGISTERED` (env) + `npm run settings:apply`.
+- **Region "United Kingdom"**: GB (incl. Northern Ireland), Jersey, Guernsey and Isle of Man (D-026). GBP, prices VAT-inclusive, one tax region per country at **0%**. One switch: `VAT_REGISTERED` + `npm run settings:apply`. When registered: GB and IM 20%, JE and GG 0% (outside the UK VAT area, exports; gov.uk VAT Notice 703, checked 2026-12-05; accountant to confirm).
+- **Channel settings** (in the `sleep` sales channel's metadata, from the data file's `channel` block): `launch_date` 2027-01-05 (D-025); `dice_roll` {enabled: true, starts_at: null, ends_at: null}, so the dates stay open until the owner sets them. A2 reads these per channel.
 - **Catalogue from one file** `store/backend/data/sleep-products.json`: Silk Sleep Set £59, Silk Pillowcase £39, **Silk Pillowcase Pair £69**, Contoured Eye Mask £24, Silk Scrunchies £15 (prices from `stores/sleep/products.md` 2026-12-04 and D-024). Handles, option titles ("Colour", "Pillow size") and values match the storefront mock catalog (PR #1). Each variant carries `metadata.storefront_id` = the mock catalog variant id.
 - **Colours (D-023):** the set launches in Champagne, Midnight, Mist and Oat × Standard/King (8 variants). Pillowcase and Pair also get all 4 so the add-on and the Pair can match any set colour (my assumption, see §4). Mask and scrunchies stay at Champagne/Midnight (a per-product `only` list in the data file).
 - **Offers (D-024):**
   - **Pillowcase Pair £69** = its own product whose variants are **inventory kits**: each Pair takes 2 of the matching single pillowcase from stock, so the two can't oversell each other.
   - **Second pillowcase £29** = an **automatic promotion** `SLEEP-ADDON-PILLOWCASE` (buy 1 set, get 1 pillowcase £10 off, once per set), limited to the `sleep` channel. Shelf prices don't change. Price and on/off live in the data file's `offers` and are pushed with `npm run settings:apply`.
   - **Not seeded:** £110 two-set and £79 Complete Set (later tests).
-- **Delivery (D-022):** Royal Mail Tracked 48 £3.95, free when the items total ≥ **£35**. One value in the data file; `npm run settings:apply` pushes it to a live database.
+- **Delivery (D-022, D-026):** Royal Mail Tracked 48, one shipping option per zone: UK (GB + NI), Jersey, Guernsey, Isle of Man. Each has its own placeholder rate (all £3.95 for now) and is free when the items total ≥ **£35**. Rates and the threshold live in the data file; `npm run settings:apply` pushes them to a live database.
+- **Badge (D-027):** `badge: "Most chosen"` on the set, saved to `product.metadata.badge`. ⚠️ The compliance check is still pending (see §4).
 - **Stripe** (official module) from env, **test keys only**: a live key throws at boot unless `STRIPE_ALLOW_LIVE=true`. No PayPal (A2).
 - **Brand token** `BRAND_NAME` (default "Evenfall") in `src/lib/settings.ts`, overridable by env.
-- **Tests (all passing locally):** `npm run build`, `npm run typecheck`, 10 unit tests, 9 integration tests: seed; £59 set (free delivery, 0% VAT); £24 mask (£3.95 delivery); threshold £35 → £50 → £35; set + pillowcase = £88; set + 2 pillowcases = £127; 2 sets + 2 pillowcases = £176; pillowcase alone = £39; Pair £69 reserves 2 single pillowcases. One more test runs a real Stripe test-card checkout when `STRIPE_API_KEY=sk_test_...` is exported. It is skipped without a key and **has not been run yet**.
+- **Tests (all passing locally):** `npm run build`, `npm run typecheck`, 10 unit tests, 9 integration tests: seed; £59 set (free delivery, 0% VAT); £24 mask (£3.95 delivery); threshold £35 → £50 → £35; set + pillowcase = £88; set + 2 pillowcases = £127; 2 sets + 2 pillowcases = £176; pillowcase alone = £39; Pair £69 reserves 2 single pillowcases. Delivery-area tests: Jersey, Guernsey and Isle of Man (£3.95 under £35, free from £35, order places); Belfast BT postcode uses the UK zone; changing only the Jersey rate leaves GB unchanged. Now 12 unit and 15 integration tests. One more test runs a real Stripe test-card checkout when `STRIPE_API_KEY=sk_test_...` is exported. It is skipped without a key and **has not been run yet**.
 
 ## 2. How to run
 See `store/backend/README.md`. Short version:
@@ -38,10 +40,10 @@ Both launch offers keep **stock on the real silk items**, keep the **shelf price
 
 ## 4. What's left / known gaps
 - **Assumption to confirm:** D-023 names the set only. I gave the single pillowcase and the Pair all 4 colours too, so a Mist or Oat set buyer can take the £29 add-on in a matching colour. Mask and scrunchies stay at 2. Each is one line in the data file.
-- **Still undecided, left as config/placeholders:**
-  - Delivery area: `delivery.countries` = `["gb"]` (whole UK). It's only read at seed time; changing it later is a region edit in Admin.
-  - "Most chosen" badge: `badge: null` on the set. Set a value only once it's true; the seed copies it to `product.metadata.badge`.
-  - Launch date and dice-roll dates: not in the backend (A2's dice config, per channel).
+- **Still open, kept as config:** dice-roll dates (`channel.dice_roll.starts_at/ends_at` = null).
+- **Island delivery (D-026):** rates are placeholders (£3.95). Jersey and Guernsey parcels need a customs declaration (CN22) and the buyer may pay Jersey GST on import. The Isle of Man is inside the UK VAT area and needs no declaration. Royal Mail surcharges for the islands still need checking.
+- **Northern Ireland** is part of country code GB in Medusa, so it shares the UK zone and rate. A separate NI rate would need a postcode (BT) zone, and the UK zone would then have to exclude BT so NI shoppers don't see two options. I didn't build that because no different rate was asked for.
+- **⚠️ "Most chosen" (D-027):** kept per the owner, but with no sales it's an unsupported factual claim (DMCC). It's one value in the data file (`badge`); set it to null or reword it (e.g. "Our pick") before launch unless order data backs it.
 - **Placeholders, to replace with real numbers:** product weights (`weight_g`) and opening stock (6 per set/pillowcase variant, i.e. 48 sets across 8 variants to fit the ~50-set batch, and 20 per mask/scrunchie variant) are estimates, not supplier data. Stock location address is blank.
 - **Add-on limit:** max 10 discounted pillowcases per order, one per set.
 - **Scrunchies options:** I gave the 3-pack a "Colour" option (Champagne / Midnight) like the mask. If the pack is mixed colours, it becomes a single variant.
@@ -54,8 +56,11 @@ Both launch offers keep **stock on the real silk items**, keep the **shelf price
 ## 5. Owner tasks (each ≤ 45 min)
 1. **Colours beyond the set:** OK for the single pillowcase and the Pair to come in all 4 colours (so add-ons match)? Should the mask and scrunchies stay at Champagne/Midnight? (5 min)
 2. **Scrunchies:** one colour per pack or a mixed pack? (5 min)
-3. **Opening stock per colour/size** once supplier quotes land (placeholder: 6 per set variant). (15 min)
-4. **When ready for payments:** create a Stripe account, copy the **test** secret key (`sk_test_...`) into `store/backend/.env` as `STRIPE_API_KEY`. Do not paste it in chat or git. (20 min)
+3. **Island delivery rates:** check Royal Mail Tracked 48 prices to Jersey, Guernsey and the Isle of Man, and the CN22 process (30 min).
+4. **Dice-roll dates:** when should the roll start and end? (5 min)
+5. **"Most chosen":** reword it or back it with data before 5 Jan (5 min).
+6. **Opening stock per colour/size** once supplier quotes land (placeholder: 6 per set variant). (15 min)
+7. **When ready for payments:** create a Stripe account, copy the **test** secret key (`sk_test_...`) into `store/backend/.env` as `STRIPE_API_KEY`. Do not paste it in chat or git. (20 min)
 
 ## 6. Proposed DECISIONS rows
 | ID | Date | Decision | Why | Alternatives | Revisit when | Status |

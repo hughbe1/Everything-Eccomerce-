@@ -48,10 +48,11 @@ After the first time, `npm run dev` is enough.
 |---|---|
 | Store | Quiet Space Ltd, GBP only, default channel `sleep` |
 | Sales channels | `sleep` (on), `studio` (off), `ritual` (off) |
-| Region | United Kingdom, GBP, prices **VAT-inclusive** |
-| Tax | GB rate **0%** ("not VAT-registered"). One switch: `VAT_REGISTERED` |
+| Region | "United Kingdom": GB (incl. Northern Ireland), Jersey, Guernsey, Isle of Man (D-026). GBP, prices **VAT-inclusive** |
+| Tax | One tax region per country, all **0%** ("not VAT-registered"). One switch: `VAT_REGISTERED` (then GB and Isle of Man 20%, Jersey and Guernsey 0% as exports) |
 | Stock location | UK warehouse (manual fulfilment), linked to `sleep` |
-| Delivery | Royal Mail Tracked 48 **£3.95**, **free when items total ≥ £35** (D-022). UK only (delivery area still a placeholder) |
+| Delivery | Royal Mail Tracked 48, one option per zone: UK (GB + NI), Jersey, Guernsey, Isle of Man. Placeholder rate **£3.95** each, **free when items total ≥ £35** (D-022) |
+| Channel settings | `sleep` channel metadata: `launch_date` 2027-01-05 (D-025), `dice_roll` {enabled, starts_at, ends_at} (dates open), `pillar` |
 | Products | From `data/sleep-products.json`: Silk Sleep Set £59, Silk Pillowcase £39, **Silk Pillowcase Pair £69**, Contoured Eye Mask £24, Silk Scrunchies £15 |
 | Options | `Colour`: Champagne, Midnight, Mist, Oat on the set, pillowcase and Pair (D-023); mask and scrunchies Champagne, Midnight only · `Pillow size`: Standard (50×75), King (50×90) |
 | Pair | Inventory kit: each Pair takes 2 of the matching single pillowcase from stock (no stock of its own) |
@@ -70,7 +71,8 @@ so the storefront can switch over without renaming. SKUs look like `SLP-SET-CHAM
 |---|---|---|
 | A price, product text, stock, colours on/off | `data/sleep-products.json` | Fresh DB: `npm run db:reset`. Live DB: change it in Admin (seed never overwrites) |
 | Add-on price or switching the offer off | `data/sleep-products.json` → `offers` (`price_gbp`, `active`) | `npm run settings:apply` |
-| Delivery price or free-delivery threshold | `data/sleep-products.json` → `delivery` | `npm run settings:apply` |
+| A zone rate or the free-delivery threshold | `data/sleep-products.json` → `delivery` | `npm run settings:apply` (a new zone needs a fresh seed or Admin) |
+| Launch date, dice-roll on/off and dates | `data/sleep-products.json` → `channel` | `npm run settings:apply` |
 | VAT registration | `VAT_REGISTERED=true` in env | `npm run settings:apply`. Shelf prices stay the same; 20% VAT is then counted inside them |
 | Brand name | `BRAND_NAME` in env (default "Evenfall", in `src/lib/settings.ts`) | Restart |
 | Stripe | `STRIPE_API_KEY=sk_test_...` and `STRIPE_WEBHOOK_SECRET` in `.env` | `npm run settings:apply`, restart |
@@ -101,6 +103,7 @@ Names are in `.env.example` (no values in git). `npm run env:init` writes a loca
   - moving the threshold to £50 with `settings:apply` charges postage on a £39 pillowcase, and back
   - set + pillowcase = £88; set + 2 pillowcases = £127; 2 sets + 2 pillowcases = £176; pillowcase alone = £39
   - Pillowcase Pair £69 order reserves 2 of the matching single pillowcase
+  - Jersey, Guernsey, Isle of Man: £3.95 under £35, free from £35, order places; Belfast (BT) uses the UK zone; a Jersey-only rate change leaves GB alone
   - **Stripe** checkout with Stripe's test card: runs only when `STRIPE_API_KEY=sk_test_...` is exported, otherwise skipped
 
 ## Notes for other agents
@@ -108,6 +111,7 @@ Names are in `.env.example` (no values in git). `npm run env:init` writes a loca
 - **Payments (A2):** Stripe provider id is `pp_stripe_stripe`, set up with `capture: true` and automatic payment methods,
   so money is captured at checkout and the dice-roll refund can run straight after. The manual provider `pp_system_default`
   is only enabled outside production. Promotions should carry a `sales_channel_id` rule so they stay per store.
-- **Storefront (A3):** region "United Kingdom", currency `gbp`, amounts are in pounds (59, not 5900). Use `npm run keys`.
+- **Storefront (A3):** region "United Kingdom" (covers GB, NI, JE, GG, IM), currency `gbp`, amounts are in pounds (59, not 5900). Use `npm run keys`. Launch date is in the `sleep` channel's metadata.
+- **Dice roll (A2):** read `sales_channel.metadata.dice_roll` (`enabled`, `starts_at`, `ends_at`; null dates = not scheduled) so it works per store.
 - **Data (A5):** store = sales channel name, pillar = product tag `pillar:*` (also in `product.metadata.pillar`).
 - **Infra (A6):** run two Railway services from one build: `MEDUSA_WORKER_MODE=server` and `=worker`. Tests need Postgres only.

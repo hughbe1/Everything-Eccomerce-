@@ -30,7 +30,17 @@ import {
   linkSalesChannelsToStockLocationWorkflow,
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows"
-import { catalog as defaultCatalog, Catalog, kitComponent, planCatalog, ProductPlan, VariantPlan } from "./catalog"
+import {
+  catalog as defaultCatalog,
+  Catalog,
+  DeliveryZone,
+  deliveryCountries,
+  kitComponent,
+  planCatalog,
+  ProductPlan,
+  VariantPlan,
+} from "./catalog"
+import { syncChannelSettings } from "./channel-settings"
 import { syncOffers } from "./offers"
 import {
   B2B_CUSTOMER_GROUP,
@@ -43,10 +53,11 @@ import {
   SHIPPING_PROFILE_NAME,
   STOCK_LOCATION_NAME,
   stripeConfig,
-  ukTaxRate,
+  taxRateFor,
 } from "./settings"
 
-export const SHIPPING_TYPE_CODE = "tracked-48"
+/** Shipping option type code per delivery zone, e.g. tracked-48-je. apply-settings matches on it. */
+export const shippingTypeCode = (zone: DeliveryZone) => `tracked-48-${zone.code}`
 
 /** Manual "system" payment is for local dev and tests only, never production. */
 export function paymentProviderIds(): string[] {
@@ -58,10 +69,10 @@ export function paymentProviderIds(): string[] {
   return ids
 }
 
-/** Tracked 48 prices: flat price, plus £0 once the items total reaches the threshold. */
-export function deliveryPrices(c: Catalog) {
+/** Zone prices: flat rate, plus £0 once the items total reaches the free-delivery threshold. */
+export function deliveryPrices(c: Catalog, zone: DeliveryZone) {
   return [
-    { currency_code: "gbp", amount: c.delivery.price_gbp },
+    { currency_code: "gbp", amount: zone.price_gbp },
     {
       currency_code: "gbp",
       amount: 0,
@@ -82,7 +93,7 @@ export type SeedResult = {
   salesChannelIds: Record<string, string>
   publishableKey: string
   stockLocationId: string
-  shippingOptionId: string
+  shippingOptionIds: string[]
   productIds: string[]
 }
 
@@ -107,7 +118,7 @@ export async function seedStore(
       salesChannelIds: {},
       publishableKey: "",
       stockLocationId: "",
-      shippingOptionId: "",
+      shippingOptionIds: [],
       productIds: [],
     }
   }
@@ -150,7 +161,7 @@ export async function seedStore(
         {
           name: REGION_NAME,
           currency_code: "gbp",
-          countries: c.delivery.countries,
+          countries: deliveryCountries(c),
           automatic_taxes: true,
           is_tax_inclusive: true,
           payment_providers: paymentProviderIds(),
@@ -160,10 +171,14 @@ export async function seedStore(
   })
   const region = regions[0]
 
-  // 4. Tax: one UK tax region, rate from the VAT switch (0% while not registered).
-  logger.info(`Seed: UK tax (${ukTaxRate().rate}%)`)
+  // 4. Tax: one tax region per delivery country, rate from the VAT switch (0% while not registered).
+  logger.info("Seed: tax regions")
   await createTaxRegionsWorkflow(container).run({
-    input: [{ country_code: "gb", provider_id: "tp_system", default_tax_rate: ukTaxRate() }],
+    input: deliveryCountries(c).map((country_code) => ({
+      country_code,
+      provider_id: "tp_system",
+      default_tax_rate: taxRateFor(country_code),
+    })),
   })
 
   // 5. Stock location + fulfilment.
@@ -196,9 +211,10 @@ export async function seedStore(
   const fulfillmentSet = await fulfillmentService.createFulfillmentSets({
     name: `${STOCK_LOCATION_NAME} delivery`,
     type: "shipping",
-    service_zones: [
-      { name: "United Kingdom", geo_zones: c.delivery.countries.map((country_code) => ({ country_code, type: "country" as const })) },
-    ],
+    service_zones: c.delivery.zones.map((zone) => ({
+      name: zone.name,
+      geo_zones: zone.countries.map((country_code) => ({ country_code, type: "country" as const })),
+    })),
   })
   await link.create({
     [Modules.STOCK_LOCATION]: { stock_location_id: location.id },
@@ -206,21 +222,19 @@ export async function seedStore(
   })
 
   const { result: shippingOptions } = await createShippingOptionsWorkflow(container).run({
-    input: [
-      {
-        name: c.delivery.name,
-        price_type: "flat",
-        provider_id: "manual_manual",
-        service_zone_id: fulfillmentSet.service_zones[0].id,
-        shipping_profile_id: shippingProfile.id,
-        type: { label: c.delivery.name, description: c.delivery.description, code: SHIPPING_TYPE_CODE },
-        prices: deliveryPrices(c),
-        rules: [
-          { attribute: "enabled_in_store", value: "true", operator: "eq" },
-          { attribute: "is_return", value: "false", operator: "eq" },
-        ],
-      },
-    ],
+    input: c.delivery.zones.map((zone) => ({
+      name: c.delivery.option_name,
+      price_type: "flat" as const,
+      provider_id: "manual_manual",
+      service_zone_id: fulfillmentSet.service_zones.find((sz) => sz.name === zone.name)!.id,
+      shipping_profile_id: shippingProfile.id,
+      type: { label: c.delivery.option_name, description: zone.description, code: shippingTypeCode(zone) },
+      prices: deliveryPrices(c, zone),
+      rules: [
+        { attribute: "enabled_in_store", value: "true", operator: "eq" as const },
+        { attribute: "is_return", value: "false", operator: "eq" as const },
+      ],
+    })),
   })
 
   await linkSalesChannelsToStockLocationWorkflow(container).run({
@@ -330,7 +344,10 @@ export async function seedStore(
     },
   })
 
-  // 9b. Launch offers (automatic promotions, sleep channel only).
+  // 9b. Per-store settings on the channel (launch date, dice-roll dates).
+  await syncChannelSettings(container, c)
+
+  // 9c. Launch offers (automatic promotions, sleep channel only).
   await syncOffers(container, c)
 
   // 10. B2B stub: studios buy at trade prices. Draft list, no prices yet.
@@ -362,7 +379,7 @@ export async function seedStore(
     salesChannelIds,
     publishableKey: apiKey.token,
     stockLocationId: location.id,
-    shippingOptionId: shippingOptions[0].id,
+    shippingOptionIds: shippingOptions.map((o) => o.id),
     productIds: [...products, ...kitProducts].map((p) => p.id),
   }
 }
