@@ -34,7 +34,8 @@ Thresholds: ≥ 70 test it · 55–69 affiliate-only or park · < 55 drop.
 | Amazon best sellers + 1–3★ reviews | Demand + **complaints = our product improvement brief** | Free |
 | Google Trends | Seasonality & trend direction (sleep peaks Jan & autumn clock change) | Free |
 | Reddit (r/sleep, r/BuyItForLife, r/malefashionadvice, r/femalefashionadvice) | Real language customers use → ad copy | Free |
-| Supplier catalogues (CJ, Spocket, Alibaba, Faire) | Cost, MOQ, shipping times | Free to browse |
+| TikTok Shop UK bestsellers (in-app Shop tab, creator videos with sales counts; analytics tools such as Kalodata/FastMoss, price to verify) | Products already selling on TikTok Shop: proven demand + what creators say works (D-029) | Free / paid tools |
+| Supplier catalogues (CJ, Spocket, Alibaba, Faire) + suppliers' own bestseller/"hot" lists | Cost, MOQ, shipping times; what other sellers already reorder | Free to browse |
 | Paid tools (e.g. product spy tools) | Only if free sources stall — not in Phase 0 | $30–100/mo |
 
 ## 4. How Claude helps here (automation)

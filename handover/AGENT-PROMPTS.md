@@ -40,3 +40,9 @@ store/storefront already exists (merged PRs #1–#3: base, product page, basket/
 4. A consent banner before any non-essential tag; events to window.dataLayer only. Sitemap, robots, NEXT_PUBLIC_SITE_URL for absolute URLs. A real 404 for unknown products. UK bank holidays in the delivery estimate. Mobile Lighthouse ≥ 90 for performance, SEO and accessibility; LCP < 2.5 s.
 5. Apply the owner's decisions from decisions/DECISIONS.md (delivery threshold, colours, offers, "Most chosen" tag, delivery area). Anything undecided stays as it is and is listed in the PR.
 Rules: only store/storefront/** and handover/notes/storefront.md. Don't edit decisions/, learnings/, ROADMAP.md, FOUNDATION.md or T3-HANDOVER/. No secrets. No AI model names in commits, PRs or comments; no Co-Authored-By lines. Include desktop + phone screenshots. Last line of your final message: PR <URL>.
+
+## Addendum for every prompt above (owner direction, 2026-12-05): paste after the prompt
+Also apply these owner decisions (decisions/DECISIONS.md):
+- D-029 inspiration rule: model competitors with great product reviews, sticky clever marketing and a clean easy store, plus products already selling on TikTok Shop and suppliers' bestsellers (knowledge/11-competitor-research §1b). Strategy only, never their assets.
+- D-028 three sales channels: own store (Stripe + PayPal), Meta (Facebook/Instagram Shop, checkout on our site) and TikTok Shop (on-platform checkout). Medusa is the source of truth; TikTok Shop orders sync back in.
+- Per agent: A5 adds a `channel` field (web / meta / tiktok_shop) next to store_id and pillar on order-level analytics rows. A3 exposes a product feed (Meta catalogue + TikTok Shop) and fires Meta/TikTok pixels only after consent. A2 keeps the dice roll on the own-store channel only (D-031, proposed). A4: no change.

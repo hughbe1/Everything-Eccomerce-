@@ -26,6 +26,7 @@ Organic winners become paid-ad candidates (they've already proven the hook for f
 | Talking-head UGC-style video ads | **Arcads** (~$110/mo for ~10 videos; most realistic), **HeyGen** (from ~$29/mo; versatile, multilingual), **Creatify** (from ~$39/mo; ecommerce-focused, URL-to-ad), MakeUGC (~$59/mo) | Start with Creatify or HeyGen; add Arcads once an angle is proven |
 | AI fashion models / on-model shots (apparel) | FASHN AI (from ~$9/mo), Botika, Photoroom (fashion models, ghost mannequin), Modelia (~$35/mo) | Must accurately show the real garment — misleading images = returns + legal risk |
 | Product photos / lifestyle scenes (sleep) | Photoroom, image models via Claude/Canva/Figma workflows | Real photos of real samples first; AI for backgrounds/variations |
+| Product video ads from real product photos (9:16, label-accurate) | **Higgsfield** (Marketing Studio templates or Seedance 2.5 with references; ~160 credits per 10 s 1080p clip, Higgsfield guide, 10 Nov 2026) | **Owner's chosen tool. Parked until suppliers/products are picked (2026-12-05).** Full workflow, prompt template and QA: `higgsfield-video-ads.md` |
 | Editing | CapCut (free/cheap), Canva | Templates per store |
 | Scripts, hooks, captions, briefs | Claude (in this repo) | Uses LEARNINGS so it improves weekly |
 

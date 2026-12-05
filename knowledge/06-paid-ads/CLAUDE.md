@@ -6,6 +6,8 @@
 ## 1. Accounts & tracking (set up once, before any spend)
 - Meta Business Manager (Business portfolio) + ad account + Page + Instagram; verify domain; Pixel + **Conversions API** (Shopify's Facebook & Instagram channel does this).
 - TikTok Business Center + ads account + Pixel + **Events API** (Shopify TikTok channel).
+- **Sales channels (D-028, 2026-12-05):** own store (Stripe + PayPal) + Meta (Facebook/Instagram Shop: in the UK it sends buyers to our checkout; Meta has wound down on-platform checkout, re-verify in Commerce Manager) + **TikTok Shop** (sells inside TikTok; needs Quiet Space Ltd registered, a business bank account and UK stock/returns; verify in Seller Center). Catalogue comes from Medusa; TikTok Shop orders must flow back into Medusa so our data stays complete.
+- Shopify-specific notes above are historical (platform is Medusa, D-014): Pixel + Conversions API and TikTok Pixel + Events API are sent from our storefront/backend, only after consent.
 - UTM convention: `utm_source={platform}&utm_medium=paid&utm_campaign={store}_{product}_{EXP-###}&utm_content={creative_id}`
 - Creative naming: `{store}-{product}-{angle}-{hook#}-{format}-{v#}` e.g. `sleep-coolpillow-heat-h3-ugc-v1`.
 

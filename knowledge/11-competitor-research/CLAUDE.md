@@ -15,6 +15,15 @@
 | Suppliers (if discoverable) | Designs that are registered or obviously theirs (especially apparel) |
 Goal: **same proven demand, better execution.** Our edge comes from their 1–3★ reviews and comments: fix what their customers complain about.
 
+## 1b. Who is worth modelling (owner direction, D-029, 2026-12-05)
+Model a competitor only if it scores on all three; note the evidence (link + date) in its teardown.
+| Test | Evidence to collect |
+|---|---|
+| **Customers love the product** | Trustpilot/Reviews.io/on-site rating ≥ 4.5 with hundreds of reviews still growing; read the 1–3★ themes too |
+| **Sticky, clever marketing** | Ads live 30+ days with many variants; a recognisable hook, ritual or offer people repeat; creators posting unpaid; email/SMS that people open |
+| **A clean, easy store** | Fast on a phone, clear product page above the fold, few steps to pay, obvious delivery/returns info |
+Also model **products already proven on TikTok Shop** and supplier bestsellers (see `01-product-research` §3), then make them ours through brand, bundle, specs and service, never copied assets.
+
 ## 2. How to spot stores making good revenue (signals, free first)
 | Signal | Where | What it means |
 |---|---|---|

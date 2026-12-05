@@ -52,6 +52,8 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 | 6 | Pick dice promotion start/end dates (needed before 17 Dec) | 🧑 | 5 m | 03 §3 |
 | 7 | Before launch: back the "Most chosen" tag with data or reword it (D-027 compliance flag) | 🧑 | 5 m | D-027 |
 | 8 | Owner accounts: Supabase, Railway, Vercel, Cloudflare (after A6's guide) | 🧑 | 40 m | F1-06 |
+| 9 | Create marketing accounts together with the coordinator: Meta Business portfolio + Page + Instagram, TikTok Business Center + TikTok Shop Seller Center. **After** the brand name (handles) and company registration (TikTok Shop needs Companies House details + business bank account) | 🧑 + 🤖 | 45 m | D-028 |
+| 10 | Later: AI video ads with Higgsfield, once suppliers, products, volumes and distribution are set | 🧑 + 🤖 | — | D-030 |
 
 ## 4. Blocked / waiting
 | Blocker | Blocks | Unblocked by |
@@ -71,3 +73,4 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 |---|---|---|
 | 2026-12-02…05 | Planning (cloud) | Everything in §1. Handover to T3 Code build session |
 | 2026-12-05 | Coordinator (T3) | Took over oversight. A1, A6, A7 running; PRs #1–#3 open (draft). Saved not-started prompts to `handover/AGENT-PROMPTS.md`. Owner decided D-022…D-027 (£35 free delivery, 4 colours, £69 pair + £29 add-on, launch 5 Jan 2027, whole UK + islands, keep "Most chosen" with a compliance flag); sent to A1 and A7. Dice dates deferred |
+| 2026-12-05 | Coordinator (T3) | Owner direction: sell on own store + Meta + TikTok Shop (D-028); model well-reviewed, sticky, clean competitors and TikTok Shop bestsellers (D-029); Higgsfield video-ad guide saved and parked (D-030); dice on own store only proposed (D-031). Agents briefed |
