@@ -94,19 +94,28 @@ medusaIntegrationTestRunner({
         )
         const byHandle = Object.fromEntries(products.products.map((p: any) => [p.handle, p]))
         expect(Object.keys(byHandle).sort()).toEqual(
-          ["contoured-eye-mask", "silk-pillowcase", "silk-scrunchies", "silk-sleep-set"]
+          ["contoured-eye-mask", "silk-pillowcase", "silk-pillowcase-pair", "silk-scrunchies", "silk-sleep-set"]
         )
-        expect(byHandle["silk-sleep-set"].variants).toHaveLength(4)
+        expect(byHandle["silk-sleep-set"].variants).toHaveLength(8)
+        expect(byHandle["silk-pillowcase-pair"].variants[0].calculated_price.calculated_amount).toBe(69)
         expect(byHandle["silk-sleep-set"].variants[0].calculated_price.calculated_amount).toBe(59)
         expect(byHandle["silk-scrunchies"].variants[0].calculated_price.calculated_amount).toBe(15)
         const colours = byHandle["silk-sleep-set"].options.find((o: any) => o.title === "Colour")
-        expect(colours.values.map((v: any) => v.value).sort()).toEqual(["Champagne", "Midnight"])
+        expect(colours.values.map((v: any) => v.value).sort()).toEqual(["Champagne", "Midnight", "Mist", "Oat"])
         expect(byHandle["silk-sleep-set"].tags.map((t: any) => t.value)).toEqual(["pillar:rest"])
 
         const { data: groups } = await query.graph({ entity: "customer_group", fields: ["name"] })
         expect(groups.map((g: any) => g.name)).toContain("B2B: studios")
         const { data: priceLists } = await query.graph({ entity: "price_list", fields: ["title", "status"] })
         expect(priceLists).toEqual([expect.objectContaining({ title: "Studio trade prices (stub)", status: "draft" })])
+
+        const { data: promos } = await query.graph({
+          entity: "promotion",
+          fields: ["code", "status", "is_automatic", "application_method.value"],
+        })
+        expect(promos).toEqual([
+          expect.objectContaining({ code: "SLEEP-ADDON-PILLOWCASE", status: "active", is_automatic: true }),
+        ])
 
         const again = await seedStore(container)
         expect(again.skipped).toBe(true)
@@ -149,6 +158,82 @@ medusaIntegrationTestRunner({
         await applySettings(getContainer(), catalog)
         const { option: atDefault } = await cartWith([{ variant_id: pillowcase, quantity: 1 }])
         expect(atDefault.amount).toBe(0)
+      })
+    })
+
+    describe("launch offers (D-024)", () => {
+      async function totals(items: { variant_id: string; quantity: number }[]) {
+        const { cartId } = await cartWith(items)
+        const { data } = await api.get(`/store/carts/${cartId}?fields=item_total,discount_total,total,shipping_total`, headers)
+        return { cartId, cart: data.cart }
+      }
+
+      it("Silk Sleep Set + second pillowcase: the pillowcase costs £29", async () => {
+        const set = await variantId("silk-sleep-set", { Colour: "Mist", "Pillow size": "Standard" })
+        const caseV = await variantId("silk-pillowcase", { Colour: "Mist", "Pillow size": "Standard" })
+        const { cartId, cart } = await totals([
+          { variant_id: set, quantity: 1 },
+          { variant_id: caseV, quantity: 1 },
+        ])
+        expect(cart.discount_total).toBe(10)
+        expect(cart.total).toBe(88)
+
+        await pay(cartId, "pp_system_default")
+        const { data } = await api.post(`/store/carts/${cartId}/complete`, {}, headers)
+        expect(data.type).toBe("order")
+        expect(data.order.total).toBe(88)
+      })
+
+      it("one add-on price per set: 1 set + 2 pillowcases = £59 + £29 + £39", async () => {
+        const set = await variantId("silk-sleep-set", { Colour: "Oat", "Pillow size": "King" })
+        const caseV = await variantId("silk-pillowcase", { Colour: "Oat", "Pillow size": "King" })
+        const { cart } = await totals([
+          { variant_id: set, quantity: 1 },
+          { variant_id: caseV, quantity: 2 },
+        ])
+        expect(cart.total).toBe(127)
+      })
+
+      it("two sets + two pillowcases: both pillowcases at £29", async () => {
+        const set = await variantId("silk-sleep-set", { Colour: "Champagne", "Pillow size": "Standard" })
+        const caseV = await variantId("silk-pillowcase", { Colour: "Champagne", "Pillow size": "Standard" })
+        const { cart } = await totals([
+          { variant_id: set, quantity: 2 },
+          { variant_id: caseV, quantity: 2 },
+        ])
+        expect(cart.total).toBe(176)
+      })
+
+      it("a pillowcase on its own stays £39", async () => {
+        const caseV = await variantId("silk-pillowcase", { Colour: "Champagne", "Pillow size": "Standard" })
+        const { cart } = await totals([{ variant_id: caseV, quantity: 1 }])
+        expect(cart.discount_total).toBe(0)
+        expect(cart.total).toBe(39)
+      })
+
+      it("Pillowcase Pair £69 draws 2 single pillowcases from stock", async () => {
+        const container = getContainer()
+        const query = container.resolve(ContainerRegistrationKeys.QUERY)
+        const pair = await variantId("silk-pillowcase-pair", { Colour: "Midnight", "Pillow size": "King" })
+        const single = planCatalog().find((p) => p.handle === "silk-pillowcase")!
+          .variants.find((v) => v.options.Colour === "Midnight" && v.options["Pillow size"] === "King")!
+
+        const reserved = async () => {
+          const { data } = await query.graph({
+            entity: "inventory_item",
+            fields: ["sku", "reserved_quantity"],
+            filters: { sku: single.sku },
+          })
+          return data[0].reserved_quantity as number
+        }
+        expect(await reserved()).toBe(0)
+
+        const { cartId } = await cartWith([{ variant_id: pair, quantity: 1 }])
+        await pay(cartId, "pp_system_default")
+        const { data } = await api.post(`/store/carts/${cartId}/complete`, {}, headers)
+        expect(data.type).toBe("order")
+        expect(data.order.total).toBe(69)
+        expect(await reserved()).toBe(2)
       })
     })
 

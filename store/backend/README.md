@@ -51,9 +51,11 @@ After the first time, `npm run dev` is enough.
 | Region | United Kingdom, GBP, prices **VAT-inclusive** |
 | Tax | GB rate **0%** ("not VAT-registered"). One switch: `VAT_REGISTERED` |
 | Stock location | UK warehouse (manual fulfilment), linked to `sleep` |
-| Delivery | Royal Mail Tracked 48 **£3.95**, **free when items total ≥ £35** |
-| Products | From `data/sleep-products.json`: Silk Sleep Set £59, Silk Pillowcase £39, Contoured Eye Mask £24, Silk Scrunchies £15 |
-| Options | `Colour`: Champagne, Midnight (Mist, Oat in the file but off) · `Pillow size`: Standard (50×75), King (50×90) |
+| Delivery | Royal Mail Tracked 48 **£3.95**, **free when items total ≥ £35** (D-022). UK only (delivery area still a placeholder) |
+| Products | From `data/sleep-products.json`: Silk Sleep Set £59, Silk Pillowcase £39, **Silk Pillowcase Pair £69**, Contoured Eye Mask £24, Silk Scrunchies £15 |
+| Options | `Colour`: Champagne, Midnight, Mist, Oat on the set, pillowcase and Pair (D-023); mask and scrunchies Champagne, Midnight only · `Pillow size`: Standard (50×75), King (50×90) |
+| Pair | Inventory kit: each Pair takes 2 of the matching single pillowcase from stock (no stock of its own) |
+| Offers | Automatic promotion `SLEEP-ADDON-PILLOWCASE`: with each Silk Sleep Set, one pillowcase is £29 (£10 off). `sleep` channel only (D-024) |
 | Tags | `pillar:rest`, `pillar:movement`, `pillar:ritual` (Sleep products get `pillar:rest`) |
 | API key | "Evenfall storefront (sleep)", scoped to the `sleep` channel |
 | B2B | Customer group "B2B: studios" + draft price list "Studio trade prices (stub)" with no prices |
@@ -67,6 +69,7 @@ so the storefront can switch over without renaming. SKUs look like `SLP-SET-CHAM
 | To change | Edit | Then |
 |---|---|---|
 | A price, product text, stock, colours on/off | `data/sleep-products.json` | Fresh DB: `npm run db:reset`. Live DB: change it in Admin (seed never overwrites) |
+| Add-on price or switching the offer off | `data/sleep-products.json` → `offers` (`price_gbp`, `active`) | `npm run settings:apply` |
 | Delivery price or free-delivery threshold | `data/sleep-products.json` → `delivery` | `npm run settings:apply` |
 | VAT registration | `VAT_REGISTERED=true` in env | `npm run settings:apply`. Shelf prices stay the same; 20% VAT is then counted inside them |
 | Brand name | `BRAND_NAME` in env (default "Evenfall", in `src/lib/settings.ts`) | Restart |
@@ -90,12 +93,14 @@ Names are in `.env.example` (no values in git). `npm run env:init` writes a loca
 
 ## Tests
 
-- `src/lib/__tests__/catalog.unit.spec.ts`: data file rules (handles, colours on/off, prices, SKUs, no pending offers seeded).
+- `src/lib/__tests__/catalog.unit.spec.ts`: data file rules (handles, 4 set colours, prices, Pair kit, add-on £29, no £110/£79 seeded, no default badge).
 - `integration-tests/http/seed-and-checkout.spec.ts` (runs against a throwaway database):
   - seed creates region, 0% VAT-inclusive tax, channels, catalogue, tags and the B2B stub; a second seed is skipped
   - checkout: Silk Sleep Set → free delivery, £59 total, order placed
   - checkout: eye mask alone → £3.95 delivery, £27.95 total
   - moving the threshold to £50 with `settings:apply` charges postage on a £39 pillowcase, and back
+  - set + pillowcase = £88; set + 2 pillowcases = £127; 2 sets + 2 pillowcases = £176; pillowcase alone = £39
+  - Pillowcase Pair £69 order reserves 2 of the matching single pillowcase
   - **Stripe** checkout with Stripe's test card: runs only when `STRIPE_API_KEY=sk_test_...` is exported, otherwise skipped
 
 ## Notes for other agents

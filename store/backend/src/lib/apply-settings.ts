@@ -2,6 +2,7 @@
  * Re-applies the business switches to an existing database:
  * - delivery price and free-delivery threshold (data/sleep-products.json)
  * - the VAT switch (VAT_REGISTERED) on the UK tax rate
+ * - launch offers (add-on price, on/off)
  * - which payment providers the UK region offers (Stripe when a key is set)
  */
 import type { MedusaContainer } from "@medusajs/framework/types"
@@ -14,6 +15,7 @@ import {
 import { catalog as defaultCatalog, Catalog } from "./catalog"
 import { REGION_NAME, ukTaxRate } from "./settings"
 import { deliveryPrices, paymentProviderIds, SHIPPING_TYPE_CODE } from "./seed-store"
+import { syncOffers } from "./offers"
 
 export async function applySettings(container: MedusaContainer, c: Catalog = defaultCatalog) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
@@ -48,6 +50,8 @@ export async function applySettings(container: MedusaContainer, c: Catalog = def
       input: [{ id: option.id, prices: deliveryPrices(c) }],
     })
   }
+
+  await syncOffers(container, c)
 
   logger.info(
     `Settings applied: VAT ${ukTaxRate().rate}%, delivery £${c.delivery.price_gbp} (free from £${c.delivery.free_delivery_threshold_gbp}), payments: ${paymentProviderIds().join(", ")}`

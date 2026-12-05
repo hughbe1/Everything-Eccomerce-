@@ -17,7 +17,22 @@ export type CatalogProduct = {
   weight_g: number
   options: string[]
   stock_per_variant: number
+  /** Restrict an option to some of its enabled values for this product only. */
+  only?: Record<string, string[]>
+  /** Kit product (e.g. the Pair): takes `quantity` of the matching variant of `handle` from stock. */
+  kit?: { handle: string; quantity: number }
+  badge?: string | null
   metadata?: Record<string, unknown>
+}
+
+export type Offer = {
+  code: string
+  type: "addon"
+  buy_handle: string
+  get_handle: string
+  /** What the customer pays for the add-on item. */
+  price_gbp: number
+  active: boolean
 }
 
 export type Catalog = {
@@ -28,9 +43,11 @@ export type Catalog = {
     description: string
     price_gbp: number
     free_delivery_threshold_gbp: number
+    countries: string[]
   }
   option_values: Record<string, OptionValue[]>
   products: CatalogProduct[]
+  offers: Offer[]
 }
 
 export const catalog = raw as unknown as Catalog
@@ -60,10 +77,14 @@ function skuPart(value: string): string {
 }
 
 export function planProduct(c: Catalog, p: CatalogProduct): ProductPlan {
-  const options = p.options.map((title) => ({
-    title,
-    values: enabledValues(c, title).map((v) => v.value),
-  }))
+  const options = p.options.map((title) => {
+    const only = p.only?.[title]
+    const values = enabledValues(c, title)
+      .map((v) => v.value)
+      .filter((v) => !only || only.includes(v))
+    if (!values.length) throw new Error(`${p.handle}: no enabled values for "${title}"`)
+    return { title, values }
+  })
 
   const combos = options.reduce<Record<string, string>[]>(
     (acc, opt) => acc.flatMap((combo) => opt.values.map((v) => ({ ...combo, [opt.title]: v }))),
@@ -85,7 +106,32 @@ export function planProduct(c: Catalog, p: CatalogProduct): ProductPlan {
 }
 
 export function planCatalog(c: Catalog = catalog): ProductPlan[] {
-  return c.products.map((p) => planProduct(c, p))
+  const plans = c.products.map((p) => planProduct(c, p))
+  for (const p of plans) {
+    if (!p.kit) continue
+    const base = plans.find((b) => b.handle === p.kit!.handle)
+    if (!base) throw new Error(`${p.handle}: kit product "${p.kit.handle}" not in catalogue`)
+    for (const v of p.variants) {
+      if (!kitComponent(base, v)) throw new Error(`${p.handle} ${v.title}: no matching ${base.handle} variant`)
+    }
+  }
+  return plans
+}
+
+/** The variant of the kit's base product with the same option values. */
+export function kitComponent(base: ProductPlan, variant: VariantPlan): VariantPlan | undefined {
+  return base.variants.find((b) =>
+    Object.entries(variant.options).every(([title, value]) => b.options[title] === value)
+  )
+}
+
+/** Discount (GBP) per add-on item: normal price of the item minus the add-on price. */
+export function offerDiscount(c: Catalog, offer: Offer): number {
+  const item = c.products.find((p) => p.handle === offer.get_handle)
+  if (!item) throw new Error(`Offer ${offer.code}: unknown product ${offer.get_handle}`)
+  const discount = Math.round((item.price_gbp - offer.price_gbp) * 100) / 100
+  if (discount <= 0) throw new Error(`Offer ${offer.code}: add-on price must be below ${item.price_gbp}`)
+  return discount
 }
 
 /** Option values that exist in the data file but are switched off (e.g. Mist, Oat). */

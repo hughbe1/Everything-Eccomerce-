@@ -30,7 +30,8 @@ import {
   linkSalesChannelsToStockLocationWorkflow,
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows"
-import { catalog as defaultCatalog, Catalog, planCatalog } from "./catalog"
+import { catalog as defaultCatalog, Catalog, kitComponent, planCatalog, ProductPlan, VariantPlan } from "./catalog"
+import { syncOffers } from "./offers"
 import {
   B2B_CUSTOMER_GROUP,
   B2B_PRICE_LIST,
@@ -149,7 +150,7 @@ export async function seedStore(
         {
           name: REGION_NAME,
           currency_code: "gbp",
-          countries: ["gb"],
+          countries: c.delivery.countries,
           automatic_taxes: true,
           is_tax_inclusive: true,
           payment_providers: paymentProviderIds(),
@@ -195,7 +196,9 @@ export async function seedStore(
   const fulfillmentSet = await fulfillmentService.createFulfillmentSets({
     name: `${STOCK_LOCATION_NAME} delivery`,
     type: "shipping",
-    service_zones: [{ name: "United Kingdom", geo_zones: [{ country_code: "gb", type: "country" }] }],
+    service_zones: [
+      { name: "United Kingdom", geo_zones: c.delivery.countries.map((country_code) => ({ country_code, type: "country" as const })) },
+    ],
   })
   await link.create({
     [Modules.STOCK_LOCATION]: { stock_location_id: location.id },
@@ -251,41 +254,69 @@ export async function seedStore(
   const pillarTag = tags.find((t) => t.value === `pillar:${c.pillar}`)
   if (!pillarTag) throw new Error(`Missing tag pillar:${c.pillar}`)
 
-  // 8. Products from the data file.
+  // 8. Products from the data file. Plain products first, then kits (the Pair),
+  //    which point at the single pillowcase's inventory items.
   logger.info("Seed: products")
   const plan = planCatalog(c)
-  const { result: products } = await createProductsWorkflow(container).run({
-    input: {
-      products: plan.map((p) => ({
-        title: p.title,
-        subtitle: p.subtitle,
-        description: p.description,
-        handle: p.handle,
-        weight: p.weight_g,
-        status: ProductStatus.PUBLISHED,
-        shipping_profile_id: shippingProfile.id,
-        tag_ids: [pillarTag.id],
-        metadata: { ...p.metadata, pillar: c.pillar, store: c.sales_channel },
-        options: p.options,
-        variants: p.variants.map((v) => ({
-          title: v.title,
-          sku: v.sku,
-          options: v.options,
-          manage_inventory: true,
-          metadata: { storefront_id: v.storefront_id },
-          prices: [{ currency_code: "gbp", amount: v.price_gbp }],
-        })),
-        sales_channels: [{ id: storeChannelId }],
-      })),
+  const toInput = (p: ProductPlan, kitItems?: (v: VariantPlan) => { inventory_item_id: string; required_quantity: number }[]) => ({
+    title: p.title,
+    subtitle: p.subtitle,
+    description: p.description,
+    handle: p.handle,
+    weight: p.weight_g,
+    status: ProductStatus.PUBLISHED,
+    shipping_profile_id: shippingProfile.id,
+    tag_ids: [pillarTag.id],
+    metadata: {
+      ...p.metadata,
+      ...(p.badge ? { badge: p.badge } : {}),
+      pillar: c.pillar,
+      store: c.sales_channel,
     },
+    options: p.options,
+    variants: p.variants.map((v) => ({
+      title: v.title,
+      sku: v.sku,
+      options: v.options,
+      manage_inventory: true,
+      metadata: { storefront_id: v.storefront_id },
+      prices: [{ currency_code: "gbp", amount: v.price_gbp }],
+      ...(kitItems ? { inventory_items: kitItems(v) } : {}),
+    })),
+    sales_channels: [{ id: storeChannelId }],
   })
 
-  // 9. Opening stock (placeholder quantities until the first batch lands).
+  const { result: products } = await createProductsWorkflow(container).run({
+    input: { products: plan.filter((p) => !p.kit).map((p) => toInput(p)) },
+  })
+
   const { data: variants } = await query.graph({
     entity: "product_variant",
     fields: ["id", "sku", "product.handle", "inventory_items.inventory_item_id"],
     filters: { product_id: products.map((p) => p.id) },
   })
+  const inventoryBySku = Object.fromEntries(
+    variants.map((v: any) => [v.sku, v.inventory_items?.[0]?.inventory_item_id as string])
+  )
+
+  const kits = plan.filter((p) => p.kit)
+  const { result: kitProducts } = kits.length
+    ? await createProductsWorkflow(container).run({
+        input: {
+          products: kits.map((p) => {
+            const base = plan.find((b) => b.handle === p.kit!.handle)!
+            return toInput(p, (v) => [
+              {
+                inventory_item_id: inventoryBySku[kitComponent(base, v)!.sku],
+                required_quantity: p.kit!.quantity,
+              },
+            ])
+          }),
+        },
+      })
+    : { result: [] as typeof products }
+
+  // 9. Opening stock (placeholder quantities until the first batch lands). Kits have none of their own.
   const stockByHandle = Object.fromEntries(plan.map((p) => [p.handle, p.stock_per_variant]))
   await createInventoryLevelsWorkflow(container).run({
     input: {
@@ -298,6 +329,9 @@ export async function seedStore(
       ),
     },
   })
+
+  // 9b. Launch offers (automatic promotions, sleep channel only).
+  await syncOffers(container, c)
 
   // 10. B2B stub: studios buy at trade prices. Draft list, no prices yet.
   logger.info("Seed: B2B customer group + price list stub")
@@ -329,6 +363,6 @@ export async function seedStore(
     publishableKey: apiKey.token,
     stockLocationId: location.id,
     shippingOptionId: shippingOptions[0].id,
-    productIds: products.map((p) => p.id),
+    productIds: [...products, ...kitProducts].map((p) => p.id),
   }
 }
