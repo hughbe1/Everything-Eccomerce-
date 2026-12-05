@@ -1,0 +1,70 @@
+name: Node app checks
+description: >-
+  Sets up Node and runs install, lint, typecheck, test and build for one app folder.
+  Skips cleanly (and says so) when the folder or its package.json doesn't exist yet.
+
+inputs:
+  dir:
+    description: App folder, relative to the repo root (e.g. store/storefront)
+    required: true
+  node-version:
+    description: Node version (the apps need Node 22.22 or newer)
+    required: false
+    default: "22.x"
+
+outputs:
+  present:
+    description: "'true' if the app folder has a package.json"
+    value: ${{ steps.detect.outputs.present }}
+
+runs:
+  using: composite
+  steps:
+    - name: Detect app
+      id: detect
+      shell: bash
+      env:
+        APP_DIR: ${{ inputs.dir }}
+      run: |
+        if [[ -f "$APP_DIR/package.json" ]]; then
+          echo "present=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "present=false" >> "$GITHUB_OUTPUT"
+          echo "::notice title=$APP_DIR::Folder not in this branch yet, skipping."
+          echo "- \`$APP_DIR\`: not in this branch yet, skipped" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        if [[ -f "$APP_DIR/package-lock.json" ]]; then
+          echo "lockfile=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "lockfile=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Set up Node
+      if: steps.detect.outputs.present == 'true'
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+        check-latest: true
+        package-manager-cache: false
+        cache: ${{ steps.detect.outputs.lockfile == 'true' && 'npm' || '' }}
+        cache-dependency-path: ${{ steps.detect.outputs.lockfile == 'true' && format('{0}/package-lock.json', inputs.dir) || '' }}
+
+    - name: Check Node version is 22.22 or newer
+      if: steps.detect.outputs.present == 'true'
+      shell: bash
+      run: |
+        node -e '
+          const [maj, min] = process.versions.node.split(".").map(Number);
+          if (maj < 22 || (maj === 22 && min < 22)) {
+            console.error(`Node ${process.versions.node} is older than 22.22`);
+            process.exit(1);
+          }
+          console.log(`Node ${process.versions.node}`);
+        '
+
+    - name: Install, lint, typecheck, test, build
+      if: steps.detect.outputs.present == 'true'
+      shell: bash
+      env:
+        APP_DIR: ${{ inputs.dir }}
+      run: bash "$GITHUB_ACTION_PATH/../../scripts/node-checks.sh" "$APP_DIR"
