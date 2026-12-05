@@ -25,7 +25,7 @@ We don't run sales. Our prices are the same for everyone, all year. Instead, eve
 
 **Your odds:** 1 in 6, on every paid order. Not "guaranteed", not "up to": 1 in 6.
 
-**The terms that matter:** UK residents 18+, orders paid on our website only. One roll per order, no re-rolls. Delivery charges aren't refunded. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Your 14-day right to cancel still applies. [Full terms]({{DOMAIN}}/policies/roll-a-6-terms)
+**The terms that matter:** UK residents 18+, orders paid on our own website only (not TikTok Shop or other in-app checkouts). One roll per order, no re-rolls. Delivery charges aren't refunded. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Your 14-day right to cancel still applies. [Full terms]({{DOMAIN}}/policies/roll-a-6-terms)
 
 [Shop the Silk Sleep Set →]({{DOMAIN}}/products/silk-sleep-set?utm_source=klaviyo&utm_medium=email&utm_campaign=welcome_3) · £59 · gift-boxed
 

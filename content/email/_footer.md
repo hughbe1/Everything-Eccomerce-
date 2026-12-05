@@ -22,7 +22,7 @@ Registered office: {{REGISTERED_ADDRESS}}.
 
 ## "Roll a 6" significant-terms block (paste verbatim; CAP Code 8.17, knowledge/10-legal-ops §2b)
 
-> **Roll a 6, your order's free.** Every paid order gets one random roll, made by our server after payment. A 6 (a 1 in 6 chance) refunds the price of your items to your original payment method within 3 working days; delivery charges aren't refunded. UK residents 18+, orders paid on our website only. One roll per order, no re-rolls. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Same prices with or without the roll. Full terms: {{DOMAIN}}/policies/roll-a-6-terms
+> **Roll a 6, your order's free.** Every paid order gets one random roll, made by our server after payment. A 6 (a 1 in 6 chance) refunds the price of your items to your original payment method within 3 working days; delivery charges aren't refunded. UK residents 18+, orders paid on our own website only (not TikTok Shop or other in-app checkouts). One roll per order, no re-rolls. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Same prices with or without the roll. Full terms: {{DOMAIN}}/policies/roll-a-6-terms
 
 ## Checklist before any send
 

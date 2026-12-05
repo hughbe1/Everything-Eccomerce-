@@ -62,7 +62,7 @@ To the UK (England, Scotland, Wales and Northern Ireland), the Channel Islands a
 Yes. Everything is gift-boxed or neatly packed. Tick "This is a gift" at checkout to add a card and leave prices off the delivery note.
 
 ### Can I buy on TikTok Shop or Instagram?
-Yes. In our Facebook and Instagram shop you pay on our website, so everything here applies. On TikTok Shop you pay inside TikTok: delivery and returns are handled through the TikTok app as well as our own policies, and the "Roll a 6" promotion doesn't apply there.
+Yes. From our Facebook and Instagram shop you're taken to our website to pay, so everything here applies, including "Roll a 6". On TikTok Shop you pay inside TikTok: delivery and returns are handled through the TikTok app as well as our own policies, and the "Roll a 6" promotion doesn't apply there.
 
 ## Returns
 
@@ -77,6 +77,9 @@ Email {{SUPPORT_EMAIL}}. Within 30 days of delivery you're entitled to a full re
 ### How does the dice roll work?
 After you pay, our server makes one random roll for your order. You see the result on the confirmation page and in your email. A 6 (a 1 in 6 chance) means we refund the price of your items to your original payment method within 3 working days. Paid delivery isn't refunded.
 
+### Does "Roll a 6" work on TikTok Shop or Instagram?
+Only for orders paid through the checkout on our own website. Orders paid inside TikTok Shop, or inside Facebook, Instagram or any marketplace, don't get a roll.
+
 ### Do I pay more because of the promotion?
 No. Our prices are the same with or without it, and we never raise prices to pay for it.
 
@@ -84,7 +87,7 @@ No. Our prices are the same with or without it, and we never raise prices to pay
 No. One roll per paid order, and the result is fixed once it's made.
 
 ### Who can take part?
-UK residents aged 18 or over, with a UK delivery address (orders to the Channel Islands and Isle of Man aren't included), paying on our website (not TikTok Shop) between {{PROMO_START}} and {{PROMO_END}}. [Full terms](/policies/roll-a-6-terms).
+UK residents aged 18 or over, with a UK delivery address (orders to the Channel Islands and Isle of Man aren't included), paying through our own website's checkout (not TikTok Shop, Facebook, Instagram or any marketplace checkout) between {{PROMO_START}} and {{PROMO_END}}. [Full terms](/policies/roll-a-6-terms).
 
 ### Do I have to send the items back if I win?
 No. You keep them.
