@@ -45,12 +45,12 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 | # | Task | Who | Time | Source |
 |---|---|---|---|---|
 | 1 | Open OrbStack once (lets A1 run Docker) | 🧑 | 5 m | A1 |
-| 2 | Answer pending decisions batch 1 (delivery threshold, colours, offer prices) | 🧑 | 10 m | 03 §2 |
+| 2 | Merge storefront PRs #1, #2, #3 (say yes, coordinator merges) | 🧑 | 5 m | — |
 | 3 | Verify identity with GOV.UK One Login | 🧑 | 20–30 m | F1-02 |
 | 4 | Register Quiet Space Ltd at Companies House (£100, SIC 47910) | 🧑 | 45 m | F1-03 |
 | 5 | Order silk samples (3 suppliers, express) | 🧑 | 30 m | F1-04 |
-| 6 | Answer batch 2 (launch date, dice dates, delivery area, "Most chosen" tag) | 🧑 | 10 m | 03 §3 |
-| 7 | Review + OK merge of PR #1, then #2 and #3 | 🧑 + coordinator | 15 m | — |
+| 6 | Pick dice promotion start/end dates (needed before 17 Dec) | 🧑 | 5 m | 03 §3 |
+| 7 | Before launch: back the "Most chosen" tag with data or reword it (D-027 compliance flag) | 🧑 | 5 m | D-027 |
 | 8 | Owner accounts: Supabase, Railway, Vercel, Cloudflare (after A6's guide) | 🧑 | 40 m | F1-06 |
 
 ## 4. Blocked / waiting
@@ -70,4 +70,4 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 | Date | Session | Outcome |
 |---|---|---|
 | 2026-12-02…05 | Planning (cloud) | Everything in §1. Handover to T3 Code build session |
-| 2026-12-05 | Coordinator (T3) | Took over oversight. A1, A6, A7 running; PRs #1–#3 open (draft). Saved not-started prompts to `handover/AGENT-PROMPTS.md`. Owner decisions batch 1 asked |
+| 2026-12-05 | Coordinator (T3) | Took over oversight. A1, A6, A7 running; PRs #1–#3 open (draft). Saved not-started prompts to `handover/AGENT-PROMPTS.md`. Owner decided D-022…D-027 (£35 free delivery, 4 colours, £69 pair + £29 add-on, launch 5 Jan 2027, whole UK + islands, keep "Most chosen" with a compliance flag); sent to A1 and A7. Dice dates deferred |
