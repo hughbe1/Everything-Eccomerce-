@@ -50,3 +50,19 @@
 - **Decision (Proposed)**: Redis on Railway, not Upstash. Why: Medusa's job queue would use Upstash's 500K free commands/month in days; Railway Redis is billed by RAM (cents). Revisit: if Redis RAM > 256 MB.
 - **Decision (Proposed)**: CI requires one check, "CI passed"; app jobs run only if their folder changed and skip when the folder is missing.
 - **Learning (candidate, not yet a test result)**: Vercel's Hobby plan can't host any commercial site, including a waitlist page; budget Vercel Pro from day one for every store. Source: https://vercel.com/legal/terms §4, checked 2026-12-05.
+
+## 2026-12-05 · Sales channels (D-028): Meta and TikTok Shop
+### What was added
+- `infra/OWNER-SETUP.md` steps 9–12 (marked "not yet"): Meta Business portfolio, pixel and Conversions API token; Meta Shop + catalogue feed; TikTok Business Center, pixel and Events API token; TikTok Shop Seller Center (corporate seller). Each step is 45 minutes or less, and tokens are pasted straight into Railway or Vercel.
+- `infra/COSTS.md` §6: UK fees and requirements, dated and sourced.
+  - **Meta:** checkout on our website (Meta developer docs), so no Meta selling fee is expected. Business portfolio and Commerce Manager: no fee found.
+  - **TikTok Shop:** TikTok's own UK seller pages don't load for an automated read, so the figures (about **9% referral fee**, UK Ltd + UK business bank + UK stock) come from **third-party guides**, clearly labelled. Step 12 tells the owner to screenshot the official fee page at sign-up.
+- `infra/ENV.md` §3b: names only.
+  - Storefront: `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_TIKTOK_PIXEL_ID`.
+  - Backend, Meta: `META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN`, `META_TEST_EVENT_CODE`, `META_CATALOG_ID`, `META_CATALOG_ACCESS_TOKEN`.
+  - Backend, TikTok: `TIKTOK_PIXEL_ID`, `TIKTOK_EVENTS_API_ACCESS_TOKEN`, `TIKTOK_TEST_EVENT_CODE`, `TIKTOK_SHOP_APP_KEY`, `TIKTOK_SHOP_APP_SECRET`, `TIKTOK_SHOP_ACCESS_TOKEN`, `TIKTOK_SHOP_REFRESH_TOKEN`, `TIKTOK_SHOP_CIPHER`.
+
+### Proposed (for the coordinator)
+- **Decision (Proposed):** send server-side conversion events (Meta Conversions API, TikTok Events API) from the Medusa worker on `order.placed`, sharing an `event_id` with the browser pixel for de-duplication. Browser pixels load only after marketing consent. Staging uses test event codes only.
+- **To verify at sign-up:** TikTok Shop UK commission rate for home/bedding, whether it's charged on shipping too, and any payment-processing fee. Also confirm Meta's UK selling-fee page shows no fee for website checkout. Then replace the third-party rows in `COSTS.md` §6.
+- Pricing knock-on for the coordinator/optimiser: a £59 set sold on TikTok Shop pays about £5.31 (9%) in commission before any creator-affiliate commission. Worth checking that margins hold before adding TikTok-only offers.

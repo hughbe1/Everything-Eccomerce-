@@ -92,5 +92,36 @@ RAM and CPU figures for Medusa are **estimates** for a small store, not measurem
 | 5 | Supabase 8 GB disk / 250 GB egress | Far off for one store; the analytics tables grow first | Extra disk $0.125/GB |
 | 6 | Cloudflare R2 10 GB | Hundreds of high-res product photos and videos | $0.015/GB-month |
 
-## 6. Re-check
+## 6. Later: sales channels (D-028), checked 2026-12-05
+No monthly subscription on any of these. They cost **per sale** (TikTok) or **per ad** (both). Accounts need the registered company and its bank account first (`OWNER-SETUP.md` steps 9–12).
+
+### Meta (Facebook and Instagram Shop)
+| Item | Finding | Source |
+|---|---|---|
+| Checkout | **On our own website.** Meta's docs: *"Your shop will use your website's checkout for all purchases."* Checkout inside Facebook/Instagram is only offered in some regions; no page says it's available in the UK | https://developers.facebook.com/documentation/ads-commerce/commerce-platform/concepts/user-experience.md |
+| Selling fee | **None expected**, because payment happens on our site (Stripe/PayPal fees apply as normal). ⚠️ Meta's selling-fees help page (https://www.facebook.com/business/help/2347002662267537) wouldn't load for an automated read: confirm in Commerce Manager at sign-up | as left |
+| Business portfolio, Commerce Manager, Events Manager | No fee found on any Meta page. You pay only for ads you choose to run | https://www.facebook.com/business/shops |
+| Set-up needs | Admin of both the Business portfolio and the Facebook Page; Page address in a region where Shops exist; catalogue of products; shipping options and a return policy; a checkout URL Meta validates | https://developers.facebook.com/documentation/ads-commerce/commerce-platform/platforms/onboarding/page-elibility.md |
+| Conversions API | Needs the **Pixel ID** and an **access token** generated in Events Manager (pixel → Settings → Conversions API), or a system-user token. A `test_event_code` from Test Events is for testing only and must not be sent from production | https://developers.facebook.com/docs/marketing-api/conversions-api/get-started · https://developers.facebook.com/docs/marketing-api/conversions-api/using-the-api |
+| Test shops | Meta's test commerce accounts are **US only**; we test with the real shop in review | https://developers.facebook.com/documentation/ads-commerce/commerce-platform/get-started.md |
+
+### TikTok Shop UK
+> ⚠️ **TikTok's own UK seller pages couldn't be read on 2026-12-05.** seller-uk.tiktok.com and the Seller Academy load their content in the browser only, so no official figure could be checked. The figures below are from **third-party guides** and must be confirmed in Seller Center at sign-up (step 12 says to screenshot the fee page).
+
+| Item | What guides report (2026) | Source |
+|---|---|---|
+| Referral (commission) fee | **9%** of the sale for most UK categories (said to have risen from 5% in Sept 2024). Some guides list 6–9% by category, home at 8%. **No source confirms the rate for silk bedding.** | https://socialtale.co/blog/tiktok-shop-fees · https://blog.launchese.com/tiktok-shop-uk-seller-fees-2026-2/ · https://feefact.com/tiktok-shop-referral-fee/ |
+| What the fee is charged on | Conflicting: item price only, **or** item price plus buyer-paid shipping | same |
+| Payment processing | Conflicting: ≈ 1%, or none listed separately | https://myecomsuite.com/tiktok-shop-seller-fees-explained |
+| Monthly fee | None reported | same |
+| Who can sell | UK Ltd company (Corporate seller) or UK sole trader | https://www.z.media/insights/tiktok-shop-seller-requirements-uk-2026 |
+| Documents | Companies House number, name matching the register exactly, director ID, proof of a UK business address | https://www.z.media/insights/tiktok-shop-seller-registration-uk |
+| Bank | UK business bank account in the company's name; payouts to UK accounts only | https://www.z.media/insights/tiktok-shop-seller-requirements-uk-2026 |
+| Stock | Must ship from UK-based stock (own address, 3PL, or Fulfilled by TikTok) | https://www.z.media/insights/how-to-sell-on-tiktok-shop-uk |
+| Followers | Not needed to open a shop (1,000 is reported for LIVE selling) | https://www.z.media/insights/tiktok-shop-for-beginners-uk |
+| TikTok Business Center | Central place for ad accounts, shops, pixels and catalogues; up to 30 per user. The official page doesn't state a price (no fee reported anywhere) | https://ads.tiktok.com/help/article/tiktok-business-center (updated June 2026) |
+
+**Margin check (planning figure, to re-verify):** a £59 Silk Sleep Set at 9% = **£5.31** to TikTok per order, before any affiliate-creator commission we choose to offer.
+
+## 7. Re-check
 Re-verify every line on **2027-06-05** or before any upgrade. Log real monthly bills in the weekly review.

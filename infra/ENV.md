@@ -67,6 +67,31 @@ Set shared values once as Railway **shared variables** per environment, then ref
 | `RAILPACK_NODE_VERSION` | | ✓ | ✓ | `22` | `22` | Pins Node 22 for the Railway build (also set `engines.node` ≥ 22.22 in `package.json`) |
 | `PORT` | | set by Railway | — | | | Don't set it yourself |
 
+## 3b. Sales channels: Meta and TikTok (D-028) · all 🔜, added once the accounts exist
+Browser pixels load **only after the shopper accepts marketing cookies**. Server events (Conversions API, Events API) are recommended from the **Medusa worker** on `order.placed`, sent with the same `event_id` as the browser event so each platform de-duplicates them. Staging uses each platform's **test event code**, so test orders never count as real conversions.
+
+**Storefront (Vercel)**
+| Name | 🔒 | Staging (Preview) | Production | Notes |
+|---|---|---|---|---|
+| `NEXT_PUBLIC_META_PIXEL_ID` | | unset (no pixel on previews) | Meta Pixel ID (a "dataset" in newer screens) | Public by design |
+| `NEXT_PUBLIC_TIKTOK_PIXEL_ID` | | unset | TikTok pixel ID | Public by design |
+
+**Medusa server + worker (Railway)**
+| Name | 🔒 | Staging | Production | Notes |
+|---|---|---|---|---|
+| `META_PIXEL_ID` | | same Pixel ID as production | Meta Pixel ID | Conversions API target |
+| `META_CAPI_ACCESS_TOKEN` | 🔒 | same token | token generated in Events Manager | Conversions API |
+| `META_TEST_EVENT_CODE` | | test code from Events Manager → Test events | **never set** | Routes staging events to the test view |
+| `META_CATALOG_ID` | | test catalogue ID | Commerce Manager catalogue ID | Catalogue sync from Medusa |
+| `META_CATALOG_ACCESS_TOKEN` | 🔒 | system-user token | system-user token | Only if we push via the Catalog API; a scheduled feed URL needs no token |
+| `TIKTOK_PIXEL_ID` | | same pixel ID | pixel ID | Events API target |
+| `TIKTOK_EVENTS_API_ACCESS_TOKEN` | 🔒 | same token | token generated in TikTok Events Manager | Events API |
+| `TIKTOK_TEST_EVENT_CODE` | | test code from Events Manager | **never set** | |
+| `TIKTOK_SHOP_APP_KEY` | | sandbox app key | Partner Center app key | TikTok Shop Open API: product sync out, orders back into Medusa |
+| `TIKTOK_SHOP_APP_SECRET` | 🔒 | sandbox | production | Signs API requests |
+| `TIKTOK_SHOP_ACCESS_TOKEN` / `TIKTOK_SHOP_REFRESH_TOKEN` | 🔒 | sandbox | production | From the shop's authorisation; refresh token renews it. Better stored in the database than in env, final call goes to the builder |
+| `TIKTOK_SHOP_CIPHER` | | sandbox | shop cipher returned at authorisation | Identifies our shop in API calls |
+
 ## 4. Data layer (local only)
 | Name | 🔒 | Where | Notes |
 |---|---|---|---|

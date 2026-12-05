@@ -104,5 +104,42 @@ Only when you're ready to pay for backups ($25/month).
 - [ ] **Settings → Networking → Generate Domain** on `medusa-server` only.
 - [ ] Staging: **Environments → New Environment → `staging`** (duplicate). In staging: delete `medusa-worker`, set `MEDUSA_WORKER_MODE=shared`, and use the **staging** Supabase connection string.
 
+---
+
+# Later: sales channels (D-028)
+> ⛔ **Not yet.** Do these **with the coordinator**, after (1) the brand name and domain exist, (2) Quiet Space Ltd is registered and (3) the business bank account is open. All three platforms check that your company name, address and bank details match exactly ("Ltd" vs "Limited" counts).
+> Fees and requirements: `infra/COSTS.md` §6. Variable names: `infra/ENV.md` §3b.
+
+## Step 9 · Meta: Business portfolio and Commerce Manager (45 min)
+- [ ] https://business.facebook.com → **Create a business portfolio** named "Quiet Space Ltd". Use your business email. Turn on two-factor for everyone in the portfolio (**Settings → Security centre**).
+- [ ] Add the store's Facebook Page and Instagram professional account to the portfolio.
+- [ ] **Settings → Brand safety → Domains** → add `<domain>` → verify with the DNS TXT record in Cloudflare.
+- [ ] **Events Manager → Connect data → Web** → create a **pixel** for `<domain>` (newer screens call it a "dataset"). Paste its ID into Vercel (`NEXT_PUBLIC_META_PIXEL_ID`) and Railway (`META_PIXEL_ID`).
+- [ ] In the pixel: **Settings → Conversions API → Generate access token** (only people with developer access in the portfolio see this button). Paste it **straight into Railway** as `META_CAPI_ACCESS_TOKEN`. Then **Test events** → copy the test code into Railway **staging only** as `META_TEST_EVENT_CODE`.
+- [ ] Stop here; step 10 needs the product feed from the build.
+
+## Step 10 · Meta: Shop and catalogue (35 min)
+- [ ] https://business.facebook.com/commerce → **Create a shop** → checkout method **on your website** → pick the Page and Instagram account.
+- [ ] Catalogue → **Data sources → Data feed → Scheduled feed** → the product-feed URL the coordinator gives you (from Medusa), daily.
+- [ ] Wait for review (Meta says it can take days). Fix anything it flags with the coordinator.
+
+## Step 11 · TikTok: Business Center and pixel (30 min)
+- [ ] https://business.tiktok.com → create a **Business Center** for Quiet Space Ltd (needs a TikTok for Business login). Turn on two-factor.
+- [ ] Add the brand's TikTok account and create an **ad account** inside it (don't add a card or spend until a paid test is approved).
+- [ ] Ads Manager → **Tools → Events → Web events → Set up web events** → create a pixel for `<domain>`. Paste its ID into Vercel (`NEXT_PUBLIC_TIKTOK_PIXEL_ID`) and Railway (`TIKTOK_PIXEL_ID`).
+- [ ] In the pixel's settings → **Events API → Generate access token** → paste **straight into Railway** as `TIKTOK_EVENTS_API_ACCESS_TOKEN`. Test events code → Railway **staging only** as `TIKTOK_TEST_EVENT_CODE`.
+
+## Step 12 · TikTok Shop Seller Center (45 min, then a wait for approval)
+- [ ] Have these ready first (open them in tabs, don't paste them in chat):
+  - Companies House number and the company name **exactly** as registered
+  - Director's photo ID (passport or driving licence)
+  - Proof of the business address (dated within ~3 months)
+  - Business bank account details (UK account in the company's name)
+  - UK return / warehouse address (where stock ships from)
+- [ ] https://seller-uk.tiktok.com → **Sign up** → **Corporate seller (Limited company)**. Use the business email, turn on two-factor.
+- [ ] Upload the documents, add the bank account, set the warehouse and return addresses, and link the brand's TikTok account.
+- [ ] **Before accepting:** screenshot the commission and fee page shown in Seller Center and send it to the coordinator, so `COSTS.md` §6 gets the official figures.
+- [ ] Wait for approval. API access for syncing orders into Medusa (`TIKTOK_SHOP_*` in `ENV.md`) comes after, with the coordinator.
+
 ## When you're done
 Tell the coordinator chat "F1-06 done". It will tick the task and give you the next one.
