@@ -37,6 +37,7 @@ Merge order: #1 → #2, #3 → A7, A5, A6, A4 (when ready) → A1 → A2 → A3.
 | A7 Content, legal & SEO | agent/content | Running |
 | A5 Data layer | agent/data | Not started (wave 1, when owner has review time) |
 | A4 Waitlist | agent/waitlist | Not started (wave 1, when owner has review time) |
+| A8 Inspiration research | agent/research | Running (started 2026-12-05): well-reviewed UK wellness competitors, TikTok Shop sleep bestsellers, suppliers behind them |
 | A2 Payments + dice | agent/payments | Not started (wave 2, after A1 merges) |
 | A3 Storefront completion | agent/storefront | Not started (wave 2, after A1, ideally after A2) |
 Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
@@ -74,3 +75,4 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 | 2026-12-02…05 | Planning (cloud) | Everything in §1. Handover to T3 Code build session |
 | 2026-12-05 | Coordinator (T3) | Took over oversight. A1, A6, A7 running; PRs #1–#3 open (draft). Saved not-started prompts to `handover/AGENT-PROMPTS.md`. Owner decided D-022…D-027 (£35 free delivery, 4 colours, £69 pair + £29 add-on, launch 5 Jan 2027, whole UK + islands, keep "Most chosen" with a compliance flag); sent to A1 and A7. Dice dates deferred |
 | 2026-12-05 | Coordinator (T3) | Owner direction: sell on own store + Meta + TikTok Shop (D-028); model well-reviewed, sticky, clean competitors and TikTok Shop bestsellers (D-029); Higgsfield video-ad guide saved and parked (D-030); dice on own store only proposed (D-031). Agents briefed |
+| 2026-12-05 | Coordinator (T3) | Owner accepted D-031 (dice on own store only). Started A8 inspiration research (agent/research) |
