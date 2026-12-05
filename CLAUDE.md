@@ -1,16 +1,19 @@
 # Everything-Ecommerce — Root Index (always loaded)
 
 > **Read this first, then load ONLY the files for the funnel stage you're working on.**
+> 🆕 **New session or taking over the build? Read `T3-HANDOVER/00-READ-ME-FIRST.md` first** (status, portfolio, decisions, build plan).
 > This file is the map. It stays short on purpose: every line here costs tokens in every session.
 
 ## 1. What this business is
-A portfolio of ecommerce stores on one self-hosted Medusa backend run with as much automation as possible, using Claude for research, content,
+A portfolio of **wellness** ecommerce stores (sleep, fitness, daily ritual/longevity; D-020) on one self-hosted Medusa backend run with as much automation as possible, using Claude for research, content,
 customer chat, analytics and decision support. A store only gets paid-ad money **after** it passes a validation gate.
 
 | Store | Folder | One-liner | Status |
 |---|---|---|---|
-| Sleep (premium sleep products) | `stores/sleep/` | Curated premium sleep shop: own stock + dropship + affiliate | 🟡 Planning |
-| Apparel (luxury quality, fair price) | `stores/apparel/` | Premium fabrics & construction, no designer markup, no logos/dupes | 🟡 Planning |
+| Sleep (premium sleep products), wellness pillar: rest | `stores/sleep/` | Curated premium sleep shop: own stock + dropship + affiliate | 🟡 Planning → building |
+| Studio (pilates/barre accessories), pillar: movement | `stores/studio/` | Store #2 after Sleep G1 (D-021, proposed) | 🟡 Planning |
+| Ritual (daily wellness consumable), pillar: ritual/longevity | `T3-HANDOVER/02-WELLNESS-PORTFOLIO.md` | Store #3, after food compliance is costed (D-021, proposed) | 🟡 Idea |
+| Apparel (luxury quality, fair price) | `stores/apparel/` | **Parked** (D-021); may return as studio wear | ⏸ Parked |
 | New store template | `stores/_template/` | Copy this folder to start any new niche | — |
 
 Status key: 🟡 Planning · 🔵 Validating (organic/no ad spend) · 🟠 Paid test · 🟢 Scaling · 🔴 Killed
@@ -30,6 +33,7 @@ Load the matching file(s) only. Each folder's `CLAUDE.md` is self-contained.
 
 | If the task is about… | Read | Funnel stage |
 |---|---|---|
+| **Taking over / current status** | `T3-HANDOVER/` (00 → 04) | All |
 | **Current launch plan** | `FOUNDATION.md` (`LAUNCH-WEEK.md` is superseded) | Launch |
 | Overall strategy, budget, validation gates, what to do next | `knowledge/00-strategy/CLAUDE.md` + `ROADMAP.md` | All |
 | Finding & tearing down successful competitor stores | `knowledge/11-competitor-research/CLAUDE.md` | Pre-launch / ongoing |
@@ -60,12 +64,13 @@ Load the matching file(s) only. Each folder's `CLAUDE.md` is self-contained.
 5. **No jargon dumps.** Files hold: decisions, rules, checklists, numbers with dates and sources. If it isn't actionable, it doesn't go in.
 6. **Date and source every number.** Prices and platform rules change. Format: `$39/mo (vendor site, checked 2026-12-02)`. Anything older than 6 months is "re-verify".
 7. **Stay in the user's lane.** Tasks in `ROADMAP.md` are small (≤45 min). When asked "what next?", give the next 1–3 unchecked tasks, not a lecture.
-8. **Compliance is non-negotiable:** no fake reviews/testimonials, AI-generated people are disclosed per platform rules, no health/medical claims on sleep products, no counterfeit/dupe/trademark use in apparel. Details: `knowledge/10-legal-ops/CLAUDE.md`.
+8. **Compliance is non-negotiable:** no fake reviews/testimonials, AI-generated people are disclosed per platform rules, no health/medical/longevity claims on any wellness product (§2c), no counterfeit/dupe/trademark use in apparel. Details: `knowledge/10-legal-ops/CLAUDE.md`.
 9. **Model competitors, never copy their assets** (photos, videos, copy, branding). Details: `knowledge/11-competitor-research/CLAUDE.md`.
 
 ## 4. Repo layout
 ```
 CLAUDE.md                ← you are here (index + rules)
+T3-HANDOVER/             ← START HERE in a new session: status, portfolio, decisions, build plan
 FOUNDATION.md            ← current plan: company + Medusa sleep store live in ~3 weeks
 LAUNCH-WEEK.md           ← superseded 6-day Shopify plan (kept for history)
 ROADMAP.md               ← the master to-do list, broken into small wins

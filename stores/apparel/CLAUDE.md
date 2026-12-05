@@ -1,6 +1,6 @@
 # Store: Apparel (luxury quality without designer prices)
 
-> Load when: anything specific to the apparel store. Brand name: TBD. Status: 🟡 Planning — starts ~4–6 weeks after Sleep.
+> Load when: anything specific to the apparel store. Brand name: TBD. Status: ⏸ **Parked** (D-021, 2026-12-05): wellness focus; may return as studio/lounge wear inside the Studio store.
 > Last reviewed: 2026-12-02
 
 ## 1. Positioning (draft)

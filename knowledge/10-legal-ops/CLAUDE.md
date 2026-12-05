@@ -51,6 +51,19 @@ Not legal advice: get one review (solicitor or Trading Standards Primary Authori
 | Records | Keep roll log, wins, refunds for 2 years (disputes, CMA/ASA questions) |
 | Accounting | Book refunds as a promotion cost. Budget ≈ 16.7% of item revenue |
 
+## 2c. Wellness, health, fitness and longevity: claim rules (D-020)
+Not legal advice. Sources to re-verify before each new store: asa.org.uk (CAP Code s.12 health products, s.13 weight control, s.15 food and supplements), food.gov.uk (food business registration), gov.uk/MHRA (medical devices), gov.uk (GB nutrition and health claims register). Noted 2026-12-05.
+| Topic | Rule for us |
+|---|---|
+| Health/medical claims | Don't say or imply a product prevents, treats or cures anything, or improves sleep quality, recovery, longevity or ageing, unless the claim is legally authorised and we hold the evidence. Describe the product (material, spec, use), not the outcome |
+| Food and drink (Ritual store) | Register as a food business with the local council at least 28 days before trading; correct labelling and allergens; supplier lab/contaminant tests on file; only nutrition/health claims on the GB register (none planned) |
+| Supplements | Not sold at launch (any store) |
+| Medical devices | If a product's purpose is medical (diagnose, treat, monitor a condition), it's a medical device (MHRA): we don't sell these; affiliate links only, without our own medical claims |
+| Electricals (recovery gadgets, lights) | UKCA marking, safety docs, warranty. Affiliate first |
+| Fitness products | General product safety; clear size/use guidance; no body-transformation or weight-loss promises (CAP s.13) |
+| Influencers/experts | #ad for anything paid or gifted; "expert" claims only for real, named, qualified people with permission |
+| Data | Health-related data is special category under UK GDPR: **don't collect it** (no "tell us your sleep problems" forms storing health info) without a lawful basis and a DPIA |
+
 ## 3. Operations SOPs (create as needed)
 Customer service macros (Claude-drafted) · returns process (14-day) · supplier reorder · monthly VAT-threshold watch (rolling 12-month turnover vs £90k) · weekly finance check.
 
