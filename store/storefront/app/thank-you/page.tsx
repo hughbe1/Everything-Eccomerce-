@@ -50,7 +50,7 @@ async function Confirmation({ searchParams }: { searchParams: PageProps<"/thank-
         </p>
       )}
       <p className={styles.note}>
-        {order.email ? `A confirmation is on its way to ${order.email}. ` : ""}
+        {order.email && order.provider !== "mock" ? `A confirmation is on its way to ${order.email}. ` : ""}
         We dispatch in {brand.shipping.dispatchDays} by {brand.shipping.method}. You can cancel within {brand.returnsDays} days
         of delivery.
       </p>
