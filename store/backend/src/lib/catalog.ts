@@ -15,6 +15,13 @@ export type CatalogProduct = {
   sku_prefix: string
   price_gbp: number
   weight_g: number
+  material: string
+  origin_country: string | null
+  hs_code: string | null
+  /** Image URLs in display order; the first is the main image. */
+  images: string[]
+  /** GTIN-13 by SKU (empty until GS1 barcodes exist). */
+  gtins: Record<string, string>
   options: string[]
   stock_per_variant: number
   /** Restrict an option to some of its enabled values for this product only. */
@@ -43,6 +50,13 @@ export type DeliveryZone = {
   description: string
 }
 
+export type MarketplaceChannel = {
+  name: string
+  description: string
+  source: string
+  dice_roll_enabled: boolean
+}
+
 export type Catalog = {
   sales_channel: string
   pillar: string
@@ -58,6 +72,8 @@ export type Catalog = {
   option_values: Record<string, OptionValue[]>
   products: CatalogProduct[]
   offers: Offer[]
+  marketplace_channels: MarketplaceChannel[]
+  feed: { condition: "new" | "refurbished" | "used"; currency: string }
 }
 
 export const catalog = raw as unknown as Catalog
@@ -69,6 +85,7 @@ export type VariantPlan = {
   price_gbp: number
   /** Same id the storefront mock catalog used, so the swap can map 1:1. */
   storefront_id: string
+  gtin: string | null
 }
 
 export type ProductPlan = Omit<CatalogProduct, "options"> & {
@@ -109,9 +126,13 @@ export function planProduct(c: Catalog, p: CatalogProduct): ProductPlan {
       options: combo,
       price_gbp: p.price_gbp,
       storefront_id: `${p.handle}--${values.join("-").toLowerCase()}`,
+      gtin: null as string | null,
     }
   })
 
+  for (const v of variants) v.gtin = p.gtins?.[v.sku] ?? null
+  const unknown = Object.keys(p.gtins ?? {}).filter((sku) => !variants.some((v) => v.sku === sku))
+  if (unknown.length) throw new Error(`${p.handle}: GTINs for unknown SKUs ${unknown.join(", ")}`)
   return { ...p, options, variants }
 }
 
@@ -155,6 +176,16 @@ export function disabledValues(c: Catalog = catalog): string[] {
 /** Every country we deliver to (Medusa region countries), from the delivery zones. */
 export function deliveryCountries(c: Catalog = catalog): string[] {
   return [...new Set(c.delivery.zones.flatMap((z) => z.countries))]
+}
+
+/** Metadata for a marketplace channel (orders imported from elsewhere, e.g. TikTok Shop). */
+export function marketplaceChannelMetadata(c: Catalog, m: MarketplaceChannel) {
+  return {
+    store: c.sales_channel,
+    pillar: c.pillar,
+    source: m.source,
+    dice_roll: { enabled: m.dice_roll_enabled, starts_at: null, ends_at: null },
+  }
 }
 
 /** Channel metadata the storefront and the dice roll read (launch date, dice dates). */

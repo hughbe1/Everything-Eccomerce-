@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { seedStore, SeedResult } from "../../src/lib/seed-store"
 import { applySettings } from "../../src/lib/apply-settings"
 import { catalog, Catalog, planCatalog } from "../../src/lib/catalog"
+import { feedItems } from "../../src/lib/feed"
 
 jest.setTimeout(240 * 1000)
 
@@ -91,6 +92,7 @@ medusaIntegrationTestRunner({
           pillar: "rest",
         })
         const disabled = Object.fromEntries(channels.map((c) => [c.name, c.is_disabled]))
+        // (sleep-tiktok-shop is checked in the multi-channel tests)
         expect(disabled).toEqual({ sleep: false, studio: true, ritual: true })
 
         const { data: products } = await api.get(
@@ -164,6 +166,51 @@ medusaIntegrationTestRunner({
         await applySettings(getContainer(), catalog)
         const { option: atDefault } = await cartWith([{ variant_id: pillowcase, quantity: 1 }])
         expect(atDefault.amount).toBe(0)
+      })
+    })
+
+    describe("multi-channel readiness (D-028)", () => {
+      it("adds an inactive sleep-tiktok-shop channel with the dice roll off; storefront key stays sleep-only", async () => {
+        const container = getContainer()
+        const query = container.resolve(ContainerRegistrationKeys.QUERY)
+        const [tiktok] = await container.resolve(Modules.SALES_CHANNEL).listSalesChannels({ name: "sleep-tiktok-shop" })
+        expect(tiktok.is_disabled).toBe(true)
+        expect(tiktok.metadata).toMatchObject({ store: "sleep", source: "tiktok_shop", dice_roll: { enabled: false } })
+
+        const { data: products } = await query.graph({
+          entity: "product",
+          fields: ["handle", "sales_channels.name"],
+        })
+        for (const p of products as any[]) {
+          expect(p.sales_channels.map((c: any) => c.name).sort()).toEqual(["sleep", "sleep-tiktok-shop"])
+        }
+
+        const { data: keys } = await query.graph({
+          entity: "api_key",
+          fields: ["token", "sales_channels.name"],
+          filters: { token: seed.publishableKey },
+        })
+        expect((keys[0] as any).sales_channels.map((c: any) => c.name)).toEqual(["sleep"])
+      })
+
+      it("seeded products carry every feed field; only images and GTINs are still to come", async () => {
+        const { data } = await api.get(
+          `/store/products?region_id=${seed.regionId}&fields=handle,title,description,material,thumbnail,metadata,*images,variants.sku,variants.ean,variants.barcode,*options,*variants.options,variants.calculated_price`,
+          headers
+        )
+        const items = data.products.flatMap((p: any) => feedItems(p, "https://shop.example"))
+        expect(items).toHaveLength(planCatalog().reduce((n, p) => n + p.variants.length, 0))
+        for (const item of items) {
+          expect(item.id).toMatch(/^SLP-/)
+          expect(item.brand).toBe("Evenfall")
+          expect(item.condition).toBe("new")
+          expect(item.material).toMatch(/silk/)
+          expect(item.color).toBeTruthy()
+          expect(item.price).toMatch(/^\d+\.\d{2} GBP$/)
+          expect(item.missing.sort()).toEqual(["gtin (optional with brand + mpn)", "image_link"])
+        }
+        const set = items.find((i: any) => i.id === "SLP-SET-MIST-KING")
+        expect(set).toMatchObject({ color: "Mist", size: "King", price: "59.00 GBP", item_group_id: "silk-sleep-set" })
       })
     })
 

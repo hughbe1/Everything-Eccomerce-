@@ -14,6 +14,20 @@
       "_note": "Dates still open (owner). null = not scheduled. ISO dates, e.g. 2027-01-05T00:00:00Z. Read by A2 from sales_channel.metadata.dice_roll."
     }
   },
+  "marketplace_channels": [
+    {
+      "name": "sleep-tiktok-shop",
+      "description": "TikTok Shop orders for the Sleep store (checkout inside TikTok, imported here). Placeholder until the integration exists",
+      "source": "tiktok_shop",
+      "dice_roll_enabled": false,
+      "_note": "D-028 (accepted) adds TikTok Shop; D-031 (proposed): the dice roll runs on the own store only. Inactive until the TikTok Shop import is built. Meta needs no channel: its checkout happens on our site, so those orders land in 'sleep' (tagged by UTM)."
+    }
+  ],
+  "feed": {
+    "_readme": "Fields that Meta catalogue and TikTok Shop listings need (D-028). Brand comes from BRAND_NAME. SKUs are stable ids: never rename a SKU or an option value after launch (rename the display label instead). GTINs need GS1 UK barcodes (owner decision); until then feeds send brand + MPN (= SKU).",
+    "condition": "new",
+    "currency": "GBP"
+  },
   "delivery": {
     "_readme": "D-026 (owner, 2026-12-05): whole UK + Channel Islands + Isle of Man. One zone per territory so each rate can change on its own. Rates are placeholders until carrier prices are checked. Free delivery from the threshold in every zone (D-022). Northern Ireland is part of country code GB, so it shares the GB zone (a separate NI rate would need a BT-postcode zone).",
     "free_delivery_threshold_gbp": 35,
@@ -103,6 +117,14 @@
       "sku_prefix": "SLP-SET",
       "price_gbp": 59,
       "weight_g": 450,
+      "material": "100% mulberry silk (22 momme case, 19 momme mask)",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
       "options": [
         "Colour",
         "Pillow size"
@@ -129,6 +151,14 @@
       "sku_prefix": "SLP-CASE",
       "price_gbp": 39,
       "weight_g": 200,
+      "material": "100% mulberry silk, 22 momme",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
       "options": [
         "Colour",
         "Pillow size"
@@ -149,6 +179,14 @@
       "sku_prefix": "SLP-PAIR",
       "price_gbp": 69,
       "weight_g": 400,
+      "material": "100% mulberry silk, 22 momme",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
       "options": [
         "Colour",
         "Pillow size"
@@ -176,6 +214,14 @@
       "sku_prefix": "SLP-MASK",
       "price_gbp": 24,
       "weight_g": 60,
+      "material": "100% mulberry silk, 19 momme",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
       "options": [
         "Colour"
       ],
@@ -201,6 +247,14 @@
       "sku_prefix": "SLP-SCRN",
       "price_gbp": 15,
       "weight_g": 40,
+      "material": "100% mulberry silk",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
       "options": [
         "Colour"
       ],

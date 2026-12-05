@@ -45,6 +45,7 @@ export const SALES_CHANNELS = [
   { name: "studio", description: "Studio store, pilates/barre (pillar: movement). Placeholder", is_disabled: true },
   { name: "ritual", description: "Ritual store, daily wellness (pillar: ritual). Placeholder", is_disabled: true },
 ] as const
+// Marketplace channels per store (e.g. sleep-tiktok-shop) live in each store's data file.
 
 export const PILLAR_TAGS = ["pillar:rest", "pillar:movement", "pillar:ritual"] as const
 

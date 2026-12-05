@@ -139,6 +139,26 @@ export async function seedStore(
   const storeChannelId = salesChannelIds[c.sales_channel]
   if (!storeChannelId) throw new Error(`Sales channel "${c.sales_channel}" missing`)
 
+  // 1b. Marketplace channels for this store (e.g. sleep-tiktok-shop), inactive placeholders.
+  //     Orders placed on the marketplace get imported into these channels.
+  const marketplaceIds: string[] = []
+  for (const m of c.marketplace_channels ?? []) {
+    const [found] = await salesChannelService.listSalesChannels({ name: m.name })
+    const channel =
+      found ??
+      (
+        await createSalesChannelsWorkflow(container).run({
+          input: {
+            salesChannelsData: [
+              { name: m.name, description: m.description, is_disabled: true },
+            ],
+          },
+        })
+      ).result[0]
+    salesChannelIds[m.name] = channel.id
+    marketplaceIds.push(channel.id)
+  }
+
   // 2. Store: GBP only, sleep as the default channel.
   logger.info("Seed: store settings")
   const [store] = await storeService.listStores()
@@ -238,7 +258,7 @@ export async function seedStore(
   })
 
   await linkSalesChannelsToStockLocationWorkflow(container).run({
-    input: { id: location.id, add: [storeChannelId] },
+    input: { id: location.id, add: [storeChannelId, ...marketplaceIds] },
   })
 
   // 6. Publishable API key for the Sleep storefront (scoped to the sleep channel).
@@ -278,6 +298,11 @@ export async function seedStore(
     description: p.description,
     handle: p.handle,
     weight: p.weight_g,
+    material: p.material,
+    origin_country: p.origin_country ?? undefined,
+    hs_code: p.hs_code ?? undefined,
+    images: p.images.map((url) => ({ url })),
+    thumbnail: p.images[0],
     status: ProductStatus.PUBLISHED,
     shipping_profile_id: shippingProfile.id,
     tag_ids: [pillarTag.id],
@@ -286,18 +311,21 @@ export async function seedStore(
       ...(p.badge ? { badge: p.badge } : {}),
       pillar: c.pillar,
       store: c.sales_channel,
+      condition: c.feed.condition,
     },
     options: p.options,
     variants: p.variants.map((v) => ({
       title: v.title,
       sku: v.sku,
+      ean: v.gtin ?? undefined,
+      material: p.material,
       options: v.options,
       manage_inventory: true,
       metadata: { storefront_id: v.storefront_id },
       prices: [{ currency_code: "gbp", amount: v.price_gbp }],
       ...(kitItems ? { inventory_items: kitItems(v) } : {}),
     })),
-    sales_channels: [{ id: storeChannelId }],
+    sales_channels: [storeChannelId, ...marketplaceIds].map((id) => ({ id })),
   })
 
   const { result: products } = await createProductsWorkflow(container).run({
