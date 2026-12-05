@@ -1,0 +1,91 @@
+{
+  "_readme": "Sleep store catalogue and delivery settings. Change prices here, then run `npm run settings:apply` (delivery) or re-seed a fresh database (`npm run db:reset`). Prices are GBP in pounds, VAT-inclusive. Sources: stores/sleep/products.md (2026-12-04) and the storefront mock catalog (PR #1). Specs are planned and get verified when samples arrive.",
+  "sales_channel": "sleep",
+  "pillar": "rest",
+  "delivery": {
+    "_readme": "Royal Mail Tracked 48. Free delivery when the items total (after discounts, VAT-inclusive) reaches the threshold. Threshold is pending an owner decision: £35 (storefront, products.md optimisation 2026-12-04) vs £50 (older handover brief).",
+    "name": "Royal Mail Tracked 48",
+    "description": "Tracked, usually 2-3 working days",
+    "price_gbp": 3.95,
+    "free_delivery_threshold_gbp": 35
+  },
+  "option_values": {
+    "Colour": [
+      { "value": "Champagne", "enabled": true },
+      { "value": "Midnight", "enabled": true },
+      { "value": "Mist", "enabled": false, "_note": "Later drop (products.md 2026-12-04). Set enabled=true to sell it." },
+      { "value": "Oat", "enabled": false, "_note": "Later drop (products.md 2026-12-04). Set enabled=true to sell it." }
+    ],
+    "Pillow size": [
+      { "value": "Standard", "enabled": true, "dimensions": "50 × 75 cm" },
+      { "value": "King", "enabled": true, "dimensions": "50 × 90 cm" }
+    ]
+  },
+  "products": [
+    {
+      "handle": "silk-sleep-set",
+      "title": "The Silk Sleep Set",
+      "subtitle": "Pillowcase, eye mask, pouch, gift box",
+      "description": "A 22 momme mulberry silk pillowcase and contoured eye mask, in a silk pouch and midnight gift box.",
+      "sku_prefix": "SLP-SET",
+      "price_gbp": 59,
+      "weight_g": 450,
+      "options": ["Colour", "Pillow size"],
+      "stock_per_variant": 12,
+      "metadata": {
+        "badge": "Most chosen",
+        "includes": ["Mulberry silk pillowcase, 22 momme", "Contoured silk eye mask", "Silk travel pouch and midnight gift box"],
+        "momme": "22",
+        "grade": "6A mulberry silk",
+        "care": "Machine wash 30° in the pouch"
+      }
+    },
+    {
+      "handle": "silk-pillowcase",
+      "title": "Silk Pillowcase",
+      "subtitle": "22 momme",
+      "description": "A 22 momme, grade 6A mulberry silk pillowcase with a hidden zip.",
+      "sku_prefix": "SLP-CASE",
+      "price_gbp": 39,
+      "weight_g": 200,
+      "options": ["Colour", "Pillow size"],
+      "stock_per_variant": 12,
+      "metadata": {
+        "momme": "22",
+        "grade": "6A mulberry silk",
+        "care": "Machine wash 30° in the pouch"
+      }
+    },
+    {
+      "handle": "contoured-eye-mask",
+      "title": "Contoured Eye Mask",
+      "subtitle": "19 momme · soft band",
+      "description": "A contoured 19 momme silk eye mask that keeps the dark in without pressing on your eyes.",
+      "sku_prefix": "SLP-MASK",
+      "price_gbp": 24,
+      "weight_g": 60,
+      "options": ["Colour"],
+      "stock_per_variant": 20,
+      "metadata": {
+        "momme": "19",
+        "grade": "6A mulberry silk",
+        "care": "Hand wash cool"
+      }
+    },
+    {
+      "handle": "silk-scrunchies",
+      "title": "Silk Scrunchies",
+      "subtitle": "Set of 3",
+      "description": "Three mulberry silk scrunchies that hold your hair without creasing it overnight.",
+      "sku_prefix": "SLP-SCRN",
+      "price_gbp": 15,
+      "weight_g": 40,
+      "options": ["Colour"],
+      "stock_per_variant": 20,
+      "metadata": {
+        "grade": "6A mulberry silk",
+        "care": "Hand wash cool"
+      }
+    }
+  ]
+}
