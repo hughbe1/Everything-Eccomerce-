@@ -9,13 +9,13 @@ describe("catalogue is feed-ready (D-028)", () => {
     for (const sku of skus) expect(sku).toMatch(/^SLP-[A-Z]+(-[A-Z0-9]+)*$/)
   })
 
-  it("TikTok Shop channel is a placeholder with the dice roll off (D-031 proposed)", () => {
+  it("TikTok Shop channel is a placeholder with no dice settings (D-031)", () => {
     const [tiktok] = catalog.marketplace_channels
     expect(tiktok.name).toBe("sleep-tiktok-shop")
-    expect(marketplaceChannelMetadata(catalog, tiktok)).toMatchObject({
+    expect(marketplaceChannelMetadata(catalog, tiktok)).toEqual({
       store: "sleep",
+      pillar: "rest",
       source: "tiktok_shop",
-      dice_roll: { enabled: false },
     })
   })
 })

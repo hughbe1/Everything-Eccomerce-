@@ -170,12 +170,12 @@ medusaIntegrationTestRunner({
     })
 
     describe("multi-channel readiness (D-028)", () => {
-      it("adds an inactive sleep-tiktok-shop channel with the dice roll off; storefront key stays sleep-only", async () => {
+      it("adds an inactive sleep-tiktok-shop channel with no dice settings (D-031); storefront key stays sleep-only", async () => {
         const container = getContainer()
         const query = container.resolve(ContainerRegistrationKeys.QUERY)
         const [tiktok] = await container.resolve(Modules.SALES_CHANNEL).listSalesChannels({ name: "sleep-tiktok-shop" })
         expect(tiktok.is_disabled).toBe(true)
-        expect(tiktok.metadata).toMatchObject({ store: "sleep", source: "tiktok_shop", dice_roll: { enabled: false } })
+        expect(tiktok.metadata).toEqual({ store: "sleep", pillar: "rest", source: "tiktok_shop" })
 
         const { data: products } = await query.graph({
           entity: "product",

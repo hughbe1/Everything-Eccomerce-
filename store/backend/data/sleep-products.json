@@ -19,8 +19,7 @@
       "name": "sleep-tiktok-shop",
       "description": "TikTok Shop orders for the Sleep store (checkout inside TikTok, imported here). Placeholder until the integration exists",
       "source": "tiktok_shop",
-      "dice_roll_enabled": false,
-      "_note": "D-028 (accepted) adds TikTok Shop; D-031 (proposed): the dice roll runs on the own store only. Inactive until the TikTok Shop import is built. Meta needs no channel: its checkout happens on our site, so those orders land in 'sleep' (tagged by UTM)."
+      "_note": "D-028 adds TikTok Shop; D-031 (accepted 2026-12-05): the dice roll runs on the own store only, so this channel has no dice settings. Inactive until the TikTok Shop import is built. Meta needs no channel: its checkout happens on our site, so those orders land in 'sleep' (tagged by UTM)."
     }
   ],
   "feed": {

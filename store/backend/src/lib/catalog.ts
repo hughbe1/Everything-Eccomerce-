@@ -54,7 +54,6 @@ export type MarketplaceChannel = {
   name: string
   description: string
   source: string
-  dice_roll_enabled: boolean
 }
 
 export type Catalog = {
@@ -178,14 +177,13 @@ export function deliveryCountries(c: Catalog = catalog): string[] {
   return [...new Set(c.delivery.zones.flatMap((z) => z.countries))]
 }
 
-/** Metadata for a marketplace channel (orders imported from elsewhere, e.g. TikTok Shop). */
+/**
+ * Metadata for a marketplace channel (orders imported from elsewhere, e.g. TikTok Shop).
+ * No dice_roll key: the dice roll runs on the own store only (D-031), so a channel
+ * without dice settings means "no dice roll".
+ */
 export function marketplaceChannelMetadata(c: Catalog, m: MarketplaceChannel) {
-  return {
-    store: c.sales_channel,
-    pillar: c.pillar,
-    source: m.source,
-    dice_roll: { enabled: m.dice_roll_enabled, starts_at: null, ends_at: null },
-  }
+  return { store: c.sales_channel, pillar: c.pillar, source: m.source }
 }
 
 /** Channel metadata the storefront and the dice roll read (launch date, dice dates). */
