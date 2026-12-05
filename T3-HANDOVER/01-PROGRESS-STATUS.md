@@ -32,7 +32,7 @@ Merge order: #1 → #2, #3 → A7, A5, A6, A4 (when ready) → A1 → A2 → A3.
 | Agent | Branch | Status (2026-12-05) |
 |---|---|---|
 | Coordinator | claude/affectionate-sagan-4fbj8v | Running: reviews, merges (with owner OK), keeps this file current |
-| A1 Backend (Medusa) | agent/backend | Running. Needs OrbStack opened once for Docker |
+| A1 Backend (Medusa) | agent/backend | Running. Docker available (OrbStack) |
 | A6 Infra, CI & costs | agent/infra | Running |
 | A7 Content, legal & SEO | agent/content | Running |
 | A5 Data layer | agent/data | Not started (wave 1, when owner has review time) |
@@ -45,7 +45,7 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 ## 3. Next tasks
 | # | Task | Who | Time | Source |
 |---|---|---|---|---|
-| 1 | Open OrbStack once (lets A1 run Docker) | 🧑 | 5 m | A1 |
+| 1 | ✅ Open OrbStack once (done 2026-12-05; Docker works) | 🧑 | 5 m | A1 |
 | 2 | Merge storefront PRs #1, #2, #3 (say yes, coordinator merges) | 🧑 | 5 m | — |
 | 3 | Verify identity with GOV.UK One Login | 🧑 | 20–30 m | F1-02 |
 | 4 | Register Quiet Space Ltd at Companies House (£100, SIC 47910) | 🧑 | 45 m | F1-03 |
