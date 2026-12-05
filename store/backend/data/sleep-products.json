@@ -1,0 +1,285 @@
+{
+  "_readme": "Sleep store catalogue, offers and delivery settings: the one place to change prices. GBP in pounds, VAT-inclusive. Sources: stores/sleep/products.md (2026-12-04), owner decisions D-022 to D-027 (2026-12-05), storefront mock catalog (PR #1). Specs are planned and get verified when samples arrive. Weights and stock are placeholders. After editing: fresh DB -> npm run db:reset; existing DB -> npm run settings:apply (delivery + offers) or edit products in Admin.",
+  "_not_seeded": "Later tests, not at launch (D-024): Couple's Set two sets £110, Complete Set £79.",
+  "sales_channel": "sleep",
+  "pillar": "rest",
+  "channel": {
+    "_readme": "Per-store settings written to the sales channel's metadata (seed + npm run settings:apply), so the storefront and the dice roll (A2) read them per store.",
+    "launch_date": "2027-01-05",
+    "_launch_note": "D-025 (owner, 2026-12-05): Tue 5 Jan 2027.",
+    "dice_roll": {
+      "enabled": true,
+      "starts_at": null,
+      "ends_at": null,
+      "_note": "Dates still open (owner). null = not scheduled. ISO dates, e.g. 2027-01-05T00:00:00Z. Read by A2 from sales_channel.metadata.dice_roll."
+    }
+  },
+  "marketplace_channels": [
+    {
+      "name": "sleep-tiktok-shop",
+      "description": "TikTok Shop orders for the Sleep store (checkout inside TikTok, imported here). Placeholder until the integration exists",
+      "source": "tiktok_shop",
+      "_note": "D-028 adds TikTok Shop; D-031 (accepted 2026-12-05): the dice roll runs on the own store only, so this channel has no dice settings. Inactive until the TikTok Shop import is built. Meta needs no channel: its checkout happens on our site, so those orders land in 'sleep' (tagged by UTM)."
+    }
+  ],
+  "feed": {
+    "_readme": "Fields that Meta catalogue and TikTok Shop listings need (D-028). Brand comes from BRAND_NAME. SKUs are stable ids: never rename a SKU or an option value after launch (rename the display label instead). GTINs need GS1 UK barcodes (owner decision); until then feeds send brand + MPN (= SKU).",
+    "condition": "new",
+    "currency": "GBP"
+  },
+  "delivery": {
+    "_readme": "D-026 (owner, 2026-12-05): whole UK + Channel Islands + Isle of Man. One zone per territory so each rate can change on its own. Rates are placeholders until carrier prices are checked. Free delivery from the threshold in every zone (D-022). Northern Ireland is part of country code GB, so it shares the GB zone (a separate NI rate would need a BT-postcode zone).",
+    "free_delivery_threshold_gbp": 35,
+    "option_name": "Royal Mail Tracked 48",
+    "zones": [
+      {
+        "code": "gb",
+        "name": "UK (Great Britain and Northern Ireland)",
+        "countries": [
+          "gb"
+        ],
+        "price_gbp": 3.95,
+        "description": "Tracked, usually 2-3 working days"
+      },
+      {
+        "code": "je",
+        "name": "Jersey",
+        "countries": [
+          "je"
+        ],
+        "price_gbp": 3.95,
+        "description": "Tracked, usually 3-5 working days",
+        "_note": "Placeholder rate and timing. Needs a customs declaration (CN22); the customer may pay Jersey GST on import."
+      },
+      {
+        "code": "gg",
+        "name": "Guernsey",
+        "countries": [
+          "gg"
+        ],
+        "price_gbp": 3.95,
+        "description": "Tracked, usually 3-5 working days",
+        "_note": "Placeholder rate and timing. Needs a customs declaration (CN22)."
+      },
+      {
+        "code": "im",
+        "name": "Isle of Man",
+        "countries": [
+          "im"
+        ],
+        "price_gbp": 3.95,
+        "description": "Tracked, usually 2-4 working days",
+        "_note": "Placeholder rate and timing. Inside the UK VAT area; no customs declaration."
+      }
+    ]
+  },
+  "option_values": {
+    "Colour": [
+      {
+        "value": "Champagne",
+        "enabled": true
+      },
+      {
+        "value": "Midnight",
+        "enabled": true
+      },
+      {
+        "value": "Mist",
+        "enabled": true,
+        "_note": "Launch colour (D-023, 2026-12-05)."
+      },
+      {
+        "value": "Oat",
+        "enabled": true,
+        "_note": "Launch colour (D-023, 2026-12-05)."
+      }
+    ],
+    "Pillow size": [
+      {
+        "value": "Standard",
+        "enabled": true,
+        "dimensions": "50 × 75 cm"
+      },
+      {
+        "value": "King",
+        "enabled": true,
+        "dimensions": "50 × 90 cm"
+      }
+    ]
+  },
+  "products": [
+    {
+      "handle": "silk-sleep-set",
+      "title": "The Silk Sleep Set",
+      "subtitle": "Pillowcase, eye mask, pouch, gift box",
+      "description": "A 22 momme mulberry silk pillowcase and contoured eye mask, in a silk pouch and midnight gift box.",
+      "sku_prefix": "SLP-SET",
+      "price_gbp": 59,
+      "weight_g": 450,
+      "material": "100% mulberry silk (22 momme case, 19 momme mask)",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
+      "options": [
+        "Colour",
+        "Pillow size"
+      ],
+      "stock_per_variant": 6,
+      "metadata": {
+        "includes": [
+          "Mulberry silk pillowcase, 22 momme",
+          "Contoured silk eye mask",
+          "Silk travel pouch and midnight gift box"
+        ],
+        "momme": "22",
+        "grade": "6A mulberry silk",
+        "care": "Machine wash 30° in the pouch"
+      },
+      "_badge_note": "D-027 (owner, 2026-12-05): keep 'Most chosen'. COMPLIANCE CHECK PENDING: with no sales it is an unsupported factual claim (DMCC). Before launch, back it with order data or reword (e.g. 'Our pick'). Set to null to remove.",
+      "badge": "Most chosen"
+    },
+    {
+      "handle": "silk-pillowcase",
+      "title": "Silk Pillowcase",
+      "subtitle": "22 momme",
+      "description": "A 22 momme, grade 6A mulberry silk pillowcase with a hidden zip.",
+      "sku_prefix": "SLP-CASE",
+      "price_gbp": 39,
+      "weight_g": 200,
+      "material": "100% mulberry silk, 22 momme",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
+      "options": [
+        "Colour",
+        "Pillow size"
+      ],
+      "stock_per_variant": 6,
+      "metadata": {
+        "momme": "22",
+        "grade": "6A mulberry silk",
+        "care": "Machine wash 30° in the pouch"
+      },
+      "_colours_note": "All 4 colours so the £29 add-on and the Pair can match any set colour (assumption, D-023 names the set only)."
+    },
+    {
+      "handle": "silk-pillowcase-pair",
+      "title": "Silk Pillowcase Pair",
+      "subtitle": "Two 22 momme pillowcases, one colour",
+      "description": "Two 22 momme, grade 6A mulberry silk pillowcases in the same colour, each with a hidden zip.",
+      "sku_prefix": "SLP-PAIR",
+      "price_gbp": 69,
+      "weight_g": 400,
+      "material": "100% mulberry silk, 22 momme",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
+      "options": [
+        "Colour",
+        "Pillow size"
+      ],
+      "kit": {
+        "handle": "silk-pillowcase",
+        "quantity": 2
+      },
+      "_kit_note": "Launch offer D-024. No stock of its own: each pair takes 2 of the matching single pillowcase.",
+      "stock_per_variant": 0,
+      "metadata": {
+        "momme": "22",
+        "grade": "6A mulberry silk",
+        "care": "Machine wash 30° in the pouch",
+        "includes": [
+          "2 × mulberry silk pillowcase, 22 momme, same colour"
+        ]
+      }
+    },
+    {
+      "handle": "contoured-eye-mask",
+      "title": "Contoured Eye Mask",
+      "subtitle": "19 momme · soft band",
+      "description": "A contoured 19 momme silk eye mask that keeps the dark in without pressing on your eyes.",
+      "sku_prefix": "SLP-MASK",
+      "price_gbp": 24,
+      "weight_g": 60,
+      "material": "100% mulberry silk, 19 momme",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
+      "options": [
+        "Colour"
+      ],
+      "stock_per_variant": 20,
+      "metadata": {
+        "momme": "19",
+        "grade": "6A mulberry silk",
+        "care": "Hand wash cool"
+      },
+      "only": {
+        "Colour": [
+          "Champagne",
+          "Midnight"
+        ]
+      },
+      "_only_note": "Kept at the 2 original colours: D-023 covers the set only. Remove 'only' to sell all 4."
+    },
+    {
+      "handle": "silk-scrunchies",
+      "title": "Silk Scrunchies",
+      "subtitle": "Set of 3",
+      "description": "Three mulberry silk scrunchies that hold your hair without creasing it overnight.",
+      "sku_prefix": "SLP-SCRN",
+      "price_gbp": 15,
+      "weight_g": 40,
+      "material": "100% mulberry silk",
+      "origin_country": null,
+      "hs_code": null,
+      "_customs_note": "Placeholders: country of origin and HS code come from the supplier (needed for Jersey/Guernsey CN22 and marketplaces).",
+      "images": [],
+      "_images_note": "Ordered list of image URLs: the first is the main image (thumbnail, Meta image_link, TikTok main image), the rest in display order. Real photos only, AI mock-ups labelled.",
+      "gtins": {},
+      "_gtins_note": "GTIN-13 per SKU, e.g. {\"SLP-SET-CHAM-STAN\": \"5012345678900\"}. Empty until GS1 UK barcodes are bought.",
+      "options": [
+        "Colour"
+      ],
+      "stock_per_variant": 20,
+      "metadata": {
+        "grade": "6A mulberry silk",
+        "care": "Hand wash cool"
+      },
+      "only": {
+        "Colour": [
+          "Champagne",
+          "Midnight"
+        ]
+      },
+      "_only_note": "Kept at the 2 original colours: D-023 covers the set only. Remove 'only' to sell all 4."
+    }
+  ],
+  "offers": [
+    {
+      "code": "SLEEP-ADDON-PILLOWCASE",
+      "_readme": "Launch offer D-024: add a second pillowcase for £29 with a Silk Sleep Set. One per set in the cart. Automatic promotion on the sleep channel only; shelf prices stay as they are.",
+      "type": "addon",
+      "buy_handle": "silk-sleep-set",
+      "get_handle": "silk-pillowcase",
+      "price_gbp": 29,
+      "active": true
+    }
+  ]
+}

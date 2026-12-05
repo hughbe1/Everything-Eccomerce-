@@ -1,0 +1,51 @@
+{
+  "name": "store-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Commerce backend (Medusa v2) for the wellness store portfolio. Sleep is the first sales channel.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "env:init": "node scripts/init-env.mjs",
+    "build": "medusa build",
+    "db:migrate": "medusa db:migrate",
+    "seed": "medusa exec ./src/scripts/seed.ts",
+    "settings:apply": "medusa exec ./src/scripts/apply-settings.ts",
+    "admin:create": "node scripts/create-admin.mjs",
+    "keys": "medusa exec ./src/scripts/print-keys.ts",
+    "setup": "npm run env:init && npm run db:migrate && npm run seed && npm run admin:create",
+    "local": "npm run setup && npm run dev",
+    "db:reset": "node scripts/reset-db.mjs && npm run setup",
+    "start": "medusa start",
+    "dev": "medusa develop",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit && npm run test:integration:http",
+    "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
+    "test:integration:modules": "TEST_TYPE=integration:modules NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
+    "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit --passWithNoTests"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.23.2",
+    "@medusajs/cli": "2.23.2",
+    "@medusajs/framework": "2.23.2",
+    "@medusajs/medusa": "2.23.2"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "2.23.2",
+    "@swc/core": "^1.7.28",
+    "@swc/jest": "^0.2.36",
+    "@types/jest": "^29.5.13",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jest": "^29.7.0",
+    "prop-types": "^15.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.14"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}
