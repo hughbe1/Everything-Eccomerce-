@@ -22,6 +22,23 @@ Every file has frontmatter `title`, `description`, `slug`, `last_reviewed` (+ `s
 
 **Update 2 (2026-12-05):** D-025 launch Tue 5 Jan 2027 is written into the launch email. D-026: delivery policy, delivery page, FAQ and terms of sale now cover the whole UK plus the Channel Islands and Isle of Man, with the Channel Islands customs line (possible import duty/GST paid on delivery, longer delivery). `{{LAUNCH_DATE}}` and `{{DELIVERY_AREA}}` placeholders are gone. Dice dates stay `{{PROMO_START}}`/`{{PROMO_END}}`.
 
+**Update 3 (2026-12-05): D-028, D-029, D-031**
+- **Marketplace listings:** new `content/marketplace/listings.md`: one listing per product (set, pillowcase, pair, mask, scrunchies), titles 41–53 characters with the working name and no claims, plus bullet specs. The £29 add-on is own-store only.
+- **Policies by channel:**
+  - Terms of sale §1a has a table: own site, Facebook/Instagram shop (pays on our site, so our terms apply) and TikTok Shop (our terms **plus** TikTok Shop's terms and returns process, customer gets whichever is better, legal rights always apply).
+  - Returns: TikTok Shop orders start returns in the TikTok app.
+  - Delivery: TikTok's checkout delivery price applies to TikTok Shop orders.
+  - Privacy: TikTok Shop order data; TikTok as a separate controller; the Meta Pixel and TikTok Pixel, plus server-side events, only with consent; joint-controller wording.
+  - Cookies: names the Meta Pixel and TikTok Pixel.
+- **D-031 (proposed):** promotion terms, FAQ, email promo block and terms of sale now say the dice covers orders paid on our website only (Meta Shop orders pay on our site, so they're included). If the owner rejects D-031, revert those lines and get marketplace-rule legal advice first.
+- **D-029:** the structures used (spec-led product pages, buying guide → table → checklist → FAQ, short marketplace titles + spec bullets) follow patterns common to well-reviewed UK silk/bedding brands and TikTok Shop bestsellers. Wording is all ours.
+
+**Couldn't cover (needs a browser or the owner):**
+- The D-029 evidence check (review ratings ≥ 4.5, ads live 30+ days, TikTok Shop bestseller lists) for specific competitors. I couldn't read TikTok Shop, Trustpilot or the Ad Library from here, so no teardown was added; the modelling is pattern-level only.
+- TikTok Shop UK listing rules (title length, banned words, textile category requirements), the seller-of-record/refund flow and island coverage. They aren't verified, and each is marked "re-check" in the files.
+- Meta's and TikTok's exact UK/EU controller entities and joint-controller terms. Written from general knowledge, marked LEGAL REVIEW.
+- Real pixel cookie names and durations (the cookie table placeholders stay until A3 adds tracking).
+
 **⚠️ Compliance flags for the coordinator:**
 - **"Most chosen" tag (D-027).** Not used anywhere in `content/`. In the storefront/prototype it's a factual claim ("more people choose this than anything else"). With no sales before launch it can't be true, so it's a misleading-practice risk under the DMCC Act 2024 / CPRs (knowledge/10-legal-ops §2). **Before launch: either back it with real order data (e.g. most units sold in the last 30 days, checked and dated) or change it to a non-factual label such as "Our pick" or "Start here".** A3 should make the label text a brand-config value so it can change without code.
 - **Dice roll and island orders (D-026).** The promotion terms are written for UK law (Gambling Act 2005), which doesn't cover Jersey, Guernsey or the Isle of Man; they have their own gambling laws. I wrote the terms so **island orders don't get a roll** (safest default, matches the storefront's "UK residents 18+"). This needs: owner OK (question 8 below), legal review, and A2/A3 to skip the roll and show the exclusion for JE/GY/IM postcodes.
@@ -61,6 +78,7 @@ Every file has frontmatter `title`, `description`, `slug`, `last_reviewed` (+ `s
 6. **Emails across brands:** when Studio and Ritual launch, should Sleep customers ever hear about them? *Recommended: only if they tick a separate, unticked box. Never automatically.*
 7. **Pillowcase Pair packaging:** gift box, or a simpler sleeve? *Recommended: the same midnight gift box, so the pair works as a gift too (check the cost per box with the supplier).*
 8. **Dice roll for island orders:** orders to the Channel Islands and Isle of Man would be covered by their own gambling laws, which we haven't checked. Should those orders get a dice roll? *Recommended: no roll for island orders at launch (the terms already say so); revisit after legal advice.*
+9. **Same price on every channel?** TikTok Shop charges fees, so there's a pull to price higher there. *Recommended: same price everywhere, so "same price for everyone" in our copy stays true; absorb TikTok's fees or don't list low-margin items there.*
 
 ## 5. Owner tasks this creates
 - [ ] Answer the 6 questions above (10 m)

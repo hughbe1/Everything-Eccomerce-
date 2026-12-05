@@ -18,6 +18,7 @@ Markdown the storefront renders (agent A3) and that Klaviyo emails are built fro
 | `products/` | `silk-sleep-set` (incl. the £29 second-pillowcase add-on), `silk-pillowcase`, `silk-pillowcase-pair`, `contoured-eye-mask`, `silk-scrunchies` | `/products/<slug>` (long description) |
 | `pages/` | `faq`, `about`, `delivery` | `/pages/<slug>` |
 | `seo/` | `keyword-map`, `metadata` (internal) · `articles/how-to-choose-a-silk-pillowcase`, `articles/how-to-wash-silk` | Articles at `/journal/<slug>` |
+| `marketplace/` | `listings` (internal): titles ≤ 60 characters and bullet specs for Meta Shop and TikTok Shop (D-028) | Not rendered; copied into the catalogue feeds |
 | `email/` | `waitlist-launch`, `welcome-1..3`, `_footer` (internal) | Not rendered; copied into Klaviyo |
 
 ## Frontmatter (every file)
@@ -73,6 +74,7 @@ Planned specs (22 momme pillowcase, 19 momme mask, grade 6A, hidden zip, sizes 5
 - No health, sleep-improvement, skin or hair claims (`knowledge/10-legal-ops` §2c). Describe material, spec and use.
 - No reviews, ratings, customer counts, "was" prices, countdowns or scarcity.
 - No OEKO-TEX (or any certificate) claim until verified.
+- Three sales channels (D-028): policies say which terms apply per channel; the dice is own-store only (D-031, proposed) and never appears in marketplace listings.
 - Every mention of the dice roll states "1 in 6" and links to the full terms; significant terms block in `email/_footer.md`.
 - Competitor structure modelled, never their wording. No competitor names in public copy.
 - Decided values used directly: launch Tue 5 Jan 2027 (D-025); delivery to the whole UK plus the Channel Islands and Isle of Man (D-026), with the promotion limited to UK addresses pending owner/legal sign-off; free delivery from £35 (D-022); four Set colours Champagne, Midnight, Mist, Oat (D-023); Pillowcase Pair £69 and second-pillowcase add-on £29 (D-024).

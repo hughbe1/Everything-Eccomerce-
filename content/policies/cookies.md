@@ -35,7 +35,7 @@ Help us see which pages people use, so we can improve the shop. {{ANALYTICS_COOK
 
 ### Advertising (only with your consent)
 
-Let advertising platforms (for example Meta and TikTok) measure whether our ads led to a visit or order, and show our ads to people likely to be interested. {{ADVERTISING_COOKIES_TABLE}}
+Let advertising platforms measure whether our ads led to a visit or order, and show our ads to people likely to be interested. We use the **Meta Pixel** (Facebook and Instagram) and the **TikTok Pixel**, and with the same consent may send the same events from our server. Nothing is set or sent if you reject advertising cookies. {{ADVERTISING_COOKIES_TABLE}}
 
 <!-- Fill the analytics and advertising tables when tracking is added (FOUNDATION sprint 3). Each row: name, provider, purpose, duration. -->
 

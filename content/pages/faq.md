@@ -61,6 +61,9 @@ To the UK (England, Scotland, Wales and Northern Ireland), the Channel Islands a
 ### Can I send it as a gift?
 Yes. Everything is gift-boxed or neatly packed. Tick "This is a gift" at checkout to add a card and leave prices off the delivery note.
 
+### Can I buy on TikTok Shop or Instagram?
+Yes. In our Facebook and Instagram shop you pay on our website, so everything here applies. On TikTok Shop you pay inside TikTok: delivery and returns are handled through the TikTok app as well as our own policies, and the "Roll a 6" promotion doesn't apply there.
+
 ## Returns
 
 ### Can I return something?
@@ -81,7 +84,7 @@ No. Our prices are the same with or without it, and we never raise prices to pay
 No. One roll per paid order, and the result is fixed once it's made.
 
 ### Who can take part?
-UK residents aged 18 or over, with a UK delivery address (orders to the Channel Islands and Isle of Man aren't included), ordering between {{PROMO_START}} and {{PROMO_END}}. [Full terms](/policies/roll-a-6-terms).
+UK residents aged 18 or over, with a UK delivery address (orders to the Channel Islands and Isle of Man aren't included), paying on our website (not TikTok Shop) between {{PROMO_START}} and {{PROMO_END}}. [Full terms](/policies/roll-a-6-terms).
 
 ### Do I have to send the items back if I win?
 No. You keep them.

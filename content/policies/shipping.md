@@ -25,6 +25,12 @@ The delivery cost is shown on the product page, in your basket and before you pa
 
 <!-- Delivery prices are our customer prices, not Royal Mail rates. Free-delivery threshold £35: D-022 (owner, 2026-12-05). -->
 
+## Orders from TikTok Shop
+
+TikTok Shop orders are dispatched from the same UK stock in the same 1–2 working days. The delivery price and delivery estimate shown in TikTok at checkout apply to those orders. Tracking appears in the TikTok app.
+
+<!-- Set TikTok Shop delivery prices to match this policy where TikTok allows it (free from £35, otherwise £3.95). Check TikTok Shop UK's island coverage (Channel Islands, Isle of Man). -->
+
 ## Working days
 
 Working days are Monday to Friday, excluding UK bank holidays. Orders placed after 2pm on Friday, at the weekend or on a bank holiday are dispatched from the next working day.

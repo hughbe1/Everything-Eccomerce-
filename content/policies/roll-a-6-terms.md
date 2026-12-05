@@ -12,7 +12,7 @@ status: draft
 
 ## Summary (shown on product pages and in the basket)
 
-Every order has a **1 in 6 chance** of being free. After you pay, our server makes one random dice roll for your order. Roll a 6 and we refund the price of your items to your original payment method within 3 working days. Delivery charges you paid aren't refunded. UK residents 18+, UK delivery addresses only (not the Channel Islands or Isle of Man). One roll per paid order. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Full terms below.
+Every order has a **1 in 6 chance** of being free. After you pay, our server makes one random dice roll for your order. Roll a 6 and we refund the price of your items to your original payment method within 3 working days. Delivery charges you paid aren't refunded. UK residents 18+, UK delivery addresses only (not the Channel Islands or Isle of Man). Orders paid on our website only (not TikTok Shop or other marketplaces). One roll per paid order. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Full terms below.
 
 ## 1. Promoter
 
@@ -27,9 +27,12 @@ The promotion applies to orders paid for between **{{PROMO_START}}** and **{{PRO
 - UK residents aged **18 or over** with a delivery address in the UK (England, Scotland, Wales or Northern Ireland).
 - Orders delivered to the Channel Islands or the Isle of Man are **not** included in the promotion: they don't receive a roll. These islands have their own gambling and prize-promotion laws, which we haven't yet checked.
 
-<!-- OWNER DECISION + LEGAL REVIEW: D-026 adds island delivery, but the promotion is written for UK law only (Gambling Act 2005 doesn't extend to Jersey, Guernsey or the Isle of Man). Recommended: exclude island orders from the roll at launch (backend A2 must skip the roll for JE/GY/IM postcodes and the storefront must say so on product and basket pages for those addresses). Alternative: get island-law advice and include them. -->
 - Employees of Quiet Space Ltd, and their immediate families, can't win.
-- Orders must be placed on the {{BRAND_NAME}} website. The promotion runs separately on each Quiet Space Ltd brand's shop that shows it; these terms cover {{BRAND_NAME}} only.
+- Orders must be placed and paid for **on the {{BRAND_NAME}} website** (including orders that start in our Facebook or Instagram shop and are paid for on our website). Orders placed through **TikTok Shop** or any other marketplace aren't included: those platforms run their own checkout and offers.
+- The promotion runs separately on each Quiet Space Ltd brand's shop that shows it; these terms cover {{BRAND_NAME}} only.
+
+<!-- OWNER DECISION + LEGAL REVIEW: D-026 adds island delivery, but the promotion is written for UK law only (Gambling Act 2005 doesn't extend to Jersey, Guernsey or the Isle of Man). Recommended: exclude island orders from the roll at launch (backend A2 must skip the roll for JE/GY/IM postcodes and the storefront must say so on product and basket pages for those addresses). Alternative: get island-law advice and include them. -->
+<!-- D-031 (proposed): dice on our own store only. If the owner rejects D-031, this line needs legal review for each marketplace's rules before changing. -->
 
 ## 4. No extra cost to take part
 

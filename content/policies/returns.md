@@ -41,6 +41,14 @@ Please return items unused and in their original packaging, including the pouch 
 
 If you received a {{BRAND_NAME}} gift, contact us with the order number or the sender's name. We can exchange the item or refund the person who paid. We won't tell the buyer anything other than that a return was made.
 
+## Orders from TikTok Shop
+
+If you bought through TikTok Shop, start your return or refund request **in the TikTok app** (Orders → your order → Return/refund), so TikTok can track it and refund you through TikTok's payment system. TikTok Shop's returns process applies as well as this policy: you always have at least the 14 days and the rights described here, and if TikTok's process gives you more, you get that. If you get stuck, email {{SUPPORT_EMAIL}} with your TikTok order number and we'll help.
+
+Orders from our Facebook or Instagram shop are paid for on our website, so this policy applies to them as written.
+
+<!-- Re-check the TikTok Shop UK return flow and wording in Seller Center before launch; set our TikTok return window to at least 14 days from delivery. -->
+
 ## "Roll a 6" orders
 
 If your order won the "Roll a 6" promotion, we have already refunded the price of your items. If you then cancel or return the order, we refund any money we still hold from it (for example, a delivery charge you paid). We never refund the same amount twice. Full details are in the [promotion terms](/policies/roll-a-6-terms).

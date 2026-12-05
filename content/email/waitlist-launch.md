@@ -34,7 +34,7 @@ Also available on their own: the [Silk Pillowcase]({{DOMAIN}}/products/silk-pill
 
 **Delivery:** Royal Mail Tracked 48 from our UK stock, free on orders of £35 or more, otherwise £3.95. 14 days to change your mind.
 
-**Roll a 6, your order's free.** Every paid order gets one random roll, made by our server after payment. A 6 (a 1 in 6 chance) refunds the price of your items to your original payment method within 3 working days; delivery charges aren't refunded. UK residents 18+. One roll per order, no re-rolls. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Same prices with or without the roll. [Full terms]({{DOMAIN}}/policies/roll-a-6-terms)
+**Roll a 6, your order's free.** Every paid order gets one random roll, made by our server after payment. A 6 (a 1 in 6 chance) refunds the price of your items to your original payment method within 3 working days; delivery charges aren't refunded. UK residents 18+, orders paid on our website only. One roll per order, no re-rolls. Runs {{PROMO_START}} to {{PROMO_END}}. Promoter: Quiet Space Ltd. Same prices with or without the roll. [Full terms]({{DOMAIN}}/policies/roll-a-6-terms)
 
 If anything goes wrong at checkout, reply to this email. A real person is watching the inbox today.
 

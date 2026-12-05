@@ -28,6 +28,7 @@ Questions or requests: {{PRIVACY_EMAIL}}.
 | Payment confirmation (not your full card number) | At checkout | Stripe and PayPal handle card and account details; we never see or store your full card number |
 | Email address and the brands you chose to hear from | You join a waitlist or sign up for emails | To send the emails you asked for |
 | Messages you send us | You contact us | To answer you |
+| Order, name, delivery address and contact details passed to us by TikTok | You buy through TikTok Shop | To fulfil and support your order. TikTok handles payment and doesn't share your payment details with us |
 | Device, browser, pages viewed, rough location (from IP) | You browse | To keep the site secure and working; for analytics and ads **only if you accept those cookies** ([cookie policy](/policies/cookies)) |
 
 **We don't want health information.** Please don't send us details of medical conditions or sleep problems. We don't need them to sell you our products, and we delete them if we receive them.
@@ -41,6 +42,8 @@ Questions or requests: {{PRIVACY_EMAIL}}.
 | Running the "Roll a 6" promotion and keeping its records | Contract (it's part of your order) and legitimate interests (showing the promotion is fair) |
 | Preventing fraud and keeping the site secure | Legitimate interests |
 | Marketing emails | Consent, or for past customers the "soft opt-in" (see below) |
+| Fulfilling TikTok Shop orders | Contract |
+| Meta and TikTok advertising pixels and server events | Consent |
 | Analytics and advertising cookies | Consent |
 | Producing aggregated, anonymised statistics | Legitimate interests (see "Anonymised statistics") |
 
@@ -79,11 +82,26 @@ These companies process data on our behalf, under contracts that require them to
 | Resend | Order and account emails | US (UK IDTA / standard contractual clauses) |
 | Royal Mail | Delivers your order | UK |
 
-<!-- Regions and transfer mechanisms to be confirmed against each provider's DPA when accounts are created (A6 OWNER-SETUP). Add Cloudflare, analytics/ad platforms (Meta, TikTok, Google) and any chat assistant provider when they go live. -->
+<!-- Regions and transfer mechanisms to be confirmed against each provider's DPA when accounts are created (A6 OWNER-SETUP). Add Cloudflare, Google (if analytics/Merchant Center data includes personal data) and any chat assistant provider when they go live. Meta and TikTok are covered in their own sections below. -->
 
 We also share data where the law requires it (for example, with HMRC or the police) and with professional advisers (accountant, solicitor) under confidentiality.
 
 If you accept advertising cookies, advertising platforms receive data about your visit under their own privacy policies. See our [cookie policy](/policies/cookies).
+
+## Selling through Meta and TikTok
+
+We also sell through our **Facebook and Instagram shop** (Meta) and **TikTok Shop**.
+
+- **Facebook and Instagram shop:** you pay on our website, so this notice applies to your order. Meta's own privacy policy covers what you do on Facebook and Instagram.
+- **TikTok Shop:** TikTok runs the checkout and payment and is a separate controller of the data it collects; its privacy policy applies to that. TikTok passes us what we need to fulfil and support your order (name, delivery address, contact details and order details), and we use it as described in this notice. We don't add TikTok Shop customers to our marketing emails unless they sign up themselves.
+
+## Advertising pixels (only with your consent)
+
+If you accept advertising cookies, we use the **Meta Pixel** and **TikTok Pixel** on our website, and may send the same events from our server to Meta and TikTok (their "Conversions API" / "Events API"). This tells them that someone who saw our ad visited a page or placed an order, so we can measure our ads and show them to people likely to be interested. Data shared can include pages viewed, items, order value and a scrambled (hashed) version of your email or phone. **Nothing is sent if you don't consent**, and you can withdraw consent at any time in Cookie settings.
+
+For this, Meta and TikTok are joint controllers with us for collecting and sending the data, and separate controllers for what they do with it afterwards under their own privacy policies (Meta Platforms Ireland Ltd; TikTok Technology Ltd / TikTok Information Technologies UK Ltd).
+
+<!-- LEGAL REVIEW: confirm the controller entities and joint-controller wording against Meta's and TikTok's current business terms (re-verify before launch). A3/A6: the server-side events must check the same consent flag as the browser pixels. -->
 
 ## How long we keep data
 

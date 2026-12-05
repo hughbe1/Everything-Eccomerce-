@@ -16,6 +16,18 @@ These terms apply to orders placed with {{BRAND_NAME}} through our website by co
 
 {{BRAND_NAME}} is a trading name of **Quiet Space Ltd**, registered in England and Wales, company number {{COMPANY_NUMBER}}, registered office {{REGISTERED_ADDRESS}}. Quiet Space Ltd runs several wellness brands, each with its own shop. Your contract is with Quiet Space Ltd. Contact us at {{SUPPORT_EMAIL}}.
 
+## 1a. Where you buy from us
+
+We sell through three channels. Your contract for the goods is always with Quiet Space Ltd, but the checkout and some processes differ:
+
+| Channel | Checkout and payment | Which terms apply |
+|---|---|---|
+| **Our website** | Our checkout (Stripe or PayPal) | These terms, our [delivery](/policies/shipping) and [returns](/policies/returns) policies, and the [Roll a 6 terms](/policies/roll-a-6-terms) |
+| **Facebook or Instagram shop** | You're taken to our website to pay | The same as our website. Meta's own terms cover your use of Facebook and Instagram |
+| **TikTok Shop** | Inside TikTok, run by TikTok | These terms **and** TikTok Shop's terms and policies, including its returns and refunds process. Where they differ, you get whichever is better for you. Your legal rights (including 14 days to cancel) always apply. The Roll a 6 promotion doesn't apply |
+
+<!-- D-028 (owner, 2026-12-05). LEGAL REVIEW: confirm the TikTok Shop UK seller terms (who is the seller of record, who issues refunds, return windows) and that "whichever is better for you" is workable. Meta in-app checkout was wound down in 2025 (DECISIONS D-028, re-verify). -->
+
 ## 2. Who can buy
 
 You must be 18 or over and buying as a consumer, with a delivery address in the UK, the Channel Islands or the Isle of Man. For Channel Islands orders, any import duty or GST charged by island customs is payable by you on delivery (see our [delivery policy](/policies/shipping)).
@@ -41,7 +53,7 @@ You must be 18 or over and buying as a consumer, with a delivery address in the 
 
 ## 6. Payment
 
-We accept card, Apple Pay and Google Pay (through Stripe) and PayPal. Payment is taken when you place your order. We never see or store your full card number.
+On our website we accept card, Apple Pay and Google Pay (through Stripe) and PayPal. TikTok Shop orders are paid through TikTok. Payment is taken when you place your order. We never see or store your full card number.
 
 ## 7. Delivery
 
@@ -57,7 +69,7 @@ We must supply goods that are as described, fit for purpose and of satisfactory 
 
 ## 10. "Roll a 6" promotion
 
-Each paid order is entered into our "Roll a 6" promotion. The [promotion terms](/policies/roll-a-6-terms) form part of these terms. Taking part costs nothing extra: prices are the same with or without the promotion.
+Each order paid for on our website is entered into our "Roll a 6" promotion (not TikTok Shop or other marketplace orders). The [promotion terms](/policies/roll-a-6-terms) form part of these terms. Taking part costs nothing extra: prices are the same with or without the promotion.
 
 ## 11. Our liability
 
