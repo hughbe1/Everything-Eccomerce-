@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getProduct, listProducts } from "@/lib/catalog";
-import { ProductBuyBox } from "@/components/product/ProductBuyBox";
-import { ProductAccordions, ProductSpecs } from "@/components/product/ProductDetails";
-import { ProductJsonLd, siteUrl } from "@/components/product/ProductJsonLd";
+import { siteUrl } from "@/components/product/ProductJsonLd";
 import styles from "@/components/product/product.module.css";
+import { ProductView } from "./ProductView";
 
 export async function generateStaticParams() {
   return (await listProducts()).map((p) => ({ handle: p.handle }));
@@ -15,7 +13,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/products/[handle]">): Promise<Metadata> {
   const { handle } = await params;
   const product = await getProduct(handle);
-  if (!product) return {};
+  // Not-found here, before the body streams, so unknown handles get a real 404 status.
+  if (!product) notFound();
   const image = siteUrl(product.image.src);
   return {
     title: product.title,
@@ -30,45 +29,28 @@ export async function generateMetadata({ params }: PageProps<"/products/[handle]
   };
 }
 
-export default async function ProductPage({ params }: PageProps<"/products/[handle]">) {
-  const { handle } = await params;
-  const product = await getProduct(handle);
-  if (!product) notFound();
-
+export default function ProductPage({ params }: PageProps<"/products/[handle]">) {
   return (
     <div className="wrap">
-      <ProductJsonLd product={product} />
-      <nav className={styles.crumbs} aria-label="Breadcrumb">
-        <Link href="/">Home</Link> / <Link href="/">Shop</Link> / <span aria-current="page">{product.title}</span>
-      </nav>
+      <Suspense fallback={<ProductSkeleton />}>
+        <ProductView params={params} />
+      </Suspense>
+    </div>
+  );
+}
+
+// Same layout as the real page so nothing jumps when it streams in.
+function ProductSkeleton() {
+  return (
+    <div aria-busy="true">
+      <div className={styles.crumbs}>&nbsp;</div>
       <div className={styles.pdp}>
         <div className={styles.gallery}>
-          <div className={styles.mainPh}>
-            <Image
-              src={product.image.src}
-              alt={product.image.alt}
-              fill
-              sizes="(max-width: 900px) 100vw, 55vw"
-              preload
-              style={{ objectFit: "cover" }}
-            />
-          </div>
-          {product.image.aiMockup && <p className="ai-label">AI-generated mock-up image</p>}
+          <div className={styles.mainPh} />
         </div>
-
         <div className={styles.buy}>
-          <h1>{product.title}</h1>
-          <p className={styles.sub}>{product.subtitle}</p>
-          {product.includes && (
-            <ul className={styles.incl} aria-label="What’s included">
-              {product.includes.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          )}
-          <ProductBuyBox product={product} />
-          <ProductSpecs product={product} />
-          <ProductAccordions product={product} />
+          <div className={styles.skelLine} />
+          <div className={styles.skelLine} style={{ width: "60%" }} />
         </div>
       </div>
     </div>

@@ -103,3 +103,6 @@
   /* keep the footer clear of the fixed bar */
   :global(body):has(.stickybuy) { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* loading placeholder (only seen on client navigation before the page streams in) */
+.skelLine { height: 1.4rem; margin-bottom: 14px; background: var(--bg-2); }
