@@ -14,7 +14,7 @@ status: draft
 
 {{BRAND_NAME}} makes a small range of mulberry silk pieces for the end of the day: a pillowcase, an eye mask, scrunchies, and a set that brings them together in a gift box.
 
-We started because buying silk felt like guesswork. Some silk pillowcases cost well over £100. Some cheap "silky" ones are polyester. Very few tell you the three things that separate them: the weight (momme), the fibre grade, and a certificate you can check.
+We started because buying silk felt like guesswork. Some silk sets cost well over £100. Some cheap "silky" ones are polyester. Many labels leave out the three things that separate them: the weight (momme), the fibre grade, and a certificate you can check.
 
 So we print ours. 22 momme. Grade 6A. 100% mulberry silk on both sides. {{OEKO_TEX_CERT}}
 
