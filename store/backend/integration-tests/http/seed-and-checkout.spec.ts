@@ -1,0 +1,178 @@
+import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
+import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
+import { seedStore, SeedResult } from "../../src/lib/seed-store"
+import { applySettings } from "../../src/lib/apply-settings"
+import { catalog, Catalog, planCatalog } from "../../src/lib/catalog"
+
+jest.setTimeout(240 * 1000)
+
+const STRIPE_KEY = process.env.STRIPE_API_KEY || ""
+const stripeTest = STRIPE_KEY.startsWith("sk_test_") ? it : it.skip
+
+const address = {
+  first_name: "Test",
+  last_name: "Buyer",
+  address_1: "1 Test Street",
+  city: "London",
+  postal_code: "SW1A 1AA",
+  country_code: "gb",
+}
+
+medusaIntegrationTestRunner({
+  testSuite: ({ api, getContainer }) => {
+    let seed: SeedResult
+    let headers: { headers: Record<string, string> }
+
+    beforeEach(async () => {
+      seed = await seedStore(getContainer())
+      headers = { headers: { "x-publishable-api-key": seed.publishableKey } }
+    })
+
+    async function variantId(handle: string, options: Record<string, string>) {
+      const planned = planCatalog()
+        .find((p) => p.handle === handle)!
+        .variants.find((v) => Object.entries(options).every(([k, val]) => v.options[k] === val))!
+      const { data } = await api.get(`/store/products?handle=${handle}&fields=variants.id,variants.sku`, headers)
+      return data.products[0].variants.find((v: any) => v.sku === planned.sku).id as string
+    }
+
+    async function cartWith(items: { variant_id: string; quantity: number }[]) {
+      const { data } = await api.post(
+        "/store/carts",
+        { region_id: seed.regionId, email: "buyer@example.com", items, shipping_address: address, billing_address: address },
+        headers
+      )
+      const cartId = data.cart.id
+      const { data: so } = await api.get(`/store/shipping-options?cart_id=${cartId}`, headers)
+      expect(so.shipping_options).toHaveLength(1)
+      const option = so.shipping_options[0]
+      await api.post(`/store/carts/${cartId}/shipping-methods`, { option_id: option.id }, headers)
+      return { cartId, option }
+    }
+
+    async function pay(cartId: string, providerId: string) {
+      const { data: pc } = await api.post("/store/payment-collections", { cart_id: cartId }, headers)
+      const { data } = await api.post(
+        `/store/payment-collections/${pc.payment_collection.id}/payment-sessions`,
+        { provider_id: providerId },
+        headers
+      )
+      return data.payment_collection
+    }
+
+    describe("seed", () => {
+      it("creates the UK region, 0% tax-inclusive VAT, channels, catalogue and B2B stub", async () => {
+        const container = getContainer()
+        const query = container.resolve(ContainerRegistrationKeys.QUERY)
+
+        const { data: regions } = await query.graph({
+          entity: "region",
+          fields: ["name", "currency_code", "countries.iso_2", "payment_providers.id"],
+        })
+        expect(regions).toHaveLength(1)
+        expect(regions[0]).toMatchObject({ name: "United Kingdom", currency_code: "gbp" })
+        expect(regions[0].countries!.map((c: any) => c.iso_2)).toEqual(["gb"])
+
+        const prefs = await container
+          .resolve(Modules.PRICING)
+          .listPricePreferences({ attribute: "region_id", value: [seed.regionId] })
+        expect(prefs[0].is_tax_inclusive).toBe(true)
+
+        const taxRates = await container.resolve(Modules.TAX).listTaxRates({})
+        expect(taxRates.map((r) => r.rate)).toEqual([0])
+
+        const channels = await container.resolve(Modules.SALES_CHANNEL).listSalesChannels({
+          name: ["sleep", "studio", "ritual"],
+        })
+        const disabled = Object.fromEntries(channels.map((c) => [c.name, c.is_disabled]))
+        expect(disabled).toEqual({ sleep: false, studio: true, ritual: true })
+
+        const { data: products } = await api.get(
+          "/store/products?fields=handle,variants.id,variants.calculated_price,tags.value,options.title,options.values.value&region_id=" +
+            seed.regionId,
+          headers
+        )
+        const byHandle = Object.fromEntries(products.products.map((p: any) => [p.handle, p]))
+        expect(Object.keys(byHandle).sort()).toEqual(
+          ["contoured-eye-mask", "silk-pillowcase", "silk-scrunchies", "silk-sleep-set"]
+        )
+        expect(byHandle["silk-sleep-set"].variants).toHaveLength(4)
+        expect(byHandle["silk-sleep-set"].variants[0].calculated_price.calculated_amount).toBe(59)
+        expect(byHandle["silk-scrunchies"].variants[0].calculated_price.calculated_amount).toBe(15)
+        const colours = byHandle["silk-sleep-set"].options.find((o: any) => o.title === "Colour")
+        expect(colours.values.map((v: any) => v.value).sort()).toEqual(["Champagne", "Midnight"])
+        expect(byHandle["silk-sleep-set"].tags.map((t: any) => t.value)).toEqual(["pillar:rest"])
+
+        const { data: groups } = await query.graph({ entity: "customer_group", fields: ["name"] })
+        expect(groups.map((g: any) => g.name)).toContain("B2B: studios")
+        const { data: priceLists } = await query.graph({ entity: "price_list", fields: ["title", "status"] })
+        expect(priceLists).toEqual([expect.objectContaining({ title: "Studio trade prices (stub)", status: "draft" })])
+
+        const again = await seedStore(container)
+        expect(again.skipped).toBe(true)
+      })
+    })
+
+    describe("checkout (test mode, manual payment provider)", () => {
+      it("Silk Sleep Set £59: free delivery, 0% VAT, order placed", async () => {
+        const set = await variantId("silk-sleep-set", { Colour: "Midnight", "Pillow size": "King" })
+        const { cartId, option } = await cartWith([{ variant_id: set, quantity: 1 }])
+        expect(option.amount).toBe(0)
+
+        await pay(cartId, "pp_system_default")
+        const { data } = await api.post(`/store/carts/${cartId}/complete`, {}, headers)
+        expect(data.type).toBe("order")
+        expect(data.order.total).toBe(59)
+        expect(data.order.shipping_total).toBe(0)
+        expect(data.order.tax_total).toBe(0)
+        expect(data.order.currency_code).toBe("gbp")
+      })
+
+      it("Eye mask alone £24: Tracked 48 £3.95 is charged", async () => {
+        const mask = await variantId("contoured-eye-mask", { Colour: "Champagne" })
+        const { cartId, option } = await cartWith([{ variant_id: mask, quantity: 1 }])
+        expect(option.amount).toBe(3.95)
+
+        await pay(cartId, "pp_system_default")
+        const { data } = await api.post(`/store/carts/${cartId}/complete`, {}, headers)
+        expect(data.type).toBe("order")
+        expect(data.order.total).toBe(27.95)
+      })
+
+      it("free-delivery threshold is one setting: moving it to £50 charges postage on a £39 pillowcase", async () => {
+        const raised: Catalog = { ...catalog, delivery: { ...catalog.delivery, free_delivery_threshold_gbp: 50 } }
+        await applySettings(getContainer(), raised)
+        const pillowcase = await variantId("silk-pillowcase", { Colour: "Champagne", "Pillow size": "Standard" })
+        const { option } = await cartWith([{ variant_id: pillowcase, quantity: 1 }])
+        expect(option.amount).toBe(3.95)
+
+        await applySettings(getContainer(), catalog)
+        const { option: atDefault } = await cartWith([{ variant_id: pillowcase, quantity: 1 }])
+        expect(atDefault.amount).toBe(0)
+      })
+    })
+
+    describe("checkout with Stripe (test mode, needs STRIPE_API_KEY=sk_test_...)", () => {
+      stripeTest("pays with Stripe's test card and places the order", async () => {
+        const set = await variantId("silk-sleep-set", { Colour: "Champagne", "Pillow size": "Standard" })
+        const { cartId } = await cartWith([{ variant_id: set, quantity: 1 }])
+        const collection = await pay(cartId, "pp_stripe_stripe")
+        const intentId = collection.payment_sessions[0].data.id as string
+
+        const res = await fetch(`https://api.stripe.com/v1/payment_intents/${intentId}/confirm`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${STRIPE_KEY}`,
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams({ payment_method: "pm_card_visa", return_url: "http://localhost:8000" }),
+        })
+        expect(res.ok).toBe(true)
+
+        const { data } = await api.post(`/store/carts/${cartId}/complete`, {}, headers)
+        expect(data.type).toBe("order")
+        expect(data.order.total).toBe(59)
+      })
+    })
+  },
+})
