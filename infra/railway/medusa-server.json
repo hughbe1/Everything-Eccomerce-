@@ -1,0 +1,25 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "RAILPACK",
+    "buildCommand": "npm run build && cd .medusa/server && npm install --omit=dev --no-audit --no-fund",
+    "watchPatterns": ["/store/backend/**", "/infra/railway/medusa-server.json"]
+  },
+  "deploy": {
+    "preDeployCommand": "cd .medusa/server && npx medusa db:migrate",
+    "preDeployTimeoutSeconds": 600,
+    "startCommand": "cd .medusa/server && npm run start",
+    "healthcheckPath": "/health",
+    "healthcheckTimeout": 300,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 5,
+    "numReplicas": 1
+  },
+  "environments": {
+    "staging": {
+      "deploy": {
+        "sleepApplication": true
+      }
+    }
+  }
+}
