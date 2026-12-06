@@ -35,7 +35,7 @@ export function splitRow(line: string): string[] {
   return cells;
 }
 
-const SEPARATOR = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+const SEPARATOR = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
 
 export function parseTables(markdown: string): MdTable[] {
   const lines = markdown.split(/\r?\n/);
