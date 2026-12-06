@@ -24,13 +24,13 @@ Sending mail from a subdomain keeps the main domain's reputation safe.
 
 ## At store launch (30 min)
 - [ ] Move the apex to the **storefront** Vercel project (remove it from `waitlist`; keep the waitlist on `waitlist.<domain>` if still needed).
-- [ ] Railway → `medusa-server` → Networking → Custom domain **`api.<domain>`** → add the CNAME in Cloudflare, **DNS only**.
-- [ ] Update `MEDUSA_BACKEND_URL`, `STORE_CORS`, `ADMIN_CORS`, `AUTH_CORS` (Railway) and `SITE_URL`, `NEXT_PUBLIC_MEDUSA_BACKEND_URL` (Vercel). See `infra/ENV.md`.
+- [ ] Cloudflare DNS (all **DNS only**, pointing at the Hetzner server's IPv4 as `A` and IPv6 as `AAAA`): `api`, `api-staging`, `coolify`, `metrics`. Then set each domain on its Coolify resource (`infra/HETZNER.md` §3, `infra/METABASE.md`); Coolify fetches the certificates. Remove the port 8000 firewall rule afterwards.
+- [ ] Update `MEDUSA_BACKEND_URL`, `STORE_CORS`, `ADMIN_CORS`, `AUTH_CORS` (Coolify) and `SITE_URL`, `NEXT_PUBLIC_MEDUSA_BACKEND_URL` (Vercel). See `infra/ENV.md`.
 - [ ] **Stripe:** Settings → Payment method domains → add `<domain>` (Apple Pay and Google Pay need it). Add the webhook endpoint for the live site.
 - [ ] **PayPal:** set return URLs to `<domain>`.
 - [ ] **Google Search Console:** verify with a DNS TXT record; submit `/sitemap.xml`.
-- [ ] Optional: CAA records allowing only the certificate authorities Vercel and Railway use.
+- [ ] Optional: CAA records allowing only the certificate authorities Vercel and Let's Encrypt (Coolify) use.
 
 ## Rules
-- Keep Cloudflare's proxy **off** (grey cloud) for records pointing at Vercel or Railway, unless we deliberately move CDN to Cloudflare later.
+- Keep Cloudflare's proxy **off** (grey cloud) for records pointing at Vercel or the Hetzner server, unless we deliberately move CDN to Cloudflare later.
 - Every new store = new domain, same checklist. Copy this file into the store's folder and tick it there.
