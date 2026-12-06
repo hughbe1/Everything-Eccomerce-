@@ -1,0 +1,234 @@
+openapi: 3.1.0
+# DESIGN ONLY. Nothing implements this yet, and nothing should be sold until the business has
+# ~6 months of multi-store data and a legal review (knowledge/08 §4b, data/privacy.md).
+# Every response is built from the analytics_export schema only, so each number summarises at
+# least `min_records` (10) underlying records, grouped by pillar across brands, never by store.
+info:
+  title: UK Wellness DTC Benchmarks API (draft)
+  version: 0.1.0-design
+  summary: Aggregated, anonymised ecommerce benchmarks for UK wellness direct-to-consumer brands.
+  description: |
+    Benchmarks from Quiet Space Ltd's portfolio of UK wellness stores (pillars: rest, movement, ritual).
+    No personal data. No store-level or brand-level figures. Each value comes with the number of
+    records behind it (always >= 10) and the period it covers.
+
+    **Auth:** API key in the `X-API-Key` header, issued per customer.
+    **Rate limits (sketch):** Free 100 requests/day; Pro 10,000/day and 10 requests/second.
+    Responses carry `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`; over the limit returns 429.
+    **Freshness:** monthly figures publish on the 5th of the next month; weekly figures every Monday.
+servers:
+  - url: https://api.example.invalid/v1
+    description: Placeholder. Domain waits for the brand/company decision.
+security:
+  - apiKey: []
+tags:
+  - name: Conversion
+  - name: Acquisition
+  - name: Offers and tests
+  - name: Meta
+paths:
+  /benchmarks/conversion-rate:
+    get:
+      tags: [Conversion]
+      summary: Conversion rate (orders ÷ sessions) by pillar and channel, per month
+      parameters:
+        - $ref: "#/components/parameters/Pillar"
+        - $ref: "#/components/parameters/Channel"
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+      responses:
+        "200":
+          description: One row per month x pillar x channel with >= min_records orders
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BenchmarkList" }
+              example:
+                metric: conversion_rate
+                unit: ratio
+                definition: "Orders ÷ sessions (knowledge/08 §2)"
+                data:
+                  - { period: "2027-03", pillar: rest, channel: web, value: 0.021, records: 412, min_records: 10 }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /benchmarks/aov:
+    get:
+      tags: [Conversion]
+      summary: Average order value (revenue ÷ orders), GBP, by pillar and channel, per week
+      parameters:
+        - $ref: "#/components/parameters/Pillar"
+        - $ref: "#/components/parameters/Channel"
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+      responses:
+        "200":
+          description: Weekly AOV
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BenchmarkList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /benchmarks/refund-rate:
+    get:
+      tags: [Conversion]
+      summary: Refund/return rate (refunded orders ÷ orders), promotions excluded, by pillar and channel
+      parameters:
+        - $ref: "#/components/parameters/Pillar"
+        - $ref: "#/components/parameters/Channel"
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+      responses:
+        "200":
+          description: Weekly refund rate
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BenchmarkList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /benchmarks/cpa-ranges:
+    get:
+      tags: [Acquisition]
+      summary: CPA by ad platform, pillar and month (platform-reported purchases), with range
+      parameters:
+        - $ref: "#/components/parameters/Pillar"
+        - name: platform
+          in: query
+          schema: { type: string, enum: [meta, tiktok, google, pinterest] }
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+      responses:
+        "200":
+          description: Monthly CPA; p25/p75 only when >= 10 campaigns contribute
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RangeList" }
+              example:
+                metric: cpa_gbp
+                unit: gbp
+                data:
+                  - { period: "2027-04", pillar: rest, platform: meta, median: 14.2, p25: 9.8, p75: 21.5, records: 63, min_records: 10 }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /benchmarks/offer-tests:
+    get:
+      tags: [Offers and tests]
+      summary: Outcomes of offer, creative and page tests (counts of wins/losses by stage and channel)
+      description: Test contents (hooks, copy, creatives) are never returned. Only outcome counts, from >= 10 tests per group.
+      parameters:
+        - $ref: "#/components/parameters/Pillar"
+        - name: stage
+          in: query
+          schema: { type: string, enum: [product, creative, paid-ads, store, email, pricing, offer] }
+      responses:
+        "200":
+          description: Outcome counts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [pillar, stage, channel, outcome, experiments]
+                      properties:
+                        pillar: { $ref: "#/components/schemas/Pillar" }
+                        stage: { type: string }
+                        channel: { type: string }
+                        outcome: { type: string, enum: [win, directional, loss, inconclusive] }
+                        experiments: { type: integer, minimum: 10 }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /meta/definitions:
+    get:
+      tags: [Meta]
+      summary: Metric definitions, units and the privacy threshold in force
+      security: []
+      responses:
+        "200":
+          description: Definitions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  min_records: { type: integer, example: 10 }
+                  metrics:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        metric: { type: string }
+                        unit: { type: string }
+                        definition: { type: string }
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  parameters:
+    Pillar:
+      name: pillar
+      in: query
+      schema: { $ref: "#/components/schemas/Pillar" }
+    Channel:
+      name: channel
+      in: query
+      schema: { type: string, enum: [web, meta, tiktok_shop] }
+    From:
+      name: from
+      in: query
+      schema: { type: string, format: date }
+    To:
+      name: to
+      in: query
+      schema: { type: string, format: date }
+  schemas:
+    Pillar:
+      type: string
+      enum: [rest, movement, ritual]
+      description: Wellness pillar (D-020). Store and brand are never exposed.
+    BenchmarkRow:
+      type: object
+      required: [period, pillar, value, records, min_records]
+      properties:
+        period: { type: string, description: "ISO week (2027-W14) or month (2027-04)" }
+        pillar: { $ref: "#/components/schemas/Pillar" }
+        channel: { type: string, enum: [web, meta, tiktok_shop] }
+        value: { type: number }
+        records: { type: integer, minimum: 10, description: Number of underlying records }
+        min_records: { type: integer, const: 10 }
+    BenchmarkList:
+      type: object
+      required: [metric, unit, data]
+      properties:
+        metric: { type: string }
+        unit: { type: string, enum: [ratio, gbp] }
+        definition: { type: string }
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/BenchmarkRow" }
+    RangeList:
+      type: object
+      required: [metric, unit, data]
+      properties:
+        metric: { type: string }
+        unit: { type: string }
+        data:
+          type: array
+          items:
+            type: object
+            required: [period, pillar, median, records]
+            properties:
+              period: { type: string }
+              pillar: { $ref: "#/components/schemas/Pillar" }
+              platform: { type: string }
+              median: { type: number }
+              p25: { type: number }
+              p75: { type: number }
+              records: { type: integer, minimum: 10 }
+              min_records: { type: integer, const: 10 }
+  responses:
+    Unauthorized:
+      description: Missing or invalid API key
+    TooManyRequests:
+      description: Rate limit reached; retry after X-RateLimit-Reset
