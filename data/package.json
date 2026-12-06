@@ -20,7 +20,8 @@
     "dashboards:sync": "node --env-file-if-exists=.env dashboards/sync.ts",
     "dashboards:screenshots": "node --env-file-if-exists=.env dashboards/screenshots.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 test/*.test.ts"
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 test/*.test.ts",
+    "dashboards:docs": "node dashboards/sync.ts --docs-only"
   },
   "dependencies": {
     "pg": "8.23.1"

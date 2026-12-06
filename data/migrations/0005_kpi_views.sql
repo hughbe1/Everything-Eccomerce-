@@ -446,5 +446,5 @@ select analytics.show_sample() as showing_sample_data,
        (select count(*) from analytics.sample_order_facts) as sample_orders,
        (select count(*) from analytics.ad_spend where is_sample) as sample_ad_rows,
        (select count(*) from analytics.content_posts where is_sample) as sample_posts,
-       case when analytics.show_sample() then 'SAMPLE DATA ON: numbers below are made up for preview. Run `npm run seed:clear` to hide them.'
-            else 'Real data only.' end as banner;
+       case when analytics.show_sample() then 'SAMPLE data: made up'
+            else 'Real data only' end as banner;
