@@ -36,18 +36,18 @@
 - **After the brand name**: `infra/DOMAIN.md` (2 × 45 min).
 - **Answer the question below.**
 
-### Ask the owner (plain English)
-> **Hosting will cost about £44 a month at launch, not £40.** Two things can't be free: Vercel's free plan doesn't allow shops (£15/month for the plan that does), and database backups need Supabase's paid plan (£19/month). Railway for the shop's engine is about £9/month.
+### Ask the owner (plain English) · updated 2026-12-06 for Hetzner (D-032)
+> **Hosting will still cost about £44 a month at launch, not £40.** The Hetzner server costs about the same as Railway would have (≈ £9.40), but it's a fixed price with room for staging and dashboards. The two big costs are Vercel (≈ £15, because its free plan doesn't allow shops) and Supabase (≈ £19, the only way to get automatic database backups).
 > Which do you want?
-> 1. **Keep the plan, about £44/month** (recommended). It's under the £60 point where we said we'd rethink, and it needs no extra build work. During the waitlist weeks it's only about £15/month.
-> 2. **Stay under £40: move the two websites from Vercel to Railway**, about £37/month. Same features for shoppers, a bit more setup, one less account.
-> 3. **Cheapest, about £25/month: free database with our own nightly backup.** Not recommended: no support, smaller limits, and the database is the asset we're building.
+> 1. **Keep it at about £44/month** (recommended). Shop pages on Vercel stay fast in the UK and stay up even if our server has a problem; the database is backed up by Supabase.
+> 2. **Stay under £40: move the two websites onto the Hetzner server too**, about £29/month. Slightly slower for UK shoppers, more for the one server to carry, a bit more upkeep.
+> 3. **Cheapest, about £15/month: everything on Hetzner**, database included. Not recommended: you'd be responsible for database backups and restores, and the database is the asset you're building.
 >
-> Also: an always-on test copy of the backend adds about £5/month. Recommended: don't run one until there are paying customers.
+> Second question: your OrbStack trial ends about 4 January. **Switch to Colima (free)** (recommended, `OWNER-SETUP.md` step 1, 20 min), or pay OrbStack £6/month?
 
 ### Proposed entries (for the coordinator)
-- **Decision (Proposed)**: Launch hosting at ≈ £44/month (Vercel Pro $20 for both Next.js apps + Supabase Pro $25 + Railway Hobby ≈ $12 usage), no always-on staging backend until first sales; staging DB is a Supabase Free project in a separate org. Why: Vercel Hobby bans commercial use; backups need Supabase Pro. Alternatives: Next.js apps on Railway (≈ £37), Supabase Free + own backups (≈ £25). Revisit: monthly bill > £60, or after 1 week of real Railway usage. **Needs owner answer.**
-- **Decision (Proposed)**: Redis on Railway, not Upstash. Why: Medusa's job queue would use Upstash's 500K free commands/month in days; Railway Redis is billed by RAM (cents). Revisit: if Redis RAM > 256 MB.
+- **Decision (Proposed, superseded by the D-032 section below)**: Launch hosting at ≈ £44/month (Vercel Pro $20 for both Next.js apps + Supabase Pro $25 + Railway Hobby ≈ $12 usage), no always-on staging backend until first sales; staging DB is a Supabase Free project in a separate org. Why: Vercel Hobby bans commercial use; backups need Supabase Pro. Alternatives: Next.js apps on Railway (≈ £37), Supabase Free + own backups (≈ £25). Revisit: monthly bill > £60, or after 1 week of real Railway usage. **Needs owner answer.**
+- **Decision (Proposed)**: Redis self-hosted (now in Coolify on Hetzner), not Upstash. Why: Medusa's job queue would use Upstash's 500K free commands/month in days; Railway Redis is billed by RAM (cents). Revisit: if Redis RAM > 256 MB.
 - **Decision (Proposed)**: CI requires one check, "CI passed"; app jobs run only if their folder changed and skip when the folder is missing.
 - **Learning (candidate, not yet a test result)**: Vercel's Hobby plan can't host any commercial site, including a waitlist page; budget Vercel Pro from day one for every store. Source: https://vercel.com/legal/terms §4, checked 2026-12-05.
 
@@ -66,3 +66,37 @@
 - **Decision (Proposed):** send server-side conversion events (Meta Conversions API, TikTok Events API) from the Medusa worker on `order.placed`, sharing an `event_id` with the browser pixel for de-duplication. Browser pixels load only after marketing consent. Staging uses test event codes only.
 - **To verify at sign-up:** TikTok Shop UK commission rate for home/bedding, whether it's charged on shipping too, and any payment-processing fee. Also confirm Meta's UK selling-fee page shows no fee for website checkout. Then replace the third-party rows in `COSTS.md` §6.
 - Pricing knock-on for the coordinator/optimiser: a £59 set sold on TikTok Shop pays about £5.31 (9%) in commission before any creator-affiliate commission. Worth checking that margins hold before adding TikTok-only offers.
+
+
+## 2026-12-06 · Hetzner from day 1 (D-032), Metabase, Compose fix
+### What changed
+- **Railway config removed.** Backend plan is now one Hetzner **CX33** (4 vCPU, 8 GB, Nuremberg, €8.99 + €1.80 backups + €0.50 IPv4 ≈ £9.42/mo) running **Coolify** (free, Apache-2.0). Coolify runs medusa-server, medusa-worker, Redis, a staging copy and Metabase.
+- `infra/HETZNER.md`: the layout, how each Railway extra is replaced (HTTPS, GitHub deploys, restarts, rollback, backups, security updates, firewall, SSH keys, monitoring), a recovery table and the **monthly upkeep checklist (≤ 1 h)**.
+- `infra/hetzner/cloud-init.yaml`: SSH keys only, daily security updates with a 04:30 reboot only when needed, fail2ban, 2 GB swap, then the official Coolify installer.
+- `infra/docker/medusa.Dockerfile`: one image for server and worker (build context = repo root). CI builds it whenever the backend changes.
+- `.github/workflows/uptime.yml`: checks `UPTIME_URLS` every 10 min from outside the server, so you get an email even if the whole server is down.
+- **Regions:** Supabase moves to **Central EU (Frankfurt)** and Vercel functions to **`fra1`**, both next to the Nuremberg server. London would add ≈ 15–20 ms to every database query.
+- **UK GDPR:** all hosting is in the EEA, which UK law treats as adequate (ICO, checked 2026-12-06). Sign the Hetzner DPA (tick-box in the account).
+- **Recommendations** (`COSTS.md` §4): keep **Supabase** for the database (managed backups, restores and support; ≈ £14/mo more than self-hosting) and keep **Vercel** for the storefront (London edge, per-PR previews, pages stay up if the server is down).
+- **Metabase** (`infra/METABASE.md`): open-source edition on the same server, memory-capped (1 GB heap, 1.5 GB limit), at `metrics.<domain>`. It reads Supabase through the **`metabase_reader`** role: read-only, `analytics` schema only, 30 s query limit. Move it to a CX23 (≈ £6.41/mo) if memory stays above 80%.
+- **Local Docker:** recommend **Colima** (MIT, free for business) over OrbStack Pro ($8/user/mo; Free is personal use only, trial ends ≈ 2027-01-04). Docker Desktop is also free for us (< 250 staff and < $10M revenue).
+- **`docker compose` vs `docker-compose`:** `infra/scripts/compose.sh` runs whichever exists. CI validates `store/docker-compose.yml` through it. `OWNER-SETUP.md` step 1 also registers Homebrew's Compose plugin, so `docker compose` works on the Mac.
+- Dependabot now also updates the Dockerfile's Node base image, staying on Node 22.
+
+### What's left (needs others)
+- **A1 (backend):** keep `npm run build` producing `.medusa/server`, commit `package-lock.json`, and read `MEDUSA_WORKER_MODE` / `DISABLE_MEDUSA_ADMIN`. Use `bash infra/scripts/compose.sh` in the README (instead of `docker compose`) so it works on the owner's Mac.
+- **A5 (data):** add the `metabase_reader` role migration exactly as in `infra/METABASE.md` §3 (no password in git). Dashboards target Metabase OSS.
+- **Coordinator:** copy `infra/docker/.dockerignore.example` to the repo root as `.dockerignore`. Copy the Vercel configs into the app folders (now `fra1`). Update D-016's Railway wording via D-032.
+- **Content agent:** privacy notice processors: add Hetzner Online GmbH (Germany), remove Railway.
+- Not verified on a real server yet: the Dockerfile builds only once A1's backend exists (CI will build it on that PR), and the Coolify set-up hasn't been run end to end.
+
+### Owner tasks (updated)
+- `OWNER-SETUP.md` step 1 (Colima swap, 20 min), step 2 (Supabase staging in **Frankfurt**), step 3 (Hetzner account, DPA, SSH key; 25 min), steps 4–6 as before.
+- Launch week: step 7 (Supabase Pro, Frankfurt), step 8 (Hetzner server + Coolify, 45 min).
+- Monthly: `HETZNER.md` §5 checklist.
+
+### Proposed entries (for the coordinator)
+- **Decision (Proposed):** D-032 split. Backend (server, worker, Redis, staging, Metabase) on one Hetzner CX33 in Nuremberg managed by self-hosted Coolify. Database stays on Supabase Pro, moved to **Frankfurt**. Storefront and waitlist stay on Vercel, functions in **fra1**. ≈ £44/mo. Revisit: upkeep > 1 h/month, server memory > 80% for a month, or any outage.
+- **Decision (Proposed):** Colima replaces OrbStack for local Docker (MIT, free for business). Alternative: OrbStack Pro $8/user/mo. Revisit: if Colima causes friction twice.
+- **Decision (Proposed):** Metabase OSS on the same server with a read-only `metabase_reader` role limited to `analytics`. Revisit: memory pressure (then a CX23, ≈ £6.41/mo).
+- **Learning (candidate):** on Homebrew + Colima Macs, `docker compose` isn't available until the plugin folder is registered. Scripts and docs should use a wrapper that falls back to `docker-compose`.

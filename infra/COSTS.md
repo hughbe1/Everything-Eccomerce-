@@ -33,10 +33,11 @@ Rates: **$1 = £0.772**, **€1 = £0.834** (ECB reference rates 2026-12-04, via
 | Cloudflare | Free plan: DNS, SSL, CDN | $0 | 0 | |
 | Cloudflare R2 (images, if used) | Free tier | $0 | 0 | |
 | Resend (order emails) | Free | $0 | 0 | 3,000/month, **100/day** |
+| Metabase (dashboards) | Open source, Coolify service on the **same** server, 1 GB heap | free | 0 | Move to a CX23 (≈ £6.41/mo) if memory stays > 80%. See `METABASE.md` |
 | Uptime check | GitHub Actions schedule (`.github/workflows/uptime.yml`) | $0 | 0 | Free minutes on this repo |
 | **Total** | | | **≈ 44.17** | |
 
-Server sizing is an **estimate**. Medusa server ≈ 0.5 GB, worker ≈ 0.4 GB, Redis < 0.1 GB, Coolify ≈ 0.5–1 GB, staging ≈ 0.6 GB, and a Medusa build briefly needs 2–3 GB. That fits 8 GB with room to spare; 4 GB (CX23) would be tight during builds. Check Coolify's server graphs after week 1.
+Server sizing is an **estimate**. Medusa server ≈ 0.5 GB, worker ≈ 0.4 GB, Redis < 0.1 GB, Coolify ≈ 0.5–1 GB, staging ≈ 0.6 GB, Metabase ≤ 1.5 GB (capped), and a Medusa build briefly needs 2–3 GB. That fits 8 GB, with less room once Metabase is on (stop staging during heavy weeks); 4 GB (CX23) would be tight during builds. Check Coolify's server graphs after week 1.
 
 ## 3. Vendor prices (each checked 2026-12-05 on the vendor's own page)
 
