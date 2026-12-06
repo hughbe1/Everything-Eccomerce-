@@ -1,0 +1,302 @@
+# CI for every app in the repo.
+# - On a pull request, an app's job runs only when files in its folder (or CI itself) changed.
+# - On a push to the base branch, or when run by hand, every job runs.
+# - A job whose folder doesn't exist yet passes with a "skipped" note, so CI is green before the apps land.
+# - "CI passed" is the one check to require in branch protection.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [claude/affectionate-sagan-4fbj8v, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22.x" # Node 22.22 or newer; the action checks the minor version
+  NEXT_TELEMETRY_DISABLED: "1"
+  CI: "true"
+
+jobs:
+  changes:
+    name: Detect changed apps
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      storefront: ${{ steps.pick.outputs.storefront }}
+      waitlist: ${{ steps.pick.outputs.waitlist }}
+      backend: ${{ steps.pick.outputs.backend }}
+      data: ${{ steps.pick.outputs.data }}
+      workflows: ${{ steps.pick.outputs.workflows }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        if: github.event_name == 'pull_request'
+        with:
+          filters: |
+            ci: &ci
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
+              - '.github/scripts/**'
+            storefront:
+              - *ci
+              - 'store/storefront/**'
+              - 'content/**'
+            waitlist:
+              - *ci
+              - 'store/waitlist/**'
+            backend:
+              - *ci
+              - 'store/backend/**'
+              - 'store/docker-compose.yml'
+              - 'infra/docker/**'
+              - 'infra/scripts/compose.sh'
+            data:
+              - *ci
+              - 'data/**'
+            workflows:
+              - '.github/**'
+      - name: Decide which jobs run
+        id: pick
+        env:
+          IS_PR: ${{ github.event_name == 'pull_request' }}
+          STOREFRONT: ${{ steps.filter.outputs.storefront }}
+          WAITLIST: ${{ steps.filter.outputs.waitlist }}
+          BACKEND: ${{ steps.filter.outputs.backend }}
+          DATA: ${{ steps.filter.outputs.data }}
+          WORKFLOWS: ${{ steps.filter.outputs.workflows }}
+        run: |
+          for name in storefront waitlist backend data workflows; do
+            var="${name^^}"
+            if [[ "$IS_PR" != "true" ]]; then
+              value=true
+            else
+              value="${!var:-false}"
+            fi
+            echo "$name=$value" >> "$GITHUB_OUTPUT"
+            echo "- $name: $value" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+  workflows:
+    name: Lint workflows
+    needs: changes
+    if: needs.changes.outputs.workflows == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: actionlint
+        uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color
+
+  storefront:
+    name: Storefront (store/storefront)
+    needs: changes
+    if: needs.changes.outputs.storefront == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Build-time placeholders only. Real values live in Vercel.
+      NEXT_PUBLIC_STORE_ID: sleep
+      NEXT_PUBLIC_BRAND_NAME: Evenfall
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/node-app
+        with:
+          dir: store/storefront
+          node-version: ${{ env.NODE_VERSION }}
+
+  waitlist:
+    name: Waitlist (store/waitlist)
+    needs: changes
+    if: needs.changes.outputs.waitlist == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_BRAND_NAME: Evenfall
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/node-app
+        with:
+          dir: store/waitlist
+          node-version: ${{ env.NODE_VERSION }}
+
+  backend:
+    name: Backend (store/backend)
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: medusa_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      # Throwaway CI values for a throwaway database. Not secrets.
+      NODE_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/medusa_test
+      DB_HOST: localhost
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: ci-only-not-a-secret
+      COOKIE_SECRET: ci-only-not-a-secret
+      STORE_CORS: http://localhost:8000
+      ADMIN_CORS: http://localhost:9000
+      AUTH_CORS: http://localhost:9000,http://localhost:8000
+      BRAND_NAME: Evenfall
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/node-app
+        id: app
+        with:
+          dir: store/backend
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Medusa unit and integration tests (if defined)
+        if: steps.app.outputs.present == 'true'
+        working-directory: store/backend
+        run: |
+          for script in test:unit test:integration:modules test:integration:http; do
+            if node -e "process.exit(require('./package.json').scripts?.['$script'] ? 0 : 1)"; then
+              echo "::group::npm run $script"
+              npm run "$script"
+              echo "::endgroup::"
+            fi
+          done
+      - name: Check store/docker-compose.yml is valid (plugin or docker-compose)
+        if: hashFiles('store/docker-compose.yml') != ''
+        run: bash infra/scripts/compose.sh -f store/docker-compose.yml config --quiet
+      - name: Build the production Docker image (what Coolify deploys)
+        if: steps.app.outputs.present == 'true'
+        run: docker build -f infra/docker/medusa.Dockerfile -t medusa-ci .
+
+  data:
+    name: Data layer (data/)
+    needs: changes
+    if: needs.changes.outputs.data == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: data_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/data_test
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v7
+      - name: Detect what's in data/
+        id: detect
+        run: |
+          shopt -s nullglob
+          present=false; node=false; python=false; sql=false
+          if [[ -d data ]]; then present=true; fi
+          if [[ -n "$(find data -name package.json -not -path '*/node_modules/*' 2>/dev/null)" ]]; then node=true; fi
+          if [[ -n "$(find data \( -name pyproject.toml -o -name requirements.txt \) 2>/dev/null)" ]]; then python=true; fi
+          files=(data/migrations/*.sql)
+          if (( ${#files[@]} )); then sql=true; fi
+          {
+            echo "present=$present"; echo "node=$node"; echo "python=$python"; echo "sql=$sql"
+          } >> "$GITHUB_OUTPUT"
+          echo "- data/: present=$present node=$node python=$python sql=$sql" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$present" != "true" ]]; then echo "::notice title=data::Folder not in this branch yet, skipping."; fi
+
+      - name: Apply SQL migrations in order to a blank Postgres
+        if: steps.detect.outputs.sql == 'true'
+        run: |
+          # Supabase has these roles; plain Postgres doesn't. Create them so GRANTs work.
+          psql -h localhost -U postgres -d data_test -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$ BEGIN
+            CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          DO $$ BEGIN
+            CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          DO $$ BEGIN
+            CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          SQL
+          for f in $(find data/migrations -maxdepth 1 -name '*.sql' | sort); do
+            echo "::group::$f"
+            psql -h localhost -U postgres -d data_test -v ON_ERROR_STOP=1 -f "$f"
+            echo "::endgroup::"
+          done
+
+      - uses: actions/setup-node@v7
+        if: steps.detect.outputs.node == 'true'
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          check-latest: true
+          package-manager-cache: false
+
+      - name: Node checks for each package in data/
+        if: steps.detect.outputs.node == 'true'
+        run: |
+          find data -name package.json -not -path '*/node_modules/*' -print0 \
+            | while IFS= read -r -d '' pkg; do
+                bash .github/scripts/node-checks.sh "$(dirname "$pkg")"
+              done
+
+      - uses: actions/setup-python@v7
+        if: steps.detect.outputs.python == 'true'
+        with:
+          python-version: "3.13"
+
+      - name: Python checks for each project in data/
+        if: steps.detect.outputs.python == 'true'
+        run: |
+          python -m pip install --upgrade pip ruff pytest
+          for d in $(find data \( -name pyproject.toml -o -name requirements.txt \) -exec dirname {} \; | sort -u); do
+            echo "::group::$d"
+            if [[ -f "$d/requirements.txt" ]]; then pip install -r "$d/requirements.txt"; fi
+            if [[ -f "$d/pyproject.toml" ]]; then pip install -e "$d"; fi
+            ruff check "$d"
+            python -m compileall -q "$d"
+            if compgen -G "$d/**/test_*.py" > /dev/null || compgen -G "$d/test_*.py" > /dev/null || [[ -d "$d/tests" ]]; then
+              pytest "$d"
+            fi
+            echo "::endgroup::"
+          done
+
+  ci-ok:
+    name: CI passed
+    if: always()
+    needs: [changes, workflows, storefront, waitlist, backend, data]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if any job failed or was cancelled
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          if echo "$RESULTS" | grep -Eq '"(failure|cancelled)"'; then
+            echo "::error::A CI job failed or was cancelled."
+            exit 1
+          fi

@@ -1,0 +1,41 @@
+# Outside-in uptime check for the backend on Hetzner (and anything else listed).
+# Runs every 10 minutes. If a URL doesn't answer 200, the run fails and GitHub emails the repo owner.
+# Set the URLs in GitHub → Settings → Secrets and variables → Actions → Variables → UPTIME_URLS
+# (space-separated, e.g. "https://api.example.co.uk/health https://example.co.uk").
+# With no URLs set, the run passes and does nothing.
+name: Uptime
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check each URL (3 tries)
+        env:
+          UPTIME_URLS: ${{ vars.UPTIME_URLS }}
+        run: |
+          if [[ -z "${UPTIME_URLS// }" ]]; then
+            echo "::notice::UPTIME_URLS not set yet, nothing to check."
+            exit 0
+          fi
+          failed=0
+          for url in $UPTIME_URLS; do
+            if curl -fsS --retry 3 --retry-delay 10 --retry-all-errors --max-time 15 -o /dev/null "$url"; then
+              echo "✅ $url"
+            else
+              echo "::error title=Down::$url did not answer 200 after 3 tries"
+              failed=1
+            fi
+          done
+          exit $failed

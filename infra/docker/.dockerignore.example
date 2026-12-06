@@ -1,0 +1,14 @@
+# Copy to the repo root as .dockerignore (coordinator: root file, outside infra/).
+# Keeps builds small and keeps local secrets out of images.
+**/node_modules
+**/.next
+**/.medusa
+**/.env
+**/.env.*
+!**/.env.example
+.git
+mockups
+research
+knowledge
+marketing
+findings
