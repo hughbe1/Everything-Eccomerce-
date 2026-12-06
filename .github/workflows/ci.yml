@@ -58,6 +58,7 @@ jobs:
               - *ci
               - 'store/backend/**'
               - 'store/docker-compose.yml'
+              - 'infra/docker/**'
             data:
               - *ci
               - 'data/**'
@@ -184,6 +185,9 @@ jobs:
               echo "::endgroup::"
             fi
           done
+      - name: Build the production Docker image (what Coolify deploys)
+        if: steps.app.outputs.present == 'true'
+        run: docker build -f infra/docker/medusa.Dockerfile -t medusa-ci .
 
   data:
     name: Data layer (data/)

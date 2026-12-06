@@ -1,0 +1,55 @@
+#cloud-config
+# Paste this whole file into Hetzner Console → Create server → "Cloud config".
+# It contains NO secrets. It hardens SSH, turns on automatic security updates,
+# adds swap and fail2ban, then installs Coolify (official installer).
+# Firewall rules live in the Hetzner Cloud Firewall (outside the server), see infra/HETZNER.md.
+
+timezone: Europe/London
+package_update: true
+package_upgrade: true
+packages:
+  - unattended-upgrades
+  - fail2ban
+  - curl
+
+swap:
+  filename: /swapfile
+  size: 2G
+
+write_files:
+  # SSH: keys only. Root keeps key login because Coolify manages the server over SSH as root.
+  - path: /etc/ssh/sshd_config.d/10-hardening.conf
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin prohibit-password
+      MaxAuthTries 3
+
+  # Security updates every day; reboot at 04:30 UK time only when an update needs it (≈ 1 min downtime).
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+      APT::Periodic::AutocleanInterval "7";
+  - path: /etc/apt/apt.conf.d/52unattended-upgrades-local
+    content: |
+      Unattended-Upgrade::Automatic-Reboot "true";
+      Unattended-Upgrade::Automatic-Reboot-Time "04:30";
+      Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+      Unattended-Upgrade::Remove-Unused-Dependencies "true";
+
+  # Ban IPs that keep failing SSH logins.
+  - path: /etc/fail2ban/jail.d/sshd.local
+    content: |
+      [sshd]
+      enabled = true
+      maxretry = 5
+      findtime = 10m
+      bantime = 1h
+
+runcmd:
+  - systemctl restart ssh
+  - systemctl enable --now fail2ban
+  - systemctl enable --now unattended-upgrades
+  # Official Coolify installer (https://coolify.io/docs/get-started/installation). Installs Docker too.
+  - curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
