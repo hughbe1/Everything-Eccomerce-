@@ -1,0 +1,34 @@
+{
+  "name": "@quiet-space/data",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Analytics schema, ledger importer and dashboards for the wellness portfolio",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "db:up": "sh scripts/compose.sh up -d postgres",
+    "db:down": "sh scripts/compose.sh down",
+    "migrate": "node --env-file-if-exists=.env src/migrate.ts",
+    "views:refresh": "node --env-file-if-exists=.env src/refresh-views.ts",
+    "import": "node --env-file-if-exists=.env src/importer/cli.ts",
+    "import:dry": "node --env-file-if-exists=.env src/importer/cli.ts --dry-run",
+    "seed:sample": "node --env-file-if-exists=.env src/seed-sample.ts",
+    "seed:clear": "node --env-file-if-exists=.env src/seed-sample.ts --clear",
+    "dashboards:up": "sh scripts/compose.sh --profile dashboards up -d",
+    "dashboards:sync": "node --env-file-if-exists=.env dashboards/sync.ts",
+    "dashboards:screenshots": "node --env-file-if-exists=.env dashboards/screenshots.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 test/*.test.ts"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "playwright": "1.64.0",
+    "typescript": "5.9.3"
+  }
+}
