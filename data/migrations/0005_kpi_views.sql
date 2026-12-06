@@ -127,7 +127,7 @@ select k.day, k.store_id, k.pillar, k.channel,
        round(o.revenue / nullif(o.orders, 0), 2) as aov,
        round(o.refunded_orders::numeric / nullif(o.orders, 0), 4) as refund_rate,
        round(o.revenue / nullif(a.ad_spend, 0), 2) as mer,
-       round(a.ad_spend / nullif(o.new_customers, 0), 2) as cpa,
+       round(nullif(a.ad_spend, 0) / nullif(o.new_customers, 0), 2) as cpa,
        coalesce(o.has_sample, false) or coalesce(t.has_sample, false) or coalesce(a.has_sample, false) as is_sample
 from k
 left join o using (day, store_id, pillar, channel)
@@ -207,7 +207,7 @@ with d as (
          round(revenue / nullif(orders, 0), 2) as aov,
          round(refunded_orders::numeric / nullif(orders, 0), 4) as refund_rate,
          round(revenue / nullif(ad_spend, 0), 2) as mer,
-         round(ad_spend / nullif(new_customers, 0), 2) as cpa
+         round(nullif(ad_spend, 0) / nullif(new_customers, 0), 2) as cpa
   from g
 )
 select r.week_start, r.week_start + 6 as week_end, r.store_id, r.pillar, r.channel,
@@ -315,7 +315,7 @@ group by week_start, store_id, platform, channel, campaign, creative;
 -- ---------------------------------------------------------------- validation gates
 -- knowledge/00-strategy §3. One row per store x gate x check. passed = NULL means a manual check.
 create or replace view analytics.gate_checks as
-with s as (select store_id, pillar from analytics.stores where store_id <> 'all'),
+with s as (select store_id, pillar from analytics.stores where status in ('planning', 'validating', 'paid_test', 'scaling')),
 posts as (
   select store_id,
          count(*) filter (where not is_paid and posted_on > current_date - 28) as posts_28d,

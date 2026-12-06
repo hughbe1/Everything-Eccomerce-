@@ -105,8 +105,10 @@ with latest as (
          avg(dice_cost_gbp) as dice_cost_gbp,
          avg(contribution_gbp) as contribution_gbp,
          bool_or(is_sample) as is_sample
-  from latest
-  where scenario in ('low', 'high', 'mid', 'actual')
+  from latest l
+  -- 'actual' (real invoices) replaces the quote range once it exists.
+  where l.scenario = 'actual'
+     or not exists (select 1 from latest a where a.scenario = 'actual' and a.product = l.product and a.sku = l.sku and a.channel = l.channel)
   group by product, sku, store_id, pillar, channel
 )
 select product, sku, store_id, pillar, channel, valid_from,
