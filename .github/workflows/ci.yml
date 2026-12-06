@@ -59,6 +59,7 @@ jobs:
               - 'store/backend/**'
               - 'store/docker-compose.yml'
               - 'infra/docker/**'
+              - 'infra/scripts/compose.sh'
             data:
               - *ci
               - 'data/**'
@@ -185,6 +186,9 @@ jobs:
               echo "::endgroup::"
             fi
           done
+      - name: Check store/docker-compose.yml is valid (plugin or docker-compose)
+        if: hashFiles('store/docker-compose.yml') != ''
+        run: bash infra/scripts/compose.sh -f store/docker-compose.yml config --quiet
       - name: Build the production Docker image (what Coolify deploys)
         if: steps.app.outputs.present == 'true'
         run: docker build -f infra/docker/medusa.Dockerfile -t medusa-ci .

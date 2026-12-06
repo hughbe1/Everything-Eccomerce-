@@ -1,11 +1,11 @@
 # Owner setup: accounts and keys
 
-> For: you, on your Apple Silicon Mac (Homebrew, `gh` signed in, OrbStack installed).
+> For: you, on your Apple Silicon Mac (Homebrew, `gh` signed in). Hosting plan: Vercel + Supabase + **Hetzner** (D-032), see `infra/HETZNER.md`.
 > **One step per sitting. Each step ≤ 45 minutes. Tick the boxes as you go; stopping halfway is fine.**
 > This is FOUNDATION task **F1-06** plus the Stripe test setup for the storefront.
 
 ## The three rules
-1. **Keys go into the provider's dashboard only** (Vercel, Railway). Never into chat, email, Slack, notes or git.
+1. **Keys go into the provider's dashboard only** (Vercel, Coolify, Supabase). Never into chat, email, Slack, notes or git.
 2. **Save every password in Apple Passwords** (built into macOS). Turn on two-factor login everywhere it's offered.
 3. **Nothing in these steps costs money** unless the step says 💷. Stop at a 💷 and decide first.
 
@@ -13,32 +13,48 @@ Sign in with **GitHub** wherever it's offered: one fewer password, and it links 
 
 ---
 
-## Step 1 · Check your Mac (15 min)
-- [ ] Open **OrbStack** once from Applications. Wait for the green "Running" dot. You can close the window; it keeps running.
-- [ ] Open Terminal and paste these, one at a time:
+## Step 1 · Check your Mac and swap OrbStack for Colima (20 min)
+OrbStack's free plan is personal-use only, and your Pro trial ends about **4 Jan 2027**. Colima does the same job, free for business use (MIT licence). Why: `infra/COSTS.md` §5b.
+- [ ] Quit OrbStack (menu bar icon → Quit). Then in Terminal:
   ```sh
-  gh auth status          # should say "Logged in to github.com"
-  node -v                 # needs v22.22 or newer (v24 is fine)
-  docker version          # should print a Client and a Server section
+  brew install colima docker docker-compose
+  brew services start colima      # starts now and at every login
+  ```
+- [ ] Make `docker compose` (with a space) work as well as `docker-compose`:
+  ```sh
+  python3 -c 'import json,os;p=os.path.expanduser("~/.docker/config.json");c=json.load(open(p)) if os.path.exists(p) else {};d=c.setdefault("cliPluginsExtraDirs",[]);x="/opt/homebrew/lib/docker/cli-plugins";x in d or d.append(x);os.makedirs(os.path.dirname(p),exist_ok=True);json.dump(c,open(p,"w"),indent=2)'
+  ```
+  If it still says "unknown command: compose", use `bash infra/scripts/compose.sh …` from the repo instead: it picks whichever one works.
+- [ ] Check everything, one line at a time:
+  ```sh
+  gh auth status            # "Logged in to github.com"
+  node -v                   # v22.22 or newer (v24 is fine)
+  docker version            # a Client and a Server section
+  docker compose version    # or: docker-compose version
   ```
 - [ ] If `node -v` is older than v22.22: `brew install node@22`, then open a new Terminal window.
-- [ ] Done. ☕
+- [ ] Once the backend runs on Colima, uninstall OrbStack (drag it to the Bin) so it doesn't nag after the trial.
 
 ## Step 2 · Supabase: database (30 min)
 - [ ] Go to https://supabase.com → **Start your project** → **Continue with GitHub**.
 - [ ] Turn on two-factor: avatar → **Account preferences** → **Security** → Multi-factor auth.
 - [ ] Create organisation **"Quiet Space – staging"**, plan **Free**.
-- [ ] New project: name **`sleep-staging`**, region **West EU (London)**.
+- [ ] New project: name **`sleep-staging`**, region **Central EU (Frankfurt)** (next to our Hetzner server; London would add delay to every query). Already made it in London? Delete it and recreate it; it's empty.
   - Database password: click **Generate a password**, then save it in Apple Passwords as "Supabase sleep-staging DB". Don't paste it anywhere else.
 - [ ] Wait for the project to go green (2–3 min). Then **Project Settings → Database → SSL Configuration → Enforce SSL** on.
 - [ ] Stop here. The **production** project is made in launch week (step 7), because it needs 💷 Pro.
 
-## Step 3 · Railway: backend hosting (25 min)
-- [ ] Go to https://railway.com → **Login** → **GitHub**. Allow access to the `Everything-Eccomerce-` repo only.
-- [ ] Turn on two-factor: avatar → **Account Settings** → **Security**.
-- [ ] You start on the **free trial** ($5 credit, 30 days, no card). That's all we need until the backend is merged.
-- [ ] Don't create services yet. The backend agent's code has to land first; then step 8 takes 30 minutes.
-- [ ] 💷 Later, when you add a card (Hobby, $5/month + usage), set **Usage → Usage limits**: hard limit **$25**, email alert at **$15**. That caps surprises.
+## Step 3 · Hetzner: account and SSH key (25 min)
+- [ ] Go to https://accounts.hetzner.com/signUp. Sign up as a **business** (Quiet Space Ltd; use your own name until the company exists). Hetzner may ask for ID or a small card/PayPal check.
+- [ ] Turn on two-factor: **Account → Security**.
+- [ ] Accept the **data processing agreement**: https://accounts.hetzner.com/account/dpa (tick-box). Needed for UK GDPR.
+- [ ] Make an SSH key on your Mac if you don't have one (press Enter at each question, then set a passphrase and save it in Apple Passwords):
+  ```sh
+  ls ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -C "quiet-space-hetzner"
+  pbcopy < ~/.ssh/id_ed25519.pub     # copies the PUBLIC key; safe to paste
+  ```
+- [ ] https://console.hetzner.cloud → **New project** "sleep" → **Security → SSH keys → Add** → paste. (The public key is fine to paste; the private one never leaves your Mac.)
+- [ ] Stop. The server is created in launch week (step 8), so it isn't billed before then.
 
 ## Step 4 · Vercel: storefront and waitlist hosting (35 min)
 - [ ] Go to https://vercel.com/signup → **Continue with GitHub**.
@@ -51,7 +67,7 @@ Sign in with **GitHub** wherever it's offered: one fewer password, and it links 
   - Don't add environment variables yet (step 6 does it).
   - Click **Deploy**. It's fine if it fails because the code isn't merged yet.
 - [ ] In the project: **Settings → Git → Production Branch** = `claude/affectionate-sagan-4fbj8v` (until the team switches to `main`).
-- [ ] **Settings → Functions → Function Region** = **London (lhr1)**. **Settings → Build and Deployment → Node.js Version** = **22.x**.
+- [ ] **Settings → Functions → Function Region** = **Frankfurt (fra1)** (next to the backend). **Settings → Build and Deployment → Node.js Version** = **22.x**.
 - [ ] Repeat for the waitlist: project **`waitlist`**, Root Directory **`store/waitlist`**, same three settings.
 
 ## Step 5 · Cloudflare: account only (10 min)
@@ -90,19 +106,26 @@ You don't need the company registered to use **test mode**. No real money moves.
 ## Step 7 · 💷 Launch week: production database (20 min)
 Only when you're ready to pay for backups ($25/month).
 - [ ] In Supabase, create organisation **"Quiet Space"**, plan **Pro**.
-- [ ] New project **`sleep-production`**, region **West EU (London)**, generated password saved in Apple Passwords.
+- [ ] New project **`sleep-production`**, region **Central EU (Frankfurt)**, generated password saved in Apple Passwords.
 - [ ] Enforce SSL (as in step 2).
 - [ ] Next day: **Database → Backups** shows a daily backup. That's "backups on".
 
-## Step 8 · Launch week: backend on Railway (40 min, once the backend PR is merged)
-- [ ] In Railway: **New Project → Deploy from GitHub repo** → this repo. Rename the service **`medusa-server`**.
-  - **Settings → Source → Root Directory** = `/store/backend`
-  - **Settings → Config-as-code → Railway config file** = `/infra/railway/medusa-server.json`
-- [ ] **+ Create → Database → Redis.**
-- [ ] **+ Create → GitHub repo** again → rename **`medusa-worker`**, same Root Directory, config file `/infra/railway/medusa-worker.json`.
-- [ ] Add variables to both services from `infra/ENV.md` §3. For `DATABASE_URL`: Supabase → **Connect → Session pooler** → copy → paste straight into Railway. For `JWT_SECRET` and `COOKIE_SECRET`, use Railway's generate button.
-- [ ] **Settings → Networking → Generate Domain** on `medusa-server` only.
-- [ ] Staging: **Environments → New Environment → `staging`** (duplicate). In staging: delete `medusa-worker`, set `MEDUSA_WORKER_MODE=shared`, and use the **staging** Supabase connection string.
+## Step 8 · 💷 Launch week: Hetzner server + Coolify (45 min, once the backend PR is merged)
+≈ £9.40/month. Details and the "why": `infra/HETZNER.md`.
+- [ ] Find your home IP: https://ifconfig.me (you'll need it once).
+- [ ] Hetzner Console → project "sleep" → **Firewalls → Create firewall** "web":
+  - Inbound: TCP **22** (any), TCP **80** (any), TCP **443** (any), ICMP (any), TCP **8000** from **your home IP only**.
+- [ ] **Servers → Add server**:
+  - Location **Nuremberg**, image **Ubuntu 24.04**, type **Shared vCPU → Cost-Optimized → CX33** (if unavailable: **CAX21**, Arm).
+  - Networking: IPv4 **on**, IPv6 on. SSH key: yours. Firewall: "web". **Backups: on**.
+  - **Cloud config:** paste the whole of `infra/hetzner/cloud-init.yaml` from the repo.
+  - Name `sleep-1` → **Create & buy now**.
+- [ ] Wait ≈ 10 minutes (updates + Coolify install). Then open `http://<server IP>:8000` and **create the Coolify admin account straight away** (the first visitor becomes admin, which is why port 8000 is limited to your IP). Save the password in Apple Passwords and turn on two-factor in Coolify (Profile).
+- [ ] Coolify → **Settings**: Auto update **on**. **Notifications → Email** (or Telegram): turn on deploy failed, container status, disk usage, server unreachable.
+- [ ] Coolify → **Sources → GitHub App** → create it for this repo only.
+- [ ] Create the resources in `infra/HETZNER.md` §3 (medusa-server, medusa-worker, redis, then staging). Variables from `infra/ENV.md` §3: paste `DATABASE_URL` straight from Supabase → **Connect → Session pooler**; for `JWT_SECRET` and `COOKIE_SECRET` run `openssl rand -hex 32` on your Mac and paste the result straight into Coolify.
+- [ ] Once the domain exists (`infra/DOMAIN.md`): give Coolify its own address (`coolify.<domain>`, Settings → Instance domain), then **delete the port 8000 rule** from the Hetzner firewall.
+- [ ] GitHub → repo **Settings → Secrets and variables → Actions → Variables → New**: `UPTIME_URLS` = `https://<api address>/health`. GitHub now emails you if the backend stops answering.
 
 ---
 
@@ -114,8 +137,8 @@ Only when you're ready to pay for backups ($25/month).
 - [ ] https://business.facebook.com → **Create a business portfolio** named "Quiet Space Ltd". Use your business email. Turn on two-factor for everyone in the portfolio (**Settings → Security centre**).
 - [ ] Add the store's Facebook Page and Instagram professional account to the portfolio.
 - [ ] **Settings → Brand safety → Domains** → add `<domain>` → verify with the DNS TXT record in Cloudflare.
-- [ ] **Events Manager → Connect data → Web** → create a **pixel** for `<domain>` (newer screens call it a "dataset"). Paste its ID into Vercel (`NEXT_PUBLIC_META_PIXEL_ID`) and Railway (`META_PIXEL_ID`).
-- [ ] In the pixel: **Settings → Conversions API → Generate access token** (only people with developer access in the portfolio see this button). Paste it **straight into Railway** as `META_CAPI_ACCESS_TOKEN`. Then **Test events** → copy the test code into Railway **staging only** as `META_TEST_EVENT_CODE`.
+- [ ] **Events Manager → Connect data → Web** → create a **pixel** for `<domain>` (newer screens call it a "dataset"). Paste its ID into Vercel (`NEXT_PUBLIC_META_PIXEL_ID`) and Coolify (`META_PIXEL_ID`).
+- [ ] In the pixel: **Settings → Conversions API → Generate access token** (only people with developer access in the portfolio see this button). Paste it **straight into Coolify** (medusa-server and medusa-worker) as `META_CAPI_ACCESS_TOKEN`. Then **Test events** → copy the test code into Coolify **staging only** as `META_TEST_EVENT_CODE`.
 - [ ] Stop here; step 10 needs the product feed from the build.
 
 ## Step 10 · Meta: Shop and catalogue (35 min)
@@ -126,8 +149,8 @@ Only when you're ready to pay for backups ($25/month).
 ## Step 11 · TikTok: Business Center and pixel (30 min)
 - [ ] https://business.tiktok.com → create a **Business Center** for Quiet Space Ltd (needs a TikTok for Business login). Turn on two-factor.
 - [ ] Add the brand's TikTok account and create an **ad account** inside it (don't add a card or spend until a paid test is approved).
-- [ ] Ads Manager → **Tools → Events → Web events → Set up web events** → create a pixel for `<domain>`. Paste its ID into Vercel (`NEXT_PUBLIC_TIKTOK_PIXEL_ID`) and Railway (`TIKTOK_PIXEL_ID`).
-- [ ] In the pixel's settings → **Events API → Generate access token** → paste **straight into Railway** as `TIKTOK_EVENTS_API_ACCESS_TOKEN`. Test events code → Railway **staging only** as `TIKTOK_TEST_EVENT_CODE`.
+- [ ] Ads Manager → **Tools → Events → Web events → Set up web events** → create a pixel for `<domain>`. Paste its ID into Vercel (`NEXT_PUBLIC_TIKTOK_PIXEL_ID`) and Coolify (`TIKTOK_PIXEL_ID`).
+- [ ] In the pixel's settings → **Events API → Generate access token** → paste **straight into Coolify** (medusa-server and medusa-worker) as `TIKTOK_EVENTS_API_ACCESS_TOKEN`. Test events code → Coolify **staging only** as `TIKTOK_TEST_EVENT_CODE`.
 
 ## Step 12 · TikTok Shop Seller Center (45 min, then a wait for approval)
 - [ ] Have these ready first (open them in tabs, don't paste them in chat):
