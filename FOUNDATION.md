@@ -20,7 +20,7 @@
 - [ ] **F1-04** 🧑 Order silk samples from 3 suppliers by express courier (`stores/sleep/products.md` §sourcing) (30 m) (= L2-06)
 - [ ] **F1-05** 🧑 Business bank account once the certificate arrives (Tide / Starling / Monzo) (30 m)
 - [ ] **F1-06** 🧑 Create free accounts with a business email: Supabase, Railway, Vercel, Cloudflare. Add Claude-safe access (Claude gives the steps) (40 m)
-- [ ] **F1-07** 🤖 Scaffold the store as code in this repo: `store/backend` (Medusa v2), `store/storefront` (Next.js). Local dev runs, seed data from `products.md`
+- [x] **F1-07** 🤖 *(done 2026-12-06: PRs #1 storefront base, #6 Medusa backend merged; local dev + seed + 33 tests)* Scaffold the store as code in this repo: `store/backend` (Medusa v2), `store/storefront` (Next.js). Local dev runs, seed data from `products.md`
 - [ ] **F1-08** 🤖 Database schema for the data asset: orders, products, experiments, learnings, ad spend, rolls (`08-analytics-dashboards` §4b)
 - [ ] **F1-09** 🤖 Waitlist page (brand tokens from `brand.md`) + email capture into our DB + Klaviyo; deploy to Vercel
 - [ ] **F1-10** 🧑 Start organic posting: 3 short videos about silk/sleep rituals (AI label on where used) (60 m)
@@ -29,17 +29,17 @@
 - [ ] **F2-01** 🧑 **Decide the brand name**, buy the domain, claim handles (60 m) (= L2-04)
 - [ ] **F2-02** 🧑 Stripe account for Quiet Space Ltd (needs company + bank) (30 m)
 - [ ] **F2-03** 🧑 PayPal Business account (20 m)
-- [ ] **F2-04** 🤖 Storefront: homepage, product page, basket, checkout, from prototype v2 (`mockups/sleep-store/`)
+- [ ] **F2-04** 🤖 *(product page, basket, test checkout merged 2026-12-06, PRs #2–#3; homepage + Medusa wiring with A3)* Storefront: homepage, product page, basket, checkout, from prototype v2 (`mockups/sleep-store/`)
 - [ ] **F2-05** 🤖 Payments: Stripe (official module) + PayPal (vetted community plugin), test mode
 - [ ] **F2-06** 🤖 Dice-roll module: server-side roll on paid order, store result, automatic refund minus postage, thank-you page reveal, weekly audit query (`10-legal-ops` §2b)
 - [ ] **F2-07** 🤖 Order emails (Resend), UK shipping rates shown before checkout, 14-day returns flow
-- [ ] **F2-08** 🤖 Policies + promotion T&Cs drafts: returns (14 days, D-018), shipping, privacy, cookies, terms
+- [x] **F2-08** 🤖 *(drafts merged 2026-12-06, PR #4; legal review still F3-03)* Policies + promotion T&Cs drafts: returns (14 days, D-018), shipping, privacy, cookies, terms
 - [ ] **F2-09** 🧑 Review all pages on your phone; send fixes (45 m)
 - [ ] **F2-10** 🧑 Photograph samples (if arrived): unboxing, texture, set on a plain backdrop (45 m)
 - [ ] **F2-11** 🧑 Keep posting: 3–5 videos (60 m)
 
 ## WEEK 3 — Go live (owner ≈ 20 h)
-- [ ] **F3-01** 🤖 Production deploy: Railway (Medusa + Redis), Supabase (Postgres, backups on), Vercel (storefront), domain + SSL
+- [ ] **F3-01** 🤖 Production deploy: **Hetzner** (Medusa + Redis, D-032; was Railway), Supabase (Postgres, backups on), Vercel (storefront), domain + SSL
 - [ ] **F3-02** 🤖 Tracking: GA4, Meta pixel + CAPI, TikTok pixel + Events API, Google Merchant Center product feed
 - [ ] **F3-03** 🧑 One legal review of the dice-roll promotion + T&Cs (solicitor or Trading Standards) (45 m + their time)
 - [ ] **F3-04** 🧑 ICO registration + data protection fee (~£52) (15 m)

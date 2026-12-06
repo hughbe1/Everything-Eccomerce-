@@ -1,6 +1,6 @@
 # 01 · PROGRESS STATUS (living file: update at the end of every session)
 
-> Last updated: **2026-12-05** by the coordinator chat (the only chat that edits this file). Phase: **build, week 1 (Foundation)**.
+> Last updated: **2026-12-06** by the coordinator chat (the only chat that edits this file). Phase: **build, week 1 (Foundation)**.
 > Phase map: Planning ✅ → **Foundation build (3 weeks, `FOUNDATION.md`)** ⏳ → Soft launch (organic, waitlist) → G1 validation → paid micro-test → store #2.
 
 ## 1. Done ✅
@@ -19,34 +19,34 @@
 | Portfolio focus | Wellness niche: sleep → studio (fitness) → daily ritual | `02-WELLNESS-PORTFOLIO.md`, D-020/D-021 |
 
 ## 2. Build in progress ⏳
-### Open pull requests (draft, not merged)
-| PR | What | Branch → base | State |
-|---|---|---|---|
-| #1 | Storefront base (Next.js 16, design tokens, layout) | agent/storefront-scaffold → claude/affectionate-sagan-4fbj8v | Draft, waiting for owner OK to merge first |
-| #2 | Product page `/products/[handle]` | agent/product-page → agent/storefront-scaffold | Draft; retarget to main branch after #1 merges |
-| #3 | Basket, checkout, thank-you (Stripe test mode, dice preview mocked) | agent/checkout → agent/storefront-scaffold | Draft; retarget after #1 merges |
-#2 + #3 were test-merged together locally: no conflicts; lint, typecheck and build pass. No CI yet (A6 adds it).
-Merge order: #1 → #2, #3 → A7, A5, A6, A4 (when ready) → A1 → A2 → A3. Only with the owner's yes.
+### Merged (2026-12-06, owner OK)
+| PR | What |
+|---|---|
+| #1–#3 | Storefront: base + brand config, product page, basket + Stripe test checkout (mock catalogue until A3 wires Medusa) |
+| #4 | Content: draft policies (legal review pending), product copy, FAQ/about/delivery, SEO articles, emails, marketplace listings |
+| #6 | Medusa backend: UK region (GB, NI, JE, GG, IM), 0% VAT switch, `sleep` + paused `studio`/`ritual`/`sleep-tiktok-shop` channels, catalogue from one file, £69 Pair (kits) + £29 add-on (promotion), free delivery ≥ £35, feed-ready products, Stripe test mode. 16 unit + 17 integration tests pass (coordinator re-ran) |
 
-### Agent chats
-| Agent | Branch | Status (2026-12-05) |
+### Open / running
+| Agent | Branch / PR | Status (2026-12-06) |
 |---|---|---|
-| Coordinator | claude/affectionate-sagan-4fbj8v | Running: reviews, merges (with owner OK), keeps this file current |
-| A1 Backend (Medusa) | agent/backend | Running. Docker available (OrbStack) |
-| A6 Infra, CI & costs | agent/infra | Running |
-| A7 Content, legal & SEO | agent/content | Running |
-| A5 Data layer | agent/data | Not started (wave 1, when owner has review time) |
-| A4 Waitlist | agent/waitlist | Not started (wave 1, when owner has review time) |
-| A8 Inspiration research | agent/research | Running (started 2026-12-05): well-reviewed UK wellness competitors, TikTok Shop sleep bestsellers, suppliers behind them |
-| A2 Payments + dice | agent/payments | Not started (wave 2, after A1 merges) |
-| A3 Storefront completion | agent/storefront | Not started (wave 2, after A1, ideally after A2) |
-Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
+| A6 Infra, CI & costs | agent/infra · #5 (CI passing) | Reworking for Hetzner (D-032) + Metabase hosting |
+| A8 Inspiration research | agent/research · #7 | Round 2: parity scorecard, "be more like them" plan, ROAS benchmarks |
+| A5 Data + growth dashboards | agent/data | Running: analytics schema, importer, Metabase dashboards with sample data, ROAS-model tables |
+| A2 Payments + dice | agent/payments | Running |
+| A3 Storefront completion | agent/storefront | Running: Medusa wiring, homepage, consent + pixels, island postcodes |
+| A4 Waitlist | agent/waitlist | Running |
+| A9 Automation | agent/automation | Running: product pipeline → draft products in Medusa; content engine + compliance linter (niche-agnostic, bundles) |
+| A10 Sales channels | agent/channels | Running: Meta/Google feeds, TikTok Shop connector, Conversions API (all off until connected) |
+| A12 Opportunity scout | agent/opportunities | Running: impulse-buy bundle ideas in any niche (D-043) |
+| A11 Growth model (ROAS) | agent/growth-model | Not started: after A5 + A8 merge (prompt in handover/AGENT-PROMPTS.md) |
+Chat links: [A2](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:5cbab29f-3dd3-4135-90e0-f102acd10a8e) · [A3](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:3f341968-7e4a-42eb-8a4b-90cf8babe5ff) · [A4](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:b76137d8-cee8-46fb-a572-a62709726df0) · [A5](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:2e20dd0d-78f5-4fbf-8ad6-373f45591176) · [A6](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:launch:3441d45a9e18127701f18c92268259f441fdf3caa2190c8c7c1900eff30dbe4a) · [A8](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:e8b81d0d-875a-42b7-8cfc-d6a20772ffee) · [A9](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:98671728-e35c-44eb-aabc-d4aebd3f81b5) · [A10](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:49b03901-8763-477e-b266-c3bc54b4bfd5) · [A12](t3-thread://v2/463d6bf4-b4c9-4b53-ba7b-add7666de85a/mcp:7076e3e8-1994-4b29-ae88-b15eb99ed0bc)
+Merge order from here: #5 infra, #7 research, A5, A4 → A2 → A10, A9 → A3 → A11. Owner pace choice (2026-12-06): as many agents at once as possible; they pause at the usage limit and resume.
 
 ## 3. Next tasks
 | # | Task | Who | Time | Source |
 |---|---|---|---|---|
 | 1 | ✅ Open OrbStack once (done 2026-12-05; Docker works) | 🧑 | 5 m | A1 |
-| 2 | Merge storefront PRs #1, #2, #3 (say yes, coordinator merges) | 🧑 | 5 m | — |
+| 2 | Answer A1's small product questions: scrunchies one colour or mixed pack; pillowcase/Pair in 4 colours OK (D-036); who pays change-of-mind return postage (D-041) | 🧑 | 10 m | notes |
 | 3 | Verify identity with GOV.UK One Login | 🧑 | 20–30 m | F1-02 |
 | 4 | Register Quiet Space Ltd at Companies House (£100, SIC 47910) | 🧑 | 45 m | F1-03 |
 | 5 | Order silk samples (3 suppliers, express) | 🧑 | 30 m | F1-04 |
@@ -79,3 +79,4 @@ Prompts for the not-started agents: `handover/AGENT-PROMPTS.md`.
 | 2026-12-05 | Coordinator (T3) | Owner direction: sell on own store + Meta + TikTok Shop (D-028); model well-reviewed, sticky, clean competitors and TikTok Shop bestsellers (D-029); Higgsfield video-ad guide saved and parked (D-030); dice on own store only proposed (D-031). Agents briefed |
 | 2026-12-05 | Coordinator (T3) | Owner accepted D-031 (dice on own store only). Started A8 inspiration research (agent/research) |
 | 2026-12-05 | Coordinator (T3) | OrbStack set up (Docker). Owner chose Hetzner hosting from day 1 (D-032); A6 told to redo the deploy plan and cost sheet |
+| 2026-12-06 | Coordinator (T3) | Reviewed + merged PRs #1–#4 and #6 (owner OK). Started A2, A3, A4, A5, A9, A10, A12; A6 resumed after usage limit; A8 round 2. Logged D-033…D-043, L-010…L-017; ticked F1-07, F2-08. Removed old storefront worktrees |
