@@ -45,6 +45,17 @@ Also for the accountant (P0-06): while we're not VAT-registered, 20% import VAT 
 | L-0xx | 2026-12-05 | `store:sleep` `stage:product` | 🟨 Directional | The best-reviewed UK silk offers pair spec honesty (momme, certificate number, made-in) with long returns (Quince 4.8 / 9,015, 365 days), while the ad-heavy leaders use permanent "was" prices (Drowsy, Blissy, Panda) → our honest-price + spec block is a real differentiator | `research/inspiration/competitors.md` | Premium textile products |
 | L-0xx | 2026-12-05 | `store:sleep` `stage:sourcing` | ⚠️ Gotcha | Many silk factories set MOQ per colour or style (50–100), so 4 colours × 2 sizes can mean 200–400 units → ask "MOQ per colour, using your stock colours?" | `suppliers.md` §1 | Multi-colour launches |
 
+## 6. Round 2 (2026-12-06): what changed and new gaps
+- Added `parity.md`, `be-more-like-them.md`, `benchmarks.md` and `unit-economics.md` (summary in the README, "Round 2").
+- **"Us today"** comes from reading the branches of PRs #1–#4 and #6. A row marked P means built but not phone-tested, or planned. Re-mark the rows as features merge.
+- **Gaps:**
+  - No UK silk or bedding return-rate benchmark found (we use 5% with a 3–10% range).
+  - The primary IRP Commerce, Littledata and Klaviyo reports were reached only via secondary pages (confidence med/low in `benchmarks.md`).
+  - UK Meta and TikTok cost benchmarks are vendor pages with unclear methods.
+  - Competitor checkout steps and wallets are unknown: owner check 4 covers it.
+- **Proposed learning:** L-0xx · 2026-12-06 · `store:sleep` `stage:paid-ads` · ⚠️ Gotcha · With the dice and non-reclaimable import VAT, break-even ROAS is ~3.4 for the £88 set + add-on basket (mid quotes), against a typical first-purchase Meta ROAS of 1.0–1.5 for DTC brands. So paid tests should lead with the £24–29 silk products (break-even ~2.0), and the dice must lift CVR by ≥ 57% to pay for itself on paid traffic · `research/inspiration/unit-economics.md` · Any paid test before supplier prices are locked.
+- **Proposed decision:** D-0xx · 2026-12-06 · The first paid micro-test (D-008, £300 cap) advertises the curler, mask or bonnet, not the £59 set, until the set's landed cost is ≤ £21 · Break-even ROAS ~2.0 vs 3.4 · Set-first (D-010 hero) · After the first test or when quotes arrive · Proposed.
+
 ## 7. Parity score calculation (copy of the script behind `research/inspiration/parity.md` §2, 2026-12-06)
 Cells: Y = 1, P = 0.5, N = 0, ? = skipped. Update the rows, then run `python3 parity.py`.
 ```python

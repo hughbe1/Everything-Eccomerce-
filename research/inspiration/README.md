@@ -25,3 +25,19 @@ Scrunchies 3-pack (77) rides along as a basket add-on in the same order. The Ove
 | 2 | **Daranfang Silk** (Alibaba) | Ready-made 22 mm case + mask + scrunchies gift set at $17.90–23.53, MOQ 50, custom logo box: our set's closest match |
 | 3 | **Jiaxin Silk** (chinesesilk.com) | MOQ 50, samples in 7 days, 100 pcs in 7 days, logo and box. The fastest route to the 5 Jan launch |
 Ask all three to quote the curler, bonnet, mask and scrunchies too (one shipment). RFQ text: `suppliers.md` §5. Hair fallback: Pinghu Sinotex Yijia (curler, MOQ 10).
+
+## Round 2 (2026-12-06): how to become more like them, and better
+Files: `parity.md` (30 practices, parity score per competitor) · `be-more-like-them.md` (top 15 actions) · `benchmarks.md` (machine-readable table for A5's ROAS model) · `unit-economics.md` (break-even ROAS and max CPA).
+- **Parity:** we score **52/100** in absolute terms. Our parity vs each competitor:
+
+  | Panda | Quince | Slip | SILKE | Drowsy | Kitsch | Blissy |
+  |---|---|---|---|---|---|---|
+  | 66 | 60 | 57 | 50 | 48 | 42 | 38 |
+
+  - We already match the leaders on offer and store basics.
+  - The gap is proof and reach (reviews, creators, ads, TikTok Shop), which needs real customers, not faking.
+- **Ad maths:** with the dice, break-even ROAS is **~2.0 for the curler, mask and bonnet**, but **3.2–3.4 for the set, the Pair and the set + add-on basket** (mid quotes). Typical first-purchase Meta ROAS for DTC brands is **1.0–1.5** (agency datasets). So the first paid tests should go to the small silk products, and the dice EXP must prove it pays for itself.
+- **Top 3 actions:**
+  1. Send the RFQ with MOQ-per-colour (owner, 30 min).
+  2. Phone above-the-fold check vs Quince (owner, 30 min).
+  3. Trustpilot profile + creator list (owner, 45 min each).
