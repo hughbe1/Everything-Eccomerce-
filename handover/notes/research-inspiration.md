@@ -44,3 +44,61 @@ Also for the accountant (P0-06): while we're not VAT-registered, 20% import VAT 
 | L-0xx | 2026-12-05 | `store:all` `stage:tools` | ⚠️ Gotcha | TikTok Shop product pages don't load in this environment (JavaScript-rendered or geo-blocked), and admanage.ai mirrors Meta ad counts when the Ad Library is blocked → use the TikTok app for sold counts; treat mirrored ad counts as third-party | Fetch attempts 2026-12-05 | Competitor and TikTok research |
 | L-0xx | 2026-12-05 | `store:sleep` `stage:product` | 🟨 Directional | The best-reviewed UK silk offers pair spec honesty (momme, certificate number, made-in) with long returns (Quince 4.8 / 9,015, 365 days), while the ad-heavy leaders use permanent "was" prices (Drowsy, Blissy, Panda) → our honest-price + spec block is a real differentiator | `research/inspiration/competitors.md` | Premium textile products |
 | L-0xx | 2026-12-05 | `store:sleep` `stage:sourcing` | ⚠️ Gotcha | Many silk factories set MOQ per colour or style (50–100), so 4 colours × 2 sizes can mean 200–400 units → ask "MOQ per colour, using your stock colours?" | `suppliers.md` §1 | Multi-colour launches |
+
+## 7. Parity score calculation (copy of the script behind `research/inspiration/parity.md` §2, 2026-12-06)
+Cells: Y = 1, P = 0.5, N = 0, ? = skipped. Update the rows, then run `python3 parity.py`.
+```python
+B=["Quince","Drowsy","Kitsch","Blissy","Slip","Panda","SILKE","Us"]
+# id, weight, Quince, Drowsy, Kitsch, Blissy, Slip, Panda, SILKE, Us
+R=[
+("P1",2,"Y","?","N","P","?","?","?","Y"),
+("P2",1,"Y","?","N","?","?","?","?","P"),
+("P3",2,"Y","?","?","?","?","?","?","P"),
+("P4",3,"Y","Y","Y","Y","Y","Y","Y","Y"),
+("P5",2,"P","N","Y","Y","Y","N","Y","P"),
+("P6",1,"Y","Y","Y","Y","Y","?","?","P"),
+("O1",3,"Y","N","?","?","Y","Y","N","Y"),
+("O2",3,"Y","Y","Y","Y","Y","Y","Y","Y"),
+("O3",2,"Y","Y","?","?","?","Y","?","N"),
+("O4",1,"N","?","?","?","Y","Y","Y","P"),
+("O5",2,"N","Y","Y","?","Y","?","Y","Y"),
+("O6",2,"Y","N","Y","Y","?","Y","?","Y"),
+("T1",3,"Y","Y","Y","Y","Y","Y","N","N"),
+("T2",2,"N","Y","Y","Y","?","Y","Y","N"),
+("T4",3,"Y","N","Y","Y","N","?","Y","N"),
+("T5",2,"N","Y","Y","Y","Y","?","Y","N"),
+("T6",2,"Y","P","N","N","Y","?","P","Y"),
+("U1",3,"Y","Y","?","N","Y","Y","Y","Y"),
+("U2",2,"Y","?","?","?","?","?","?","Y"),
+("U3",3,"Y","?","?","?","?","?","?","P"),
+("U4",2,"?","?","?","?","?","?","?","P"),
+("U6",2,"P","N","P","N","P","N","Y","Y"),
+("M1",3,"Y","Y","Y","Y","Y","?","Y","N"),
+("M2",2,"?","?","Y","Y","?","?","?","P"),
+("M3",3,"P","N","Y","Y","Y","?","Y","N"),
+("M5",3,"?","?","Y","?","Y","?","?","P"),
+("M6",1,"Y","?","?","Y","?","?","Y","P"),
+("R1",2,"?","?","?","?","?","?","?","N"),
+("R2",2,"Y","Y","Y","Y","Y","?","Y","P"),
+("R3",1,"N","Y","Y","Y","Y","?","Y","N"),
+]
+v={"Y":1,"P":0.5,"N":0}
+print("rows",len(R))
+# brand's own coverage score (known rows only)
+for j,b in enumerate(B):
+  num=den=0;known=0
+  for r in R:
+    s=r[2+j]
+    if s=="?": continue
+    num+=r[1]*v[s];den+=r[1];known+=1
+  print(f"{b}: self-score {100*num/den:.0f} on {known}/{len(R)} known rows")
+# our parity vs each competitor: over rows competitor does (Y or P weighted)
+for j,b in enumerate(B[:-1]):
+  num=den=0
+  for r in R:
+    s=r[2+j]
+    if s in("Y","P"):
+      w=r[1]*v[s]; den+=w; num+=w*v[r[-1]]
+  print(f"Us vs {b}: parity {100*num/den:.0f}")
+num=sum(r[1]*v[r[-1]] for r in R); den=sum(r[1] for r in R); print("Us absolute",round(100*num/den))
+```
