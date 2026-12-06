@@ -1,0 +1,47 @@
+# Local analytics database + Metabase (open source) for previewing the dashboards.
+# Production hosting is A6's call (Hetzner, D-032). Nothing here is used in production.
+#
+# From data/:   npm run db:up          (Postgres only, for the importer and tests)
+#               npm run dashboards:up  (Postgres + Metabase on http://localhost:3030)
+# Works with `docker compose` and the older `docker-compose` (scripts/compose.sh picks one).
+name: qs-analytics
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: analytics
+      POSTGRES_PASSWORD: analytics   # local-only throwaway password, not a secret
+      POSTGRES_DB: analytics
+    ports:
+      - "${ANALYTICS_PG_PORT:-5434}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analytics"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  metabase:
+    image: metabase/metabase:v0.57.6
+    profiles: ["dashboards"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+      MB_ANON_TRACKING_ENABLED: "false"
+      MB_CHECK_FOR_UPDATES: "false"
+    ports:
+      - "${METABASE_PORT:-3030}:3000"
+    volumes:
+      - mbdata:/metabase-data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:3000/api/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  pgdata:
+  mbdata:
