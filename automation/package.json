@@ -1,0 +1,28 @@
+{
+  "name": "everything-ecommerce-automation",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Product pipeline (score, unit economics, draft products in Medusa) and content engine (briefs, scripts, prompts, compliance linter) for every store.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "products:check": "node src/cli/products.ts check",
+    "products:score": "node src/cli/products.ts score",
+    "products:push": "node src/cli/products.ts push",
+    "content:brief": "node src/cli/content.ts brief",
+    "content:generate": "node src/cli/content.ts generate",
+    "content:lint": "node src/cli/content.ts lint",
+    "content:approve": "node src/cli/content.ts approve",
+    "content:posted": "node src/cli/content.ts posted",
+    "content:week": "node src/cli/content.ts week",
+    "weekly": "node src/cli/products.ts score && node src/cli/content.ts week",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
