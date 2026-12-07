@@ -7,10 +7,10 @@ import styles from "./product.module.css";
 
 // Swatch fills for colour values. Product data, not brand tokens; unknown colours fall back to a plain chip.
 const SWATCHES: Record<string, string> = {
-  Champagne: "#D8C7AE",
+  Champagne: "#E2C9A0",
   Midnight: "#1E2A44",
   Mist: "#C9CDD1",
-  Oat: "#D9CDB8",
+  Oat: "#BFB29C",
 };
 
 export function OptionPicker({

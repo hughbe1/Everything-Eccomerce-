@@ -299,6 +299,9 @@ export function CheckoutForm({ methods, stripeKey }: { methods: PaymentMethod[];
         </ul>
         {shown.isGift && <p className={styles.sub}>Gift order: handwritten card, prices hidden on the delivery note.</p>}
         <Totals cart={shown} totalLabel="Total to pay" />
+        {island && step.kind === "details" && (
+          <p className={styles.sub}>Delivery to {country.name} is confirmed when you continue.</p>
+        )}
         <Link href="/cart" className={styles.linkBtn}>
           Edit bag
         </Link>

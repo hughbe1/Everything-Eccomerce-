@@ -1,31 +1,45 @@
-# Storefront (Next.js)
+# Storefront (Next.js 16 + Medusa Store API)
 
-One codebase, themed per brand (`brands/<store>.ts`). Sleep is the only active brand.
+One codebase, themed per brand (`brands/<store>.ts`). Sleep is the only active brand. Medusa is the source of truth
+for products, prices, promotions, delivery and orders (D-014); the storefront never prices anything itself.
 
 ## Run it
 ```sh
-cd store/storefront
+# 1. Backend (see store/backend/README.md)
+cd store && docker-compose up -d && cd backend && npm install && npm run local
+npm run keys            # copy the "Evenfall storefront (sleep)" key
+
+# 2. Storefront
+cd ../storefront
+cp .env.example .env.local   # set MEDUSA_BACKEND_URL and MEDUSA_PUBLISHABLE_KEY
 npm install
-npm run dev        # http://localhost:3000
-npm run lint && npm run typecheck && npm run build
+npm run dev             # http://localhost:3000
+npm run lint && npm run typecheck && npm test && npm run build
 ```
-Node ≥ 22. Copy `.env.example` to `.env.local` to change the brand name or store.
+Node ≥ 22. Without the Medusa env vars the site still builds (CI), with an empty shop.
 
 ## How it is put together
-| Path | What | Notes |
-|---|---|---|
-| `brands/sleep.ts` | Brand name token, announcement, shipping rules, promotion copy | No brand values in components |
-| `lib/catalog.ts` | **Mock** products shaped like Medusa product → options → variants | Swap for the Medusa store API once agent A1's backend exists |
-| `lib/cart.tsx` | Shared basket (`useCart()`), client-side + localStorage | Prices are re-read from the catalog, never from storage |
-| `lib/shipping.ts`, `lib/money.ts` | Shipping rule (free over £35, else £3.95) and GBP formatting | All money is integer pence |
-| `app/globals.css` | Design tokens and shared components from `mockups/sleep-store/index.html` | Light and dark mode |
-
-## Parallel work: who owns what
-Two branches build on this scaffold at the same time. To avoid conflicts each stays in its own paths.
-
-| Branch | Owns |
+| Path | What |
 |---|---|
-| `agent/product-page` | `app/products/**`, `components/product/**` |
-| `agent/checkout` | `app/cart/**`, `app/checkout/**`, `app/thank-you/**`, `app/api/checkout/**`, `components/checkout/**`, `lib/payments/**` |
+| `lib/medusa.ts` | Server-only Store API client (publishable key → `sleep` sales channel) |
+| `lib/catalog.ts` | Products and region from Medusa, cached with `use cache` (1 min) |
+| `lib/cart-server.ts`, `lib/actions/cart.ts` | Medusa cart in an httpOnly cookie (`ef_cart`); Server Actions add/update lines. Medusa applies the £29 add-on promotion and picks the delivery zone |
+| `lib/actions/checkout.ts`, `lib/payment-methods.ts` | Details → payment session (Stripe Payment Element, or Medusa's test provider outside production) → cart completed into a Medusa order |
+| `app/checkout/complete/route.ts` | Return URL for Stripe redirect methods (3-D Secure, Klarna) |
+| `lib/payments/dice.ts` | Dice roll for /thank-you: labelled preview until `DICE_API=true` switches to A2's `GET /store/dice/:order_id` |
+| `lib/consent.ts`, `components/ConsentBanner.tsx`, `components/Pixels.tsx` | Consent banner; Meta/TikTok pixels only after advertising consent; UTM capture |
+| `lib/analytics.ts` | Events to `window.dataLayer` (view_item, add_to_cart, begin_checkout, purchase, dice_roll), each with an `event_id` |
+| `lib/content.ts`, `scripts/sync-content.mjs` | Renders `content/policies` and `content/pages` (A7); copied into `generated/content.json` before dev/build |
+| `proxy.ts` | Real 404 status for unknown products, policies and pages |
+| `components/product/delivery.ts` | Delivery estimate: 2pm UK cut-off, weekends and England & Wales bank holidays |
+| `brands/sleep.ts` | Brand name, delivery copy, promotion terms and dates, offers |
+| `tests/*.test.mts` | `npm test` (Node's test runner): delivery dates, postcodes |
 
-Shared files (`lib/*`, `brands/*`, `app/globals.css`, `app/layout.tsx`, `components/Header.tsx`, `components/Footer.tsx`): **add only, don't change existing behaviour**. If you need a real change there, note it in the PR description.
+## Environment
+Every variable is listed by name in `.env.example`. Notes:
+- `ALLOW_TEST_ORDERS` and the Stripe key are read at **build** time for the checkout shell, so set them before `npm run build`.
+- `CONTENT_STRICT=true` makes the build fail while any `{{PLACEHOLDER}}` in content/ is unfilled. Turn it on for the launch build.
+- `NEXT_PUBLIC_ALLOW_INDEXING=false` on staging so robots.txt blocks crawlers.
+
+## Screenshots
+`docs/screenshots/` (desktop 1440 px and phone 390 px, made against the local backend on 2026-12-07).
