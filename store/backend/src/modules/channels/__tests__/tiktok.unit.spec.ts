@@ -98,6 +98,7 @@ describe("TikTok Shop order plan (recorded fixtures)", () => {
 
   it("is off unless the flag and all credentials are set", () => {
     expect(tiktokShopConfig({}).enabled).toBe(false)
-    expect(tiktokShopConfig({ TIKTOK_SHOP_ENABLED: "true", TIKTOK_SHOP_APP_KEY: "k" })).toMatchObject({ enabled: false, missing: ["TIKTOK_SHOP_APP_SECRET", "TIKTOK_SHOP_ACCESS_TOKEN", "TIKTOK_SHOP_SHOP_CIPHER"] })
+    expect(tiktokShopConfig({ TIKTOK_SHOP_ENABLED: "true", TIKTOK_SHOP_APP_KEY: "k" })).toMatchObject({ enabled: false, missing: ["TIKTOK_SHOP_APP_SECRET"] })
+    expect(tiktokShopConfig({ TIKTOK_SHOP_ENABLED: "true", TIKTOK_SHOP_APP_KEY: "k", TIKTOK_SHOP_APP_SECRET: "s" }).enabled).toBe(true)
   })
 })

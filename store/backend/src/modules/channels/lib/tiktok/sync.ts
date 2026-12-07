@@ -12,6 +12,7 @@ import type ChannelsModuleService from "../../service"
 import { tiktokShopConfig, TikTokShopConfig } from "../flags"
 import { loadChannelProducts } from "../load-products"
 import { Fetch, TikTokOrder, TikTokShopClient } from "./client"
+import { withStoredAuth } from "./auth"
 import { planOrder, VariantRef } from "./mapping"
 
 const CHANNEL = "tiktok_shop"
@@ -27,7 +28,8 @@ export type OrderResult = { order: string; result: string; reason?: string; medu
 export type SyncDeps = { config?: TikTokShopConfig; fetch?: Fetch; now?: () => number }
 
 export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
-  const config = deps.config ?? tiktokShopConfig()
+  // Copy: the stored access token and shop cipher are filled in by ready().
+  const config = { ...(deps.config ?? tiktokShopConfig()) }
   const now = deps.now ?? Date.now
   const client = new TikTokShopClient(config, deps.fetch, now)
   const service = container.resolve<ChannelsModuleService>(CHANNELS_MODULE)
@@ -37,6 +39,14 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
   async function alert(kind: string, ref: string | null, message: string) {
     logger.warn(`[tiktok-shop] ${kind}${ref ? ` ${ref}` : ""}: ${message}`)
     await service.alert(CHANNEL, kind, ref, message)
+  }
+
+  /** Token + shop cipher from env or the authorisation callback; alerts once if the shop isn't connected. */
+  async function ready(): Promise<boolean> {
+    Object.assign(config, await withStoredAuth(service, config))
+    if (config.accessToken && config.shopCipher) return true
+    await alert("not_authorised", null, "TikTok Shop is switched on but the shop isn't authorised yet: open the app's authorisation link (owner checklist step 4).")
+    return false
   }
 
   async function channelInfo() {
@@ -182,7 +192,7 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
     processOrder,
 
     async processOrderIds(ids: string[]) {
-      if (!config.enabled || !ids.length) return []
+      if (!config.enabled || !ids.length || !(await ready())) return []
       const skus = await variantsBySku()
       const orders = await client.getOrders(ids)
       const out: OrderResult[] = []
@@ -193,6 +203,7 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
     /** Catch-up: every order updated since the last run (missed webhooks, held orders after a fix). */
     async importOrders() {
       if (!config.enabled) return { skipped: "TikTok Shop is off" }
+      if (!(await ready())) return { skipped: "TikTok Shop not authorised" }
       const nowS = Math.floor(now() / 1000)
       const cursor = (await service.getState<{ t: number }>(ORDERS_CURSOR))?.t ?? nowS - FIRST_RUN_LOOKBACK_S
       const orders = await client.searchOrders(cursor - OVERLAP_S, nowS)
@@ -210,6 +221,7 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
     /** Medusa -> TikTok: available stock in the TikTok channel, only for SKUs whose number changed. */
     async pushStock(force = false) {
       if (!config.pushStock) return { skipped: "Stock push is off" }
+      if (!(await ready())) return { skipped: "TikTok Shop not authorised" }
       const ch = await channelInfo()
       const ours = await variantsBySku()
       const availability = await getVariantAvailability(query, { variant_ids: [...ours.values()].map((v) => v.id), sales_channel_id: ch.id })
@@ -239,6 +251,7 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
      */
     async syncListings() {
       if (!config.pushListings) return { skipped: "Listing sync is off" }
+      if (!(await ready())) return { skipped: "TikTok Shop not authorised" }
       const { products } = await loadChannelProducts(container, config.channel)
       const ourPrice = new Map<string, { amount: number; currency: string; handle: string }>()
       for (const p of products)
@@ -274,6 +287,7 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
     /** Medusa shipment -> TikTok: tracking number for a self-shipped TikTok order. */
     async pushTracking(fulfillmentId: string) {
       if (!config.enabled) return { skipped: "TikTok Shop is off" }
+      if (!(await ready())) return { skipped: "TikTok Shop not authorised" }
       const { data } = await query.graph({
         entity: "fulfillment",
         fields: ["id", "labels.tracking_number", "order.id", "order.metadata"],
@@ -306,6 +320,7 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
      */
     async mirrorReturns() {
       if (!config.enabled) return { skipped: "TikTok Shop is off" }
+      if (!(await ready())) return { skipped: "TikTok Shop not authorised" }
       const nowS = Math.floor(now() / 1000)
       const cursor = (await service.getState<{ t: number }>(RETURNS_CURSOR))?.t ?? nowS - FIRST_RUN_LOOKBACK_S
       const returns = await client.searchReturns(cursor - OVERLAP_S, nowS)

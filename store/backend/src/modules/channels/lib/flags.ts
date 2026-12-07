@@ -25,6 +25,11 @@ export function feedConfig(env: Env = process.env): FeedConfig {
   }
 }
 
+/**
+ * TikTok Shop is on when the flag and the app key + secret are set. The shop's access token and
+ * shop cipher come from env (TIKTOK_SHOP_ACCESS_TOKEN / _SHOP_CIPHER) or, preferably, from the
+ * authorisation callback, which stores and refreshes them in the database (lib/tiktok/auth.ts).
+ */
 export type TikTokShopConfig = {
   enabled: boolean
   appKey: string
@@ -41,14 +46,14 @@ export type TikTokShopConfig = {
   pushListings: boolean
   pushStock: boolean
   missing: string[]
+  /** Optional CSRF guard for the authorisation callback (/hooks/tiktok-shop/auth?state=...). */
+  authState: string
 }
 
 export function tiktokShopConfig(env: Env = process.env): TikTokShopConfig {
   const required = {
     TIKTOK_SHOP_APP_KEY: env.TIKTOK_SHOP_APP_KEY,
     TIKTOK_SHOP_APP_SECRET: env.TIKTOK_SHOP_APP_SECRET,
-    TIKTOK_SHOP_ACCESS_TOKEN: env.TIKTOK_SHOP_ACCESS_TOKEN,
-    TIKTOK_SHOP_SHOP_CIPHER: env.TIKTOK_SHOP_SHOP_CIPHER,
   }
   const missing = Object.entries(required)
     .filter(([, v]) => !v)
@@ -69,6 +74,7 @@ export function tiktokShopConfig(env: Env = process.env): TikTokShopConfig {
     pushListings: enabled && on(env.TIKTOK_SHOP_PUSH_LISTINGS),
     pushStock: enabled && on(env.TIKTOK_SHOP_PUSH_STOCK),
     missing,
+    authState: env.TIKTOK_SHOP_AUTH_STATE ?? "",
   }
 }
 

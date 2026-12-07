@@ -9,6 +9,7 @@ import { seedStore } from "../../src/lib/seed-store"
 import { CHANNELS_MODULE } from "../../src/modules/channels"
 import { tiktokShopConfig } from "../../src/modules/channels/lib/flags"
 import { connector } from "../../src/modules/channels/lib/tiktok/sync"
+import { exchangeAuthCode, refreshIfDue } from "../../src/modules/channels/lib/tiktok/auth"
 import order from "../../src/modules/channels/__tests__/fixtures/tiktok-order-awaiting-shipment.json"
 import unknownSku from "../../src/modules/channels/__tests__/fixtures/tiktok-order-unknown-sku.json"
 import webhook from "../../src/modules/channels/__tests__/fixtures/tiktok-webhook-order-status.json"
@@ -174,6 +175,40 @@ medusaIntegrationTestRunner({
         expect(o.metadata.tiktok_returns).toEqual([expect.objectContaining({ return_id: "ret-1", refund: "39.00", skus: ["SLP-CASE-MIST-STAN"] })])
         const service: any = getContainer().resolve(CHANNELS_MODULE)
         expect((await service.listChannelAlerts({ kind: "return_incoming" })).map((a: any) => a.ref)).toEqual(["ret-1"])
+      })
+
+      it("connects through the authorisation callback flow, stores the token + cipher, and refreshes before expiry", async () => {
+        const { TIKTOK_SHOP_ACCESS_TOKEN, TIKTOK_SHOP_SHOP_CIPHER, ...withoutTokens } = ENV
+        const cfg = tiktokShopConfig(withoutTokens)
+        const service: any = getContainer().resolve(CHANNELS_MODULE)
+        const api = fakeApi({ [order.id]: order })
+
+        expect(await connector(getContainer(), { config: cfg, fetch: api.fetch }).importOrders()).toEqual({ skipped: "TikTok Shop not authorised" })
+        expect((await service.listChannelAlerts({ kind: "not_authorised" })).length).toBe(1)
+
+        const nowS = 1765065600
+        const authFetch = async (url: string, init?: any) => {
+          if (url.includes("/api/v2/token/get")) return { status: 200, json: async () => ({ code: 0, data: { access_token: "stored-token", access_token_expire_in: nowS + 7 * 86400, refresh_token: "r1", refresh_token_expire_in: nowS + 60 * 86400 } }) }
+          if (url.includes("/api/v2/token/refresh")) return { status: 200, json: async () => ({ code: 0, data: { access_token: "fresh-token", access_token_expire_in: nowS + 14 * 86400, refresh_token: "r2", refresh_token_expire_in: nowS + 60 * 86400 } }) }
+          if (url.includes("/authorization/202309/shops")) {
+            expect(init.headers["x-tts-access-token"]).toBe("stored-token")
+            expect(new URL(url).searchParams.get("shop_cipher")).toBeNull()
+            return { status: 200, json: async () => ({ code: 0, data: { shops: [{ id: "shop1", name: "Evenfall UK", region: "GB", cipher: "stored-cipher" }] } }) }
+          }
+          return api.fetch(url, init)
+        }
+        expect(await exchangeAuthCode(service, cfg, "auth-code", authFetch as any)).toMatchObject({ shop_cipher: "stored-cipher", shop_name: "Evenfall UK" })
+
+        const calls: any[] = []
+        const recording = async (url: string, init?: any) => (calls.push({ url, init }), authFetch(url, init))
+        await connector(getContainer(), { config: cfg, fetch: recording as any }).importOrders()
+        expect(await tiktokOrders()).toHaveLength(1)
+        expect(calls[0].init.headers["x-tts-access-token"]).toBe("stored-token")
+        expect(new URL(calls[0].url).searchParams.get("shop_cipher")).toBe("stored-cipher")
+
+        expect(await refreshIfDue(service, cfg, authFetch as any, (nowS + 1 * 86400) * 1000)).toBe(false) // 6 days left
+        expect(await refreshIfDue(service, cfg, authFetch as any, (nowS + 6 * 86400) * 1000)).toBe(true) // 1 day left
+        expect(await service.getState("tiktok_shop.auth")).toMatchObject({ access_token: "fresh-token", refresh_token: "r2", shop_cipher: "stored-cipher" })
       })
 
       it("listing sync pushes the store price to a TikTok SKU that differs and flags unlisted products", async () => {
