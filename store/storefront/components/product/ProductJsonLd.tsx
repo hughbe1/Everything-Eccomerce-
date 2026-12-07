@@ -1,20 +1,14 @@
 // Product structured data (schema.org/Product). No aggregateRating: we have no reviews.
 import type { Product } from "@/lib/catalog";
 import { brand } from "@/lib/brand";
-
-/** Absolute URL when NEXT_PUBLIC_SITE_URL is set (needed for rich results), else a root-relative path. */
-export function siteUrl(path: string): string {
-  const base = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-  return base ? `${base}${path}` : path;
-}
+import { siteUrl } from "@/lib/site";
 
 export function ProductJsonLd({ product }: { product: Product }) {
   const prices = product.variants.map((v) => v.pricePence);
   const low = Math.min(...prices, product.pricePence);
   const high = Math.max(...prices, product.pricePence);
   const url = siteUrl(`/products/${product.handle}`);
-  // Mock catalog has no stock levels yet; switch to the Medusa inventory status when the backend lands.
-  const availability = "https://schema.org/InStock";
+  const availability = product.variants.some((v) => v.inStock) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
 
   const offers =
     low === high
@@ -35,7 +29,8 @@ export function ProductJsonLd({ product }: { product: Product }) {
     name: product.title,
     description: product.description,
     image: siteUrl(product.image.src),
-    sku: product.id,
+    sku: product.variants[0]?.sku ?? product.id,
+    ...(product.material ? { material: product.material } : {}),
     brand: { "@type": "Brand", name: brand.name },
     offers: { ...offers, itemCondition: "https://schema.org/NewCondition" },
   };

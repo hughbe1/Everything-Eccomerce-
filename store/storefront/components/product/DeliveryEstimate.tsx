@@ -10,7 +10,7 @@ import styles from "./product.module.css";
 const noSubscribe = () => () => {};
 
 function snapshot(): string {
-  const { dispatchToday, arrival } = estimateDelivery(new Date(), brand.shipping.dispatchCutoffHour);
+  const { dispatchToday, arrival } = estimateDelivery(new Date(), brand.shipping.dispatchCutoffHour, brand.shipping.transitWorkingDays);
   return `${dispatchToday ? "1" : "0"}|${formatArrival(arrival, brand.locale)}`;
 }
 

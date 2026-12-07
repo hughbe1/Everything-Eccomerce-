@@ -1,8 +1,8 @@
 "use client";
 import { useEffect } from "react";
 import { useCart } from "@/lib/cart";
-import { pounds, pushEcommerce } from "./analytics";
-import type { OrderSummary } from "@/lib/payments/types";
+import { pounds, track } from "@/lib/analytics";
+import type { OrderView } from "@/lib/cart-server";
 
 function once(key: string): boolean {
   try {
@@ -14,34 +14,31 @@ function once(key: string): boolean {
   return true;
 }
 
-/** Runs once per confirmed order: clears the basket and pushes the purchase event. */
-export function ThankYouEffects({ order }: { order: OrderSummary }) {
-  const { count, clear } = useCart();
+/**
+ * Runs once per confirmed order: forgets the local basket copy and pushes `purchase` (event_id = Medusa order id,
+ * which A10's server-side Conversions API uses too, so Meta/TikTok de-duplicate) and `dice_roll`.
+ */
+export function ThankYouEffects({ order, dice }: { order: OrderView; dice: { roll: number; won: boolean; preview: boolean } | null }) {
+  const { clear } = useCart();
 
   useEffect(() => {
-    if (!once(`purchase-sent:${order.orderId}`)) return;
-    pushEcommerce({
+    clear();
+    if (!once(`purchase-sent:${order.id}`)) return;
+    track({
       event: "purchase",
-      ecommerce: {
-        transaction_id: order.orderId,
-        currency: "GBP",
-        value: pounds(order.subtotalPence),
-        shipping: pounds(order.shippingPence),
-        items: order.lines.map((l) => ({
-          item_id: l.variantId ?? l.title,
-          item_name: l.title,
-          item_variant: l.variantTitle,
-          price: pounds(l.amountPence / Math.max(1, l.quantity)),
-          quantity: l.quantity,
-        })),
-      },
+      transaction_id: order.id,
+      value: pounds(order.itemTotalPence),
+      shipping: pounds(order.shippingPence),
+      items: order.lines.map((l) => ({
+        item_id: l.variantId ?? l.title,
+        item_name: l.title,
+        item_variant: l.variantTitle,
+        price: pounds(l.totalPence / Math.max(1, l.quantity)),
+        quantity: l.quantity,
+      })),
     });
-  }, [order]);
-
-  // The basket loads from storage after mount, so wait until it has items, then clear it once.
-  useEffect(() => {
-    if (count > 0 && once(`basket-cleared:${order.orderId}`)) clear();
-  }, [count, clear, order.orderId]);
+    if (dice) track({ event: "dice_roll", transaction_id: order.id, ...dice });
+  }, [order, dice, clear]);
 
   return null;
 }

@@ -1,108 +1,104 @@
 "use client";
-// Shared basket state. Client-side only until Medusa carts exist (agent A1).
-// Lines store variantId + quantity; prices are always re-read from the catalog, never trusted from storage.
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { getVariant, type Product, type Variant } from "@/lib/catalog";
-import { shippingFor } from "@/lib/shipping";
-
-export type CartLine = { variantId: string; quantity: number; isGift?: boolean };
-export type ResolvedLine = CartLine & { product: Product; variant: Variant; lineTotalPence: number };
+// Shared basket state. The basket itself is a Medusa cart (id in an httpOnly cookie); this context only
+// mirrors what the server returns. Every price comes from Medusa through the Server Actions.
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useTransition } from "react";
+import {
+  addToCartAction,
+  getCartAction,
+  setGiftAction,
+  setQuantityAction,
+} from "@/lib/actions/cart";
+import { getAttribution } from "@/lib/attribution";
+import { getConsent } from "@/lib/consent";
+import type { CartResult, CartView } from "@/lib/cart-types";
 
 type CartState = {
-  lines: ResolvedLine[];
+  cart: CartView | null;
+  /** false until the first server read finishes, so pages can show a loading state instead of "empty". */
+  ready: boolean;
+  pending: boolean;
+  error: string | null;
   count: number;
-  subtotalPence: number;
-  shippingPence: number;
-  totalPence: number;
-  addItem: (variantId: string, quantity?: number, opts?: { isGift?: boolean }) => void;
-  setQuantity: (variantId: string, quantity: number) => void;
-  removeItem: (variantId: string) => void;
+  addItems: (lines: { variantId: string; quantity: number }[], opts?: { isGift?: boolean }) => Promise<boolean>;
+  setQuantity: (lineId: string, quantity: number) => void;
+  removeLine: (lineId: string) => void;
+  setGift: (isGift: boolean) => void;
+  /** Forget the local copy after an order completes (the server already dropped the cart cookie). */
   clear: () => void;
+  replace: (cart: CartView | null) => void;
 };
 
-const STORAGE_KEY = "storefront.cart.v1";
 const CartContext = createContext<CartState | null>(null);
 
-function load(): CartLine[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((l) => getVariant(l?.variantId)) : [];
-  } catch {
-    return [];
-  }
-}
-
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [raw, setRaw] = useState<CartLine[]>([]);
+  const [cart, setCart] = useState<CartView | null>(null);
   const [ready, setReady] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
 
   useEffect(() => {
-    // Read storage after mount so server and client markup match.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setRaw(load());
-    setReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!ready) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
-    } catch {
-      /* storage unavailable: basket lasts for this tab only */
-    }
-  }, [raw, ready]);
-
-  const addItem = useCallback((variantId: string, quantity = 1, opts?: { isGift?: boolean }) => {
-    if (!getVariant(variantId)) return;
-    setRaw((prev) => {
-      const existing = prev.find((l) => l.variantId === variantId);
-      if (existing) {
-        return prev.map((l) =>
-          l.variantId === variantId
-            ? { ...l, quantity: l.quantity + quantity, isGift: opts?.isGift ?? l.isGift }
-            : l,
-        );
-      }
-      return [...prev, { variantId, quantity, isGift: opts?.isGift }];
+    let live = true;
+    getCartAction().then((res) => {
+      if (!live) return;
+      setCart(res.cart);
+      setReady(true);
     });
-  }, []);
-
-  const setQuantity = useCallback((variantId: string, quantity: number) => {
-    setRaw((prev) =>
-      quantity <= 0
-        ? prev.filter((l) => l.variantId !== variantId)
-        : prev.map((l) => (l.variantId === variantId ? { ...l, quantity } : l)),
-    );
-  }, []);
-
-  const removeItem = useCallback((variantId: string) => {
-    setRaw((prev) => prev.filter((l) => l.variantId !== variantId));
-  }, []);
-
-  const clear = useCallback(() => setRaw([]), []);
-
-  const value = useMemo<CartState>(() => {
-    const lines = raw.flatMap((l) => {
-      const found = getVariant(l.variantId);
-      return found
-        ? [{ ...l, ...found, lineTotalPence: found.variant.pricePence * l.quantity }]
-        : [];
-    });
-    const subtotalPence = lines.reduce((s, l) => s + l.lineTotalPence, 0);
-    const shippingPence = shippingFor(subtotalPence);
-    return {
-      lines,
-      count: lines.reduce((s, l) => s + l.quantity, 0),
-      subtotalPence,
-      shippingPence,
-      totalPence: subtotalPence + shippingPence,
-      addItem,
-      setQuantity,
-      removeItem,
-      clear,
+    return () => {
+      live = false;
     };
-  }, [raw, addItem, setQuantity, removeItem, clear]);
+  }, []);
+
+  const apply = useCallback((res: CartResult) => {
+    if (res.ok) {
+      setCart(res.cart);
+      setError(null);
+    } else {
+      setError(res.error);
+    }
+    return res.ok;
+  }, []);
+
+  const addItems = useCallback(
+    async (lines: { variantId: string; quantity: number }[], opts?: { isGift?: boolean }) => {
+      const res = await addToCartAction({
+        lines,
+        isGift: opts?.isGift,
+        attribution: getAttribution(),
+        adConsent: getConsent().advertising,
+      });
+      setReady(true);
+      return apply(res);
+    },
+    [apply],
+  );
+
+  const setQuantity = useCallback(
+    (lineId: string, quantity: number) => startTransition(async () => void apply(await setQuantityAction(lineId, quantity))),
+    [apply],
+  );
+  const removeLine = useCallback((lineId: string) => setQuantity(lineId, 0), [setQuantity]);
+  const setGift = useCallback(
+    (isGift: boolean) => startTransition(async () => void apply(await setGiftAction(isGift))),
+    [apply],
+  );
+  const clear = useCallback(() => setCart(null), []);
+
+  const value = useMemo<CartState>(
+    () => ({
+      cart,
+      ready,
+      pending,
+      error,
+      count: cart?.count ?? 0,
+      addItems,
+      setQuantity,
+      removeLine,
+      setGift,
+      clear,
+      replace: setCart,
+    }),
+    [cart, ready, pending, error, addItems, setQuantity, removeLine, setGift, clear],
+  );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

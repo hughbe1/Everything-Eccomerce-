@@ -3,9 +3,6 @@
 // The server always re-runs these; the browser copy only gives faster feedback.
 
 export const MAX_QUANTITY_PER_LINE = 10;
-export const MAX_LINES = 20;
-
-export type CheckoutLineInput = { variantId: string; quantity: number; isGift?: boolean };
 
 export type AddressInput = {
   name: string;
@@ -15,20 +12,18 @@ export type AddressInput = {
   postcode: string;
 };
 
-export type CheckoutRequest = {
-  email: string;
-  address: AddressInput;
-  marketingConsent?: boolean;
-  lines: CheckoutLineInput[];
-};
-
 export type FieldName = "email" | "name" | "line1" | "line2" | "town" | "postcode";
 export type FieldErrors = Partial<Record<FieldName, string>>;
 
 // UK postcode shape (outward + inward code), plus the special GIR 0AA.
 const UK_POSTCODE = /^(GIR ?0AA|[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2})$/;
-// Jersey, Guernsey and the Isle of Man use UK-style postcodes but are not in the UK.
-const CROWN_DEPENDENCIES = /^(JE|GY|IM)\d/;
+// Jersey, Guernsey and the Isle of Man use UK-style postcodes. We deliver there (D-026); the backend has a
+// delivery zone for each, keyed by these ISO country codes.
+const CROWN_DEPENDENCIES: [RegExp, string, string][] = [
+  [/^JE\d/, "je", "Jersey"],
+  [/^GY\d/, "gg", "Guernsey"],
+  [/^IM\d/, "im", "Isle of Man"],
+];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** "sw1a1aa" -> "SW1A 1AA". Returns the trimmed upper-case input if it does not look like a postcode. */
@@ -42,11 +37,18 @@ export function postcodeError(raw: string): string | undefined {
   const pc = normalisePostcode(raw ?? "");
   if (!pc) return "Enter your postcode.";
   if (!UK_POSTCODE.test(pc)) return "Enter a UK postcode, like SW1A 1AA.";
-  if (CROWN_DEPENDENCIES.test(pc)) {
-    return "We can only deliver to UK addresses at the moment (not Jersey, Guernsey or the Isle of Man).";
-  }
   return undefined;
 }
+
+/** ISO country code and name for a valid postcode: gb, or je / gg / im for the Crown Dependencies. */
+export function countryForPostcode(raw: string): { code: string; name: string } {
+  const pc = normalisePostcode(raw ?? "");
+  for (const [re, code, name] of CROWN_DEPENDENCIES) if (re.test(pc)) return { code, name };
+  return { code: "gb", name: "United Kingdom" };
+}
+
+/** The dice roll covers UK delivery addresses only; island orders are excluded (content/policies/roll-a-6-terms). */
+export const DICE_COUNTRIES = ["gb"];
 
 function text(v: unknown): string {
   return typeof v === "string" ? v.trim() : "";

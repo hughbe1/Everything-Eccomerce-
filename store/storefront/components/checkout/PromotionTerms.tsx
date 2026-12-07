@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { brand } from "@/lib/brand";
+import { promotionTerms } from "@/lib/promotion";
 import styles from "./checkout.module.css";
 
 /** Significant terms of the dice-roll promotion (CAP 8.17), shown next to the checkout and pay buttons. */
@@ -11,7 +13,8 @@ export function PromotionTerms() {
         <path d="M2 9h14M9 6v10" />
       </svg>
       <p>
-        <b>{brand.promotion.short}</b> {brand.promotion.terms} The price is the same whether you roll or not.
+        <b>{brand.promotion.short}</b> {promotionTerms()} The price is the same whether you roll or not.{" "}
+        <Link href={brand.promotion.termsPath}>Full terms</Link>
       </p>
     </div>
   );

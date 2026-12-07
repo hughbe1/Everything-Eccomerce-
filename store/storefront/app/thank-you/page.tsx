@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { brand } from "@/lib/brand";
 import { formatPrice } from "@/lib/money";
-import { providerForReference } from "@/lib/payments";
+import { readOwnOrder } from "@/lib/cart-server";
 import { getDiceRoll } from "@/lib/payments/dice";
 import { DiceReveal } from "@/components/checkout/DiceReveal";
 import { ThankYouEffects } from "@/components/checkout/ThankYouEffects";
@@ -14,7 +14,7 @@ export const metadata = { title: "Thank you", robots: { index: false } };
 function Problem({ message }: { message: string }) {
   return (
     <div className={styles.empty}>
-      <h1>We couldn&rsquo;t confirm this order</h1>
+      <h1>We couldn&rsquo;t show this order</h1>
       <p>{message}</p>
       <p className={styles.sub}>
         If you&rsquo;ve paid, your confirmation email is the record of your order. Otherwise you can try again from your bag.
@@ -27,35 +27,36 @@ function Problem({ message }: { message: string }) {
 }
 
 async function Confirmation({ searchParams }: { searchParams: PageProps<"/thank-you">["searchParams"] }) {
-  const raw = (await searchParams).session_id;
-  const reference = typeof raw === "string" ? raw : "";
-  const provider = reference ? providerForReference(reference) : null;
-  if (!provider) return <Problem message="That order reference isn't valid." />;
+  const raw = (await searchParams).order;
+  const orderId = typeof raw === "string" ? raw : "";
+  const order = orderId ? await readOwnOrder(orderId) : null;
+  if (!order) return <Problem message="Order details are only shown in the browser that placed the order." />;
 
-  const result = await provider.confirm(reference);
-  if (result.status !== "paid") return <Problem message={result.message} />;
-  const { order } = result;
-  const dice = brand.promotion.enabled
-    ? await getDiceRoll(order.orderId, { itemTotalPence: order.subtotalPence })
-    : null;
+  const country = order.shipTo?.countryCode ?? "gb";
+  const diceEligible = brand.promotion.enabled && brand.promotion.countries.includes(country);
+  const dice = diceEligible ? await getDiceRoll(order.id, { itemTotalPence: order.itemTotalPence }) : null;
 
   return (
     <>
-      <ThankYouEffects order={order} />
-      <p className="eyebrow">Order confirmed</p>
+      <ThankYouEffects
+        order={order}
+        dice={dice?.roll ? { roll: dice.roll.roll, won: dice.roll.won, preview: dice.preview } : null}
+      />
+      <p className="eyebrow">Order confirmed{order.displayId ? ` · #${order.displayId}` : ""}</p>
       <h1 className={styles.pageTitle}>Thank you{order.shipTo?.name ? `, ${order.shipTo.name.split(" ")[0]}` : ""}.</h1>
-      {order.provider === "mock" && (
-        <p className={styles.previewBadge}>
-          Dev-only mock payment: no money was taken and no order was created. Set STRIPE_SECRET_KEY to use Stripe test mode.
-        </p>
-      )}
       <p className={styles.note}>
-        {order.email && order.provider !== "mock" ? `A confirmation is on its way to ${order.email}. ` : ""}
+        {order.email ? `A confirmation is on its way to ${order.email}. ` : ""}
         We dispatch in {brand.shipping.dispatchDays} by {brand.shipping.method}. You can cancel within {brand.returnsDays} days
         of delivery.
       </p>
 
       {dice && <DiceReveal result={dice} />}
+      {brand.promotion.enabled && !diceEligible && (
+        <p className={styles.note}>
+          Orders delivered to the Channel Islands or the Isle of Man aren&rsquo;t included in the dice roll (
+          <Link href={brand.promotion.termsPath}>terms</Link>).
+        </p>
+      )}
 
       <div className={styles.layout}>
         <section aria-labelledby="summary-title" className={styles.summary}>
@@ -66,27 +67,30 @@ async function Confirmation({ searchParams }: { searchParams: PageProps<"/thank-
             {order.lines.map((l, i) => (
               <li key={i}>
                 <span>
-                  {l.title}{" "}
-                  <span className={styles.sub}>
-                    · {l.variantTitle}
-                    {l.isGift ? " · Gift" : ""} · × {l.quantity}
-                  </span>
+                  {l.title} <span className={styles.sub}>· {l.variantTitle} · × {l.quantity}</span>
                 </span>
-                <span>{formatPrice(l.amountPence)}</span>
+                <span>{formatPrice(l.totalPence)}</span>
               </li>
             ))}
           </ul>
-          <Totals subtotalPence={order.subtotalPence} shippingPence={order.shippingPence} totalPence={order.totalPence} totalLabel="Total paid" />
+          <Totals
+            cart={{
+              itemSubtotalPence: order.itemSubtotalPence,
+              discountPence: order.discountPence,
+              shippingPence: order.shippingPence,
+              totalPence: order.totalPence,
+            }}
+            totalLabel="Total paid"
+          />
           {order.shipTo && (
             <p className={styles.sub}>
               Delivering to {order.shipTo.name}, {order.shipTo.town}, {order.shipTo.postcode}
             </p>
           )}
-          <p className={styles.sub}>Order reference: {order.orderId.slice(0, 32)}</p>
         </section>
       </div>
       <p>
-        <Link href="/" className="btn ghost">
+        <Link href="/shop" className="btn ghost">
           Continue shopping
         </Link>
       </p>

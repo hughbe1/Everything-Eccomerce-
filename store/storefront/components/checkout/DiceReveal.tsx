@@ -13,6 +13,15 @@ const PIPS: Record<number, number[]> = {
 };
 
 export function DiceReveal({ result }: { result: DiceRollResult }) {
+  if (!result.roll) {
+    return (
+      <section className={styles.dice} aria-labelledby="dice-title">
+        <p className="eyebrow">Your dice roll</p>
+        <h2 id="dice-title">Your roll is on its way.</h2>
+        <p className={styles.sub}>We roll once your payment has fully cleared. The result will be in your confirmation email.</p>
+      </section>
+    );
+  }
   const { roll, preview } = result;
   return (
     <section className={styles.dice} aria-labelledby="dice-title">
