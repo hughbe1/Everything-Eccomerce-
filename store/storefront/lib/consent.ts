@@ -3,7 +3,9 @@
 // The choice is kept in one first-party cookie, CONSENT_COOKIE, which is strictly necessary to remember it.
 // Categories: analytics (dataLayer consumers such as a tag manager) and advertising (Meta Pixel, TikTok Pixel).
 
-export const CONSENT_COOKIE = "ef_consent";
+import { CONSENT_COOKIE } from "@/lib/consent-names";
+
+export { CONSENT_COOKIE };
 export const CONSENT_DAYS = 180;
 const VERSION = "1";
 
