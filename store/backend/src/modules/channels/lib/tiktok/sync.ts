@@ -42,12 +42,12 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
   async function channelInfo() {
     const { data } = await query.graph({
       entity: "sales_channel",
-      fields: ["id", "name", "stock_locations.id"],
+      fields: ["id", "name", "is_disabled", "stock_locations.id"],
       filters: { name: config.channel },
     })
     const channel = data[0] as any
     if (!channel) throw new Error(`Sales channel "${config.channel}" missing (run the seed)`)
-    return { id: channel.id as string, locationId: channel.stock_locations?.[0]?.id as string | undefined }
+    return { id: channel.id as string, disabled: !!channel.is_disabled, locationId: channel.stock_locations?.[0]?.id as string | undefined }
   }
 
   async function variantsBySku(): Promise<Map<string, VariantRef>> {
@@ -61,6 +61,15 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
       for (const v of p.variants ?? []) if (v.sku) map.set(v.sku, { id: v.id, title: `${p.title} (${v.title})` })
     }
     return map
+  }
+
+  /** Our delivery option for the buyer's country, so the order can be fulfilled in Admin like any other. */
+  async function shippingOptionFor(country: string): Promise<string | undefined> {
+    const { data } = await query.graph({
+      entity: "shipping_option",
+      fields: ["id", "service_zone.geo_zones.country_code"],
+    })
+    return (data as any[]).find((o) => (o.service_zone?.geo_zones ?? []).some((g: any) => g.country_code === country))?.id
   }
 
   async function reserveStock(orderId: string, locationId: string | undefined) {
@@ -125,6 +134,12 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
 
     try {
       const ch = await channelInfo()
+      if (ch.disabled) {
+        // The channel is switched on by the owner once the connection is tested (owner checklist step 5).
+        await service.updateTikTokShopOrders({ id: row.id, state: "failed", hold_reason: "channel disabled" })
+        await alert("channel_disabled", config.channel, `TikTok Shop orders are waiting: enable the "${config.channel}" sales channel in Admin.`)
+        return { order: order.id, result: "failed", reason: "channel disabled" }
+      }
       const [region] = await container.resolve(Modules.REGION).listRegions({ name: REGION_NAME })
       const { result: created } = await createOrderWorkflow(container).run({
         input: {
@@ -143,7 +158,9 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
             title: l.title,
             metadata: { seller_sku: l.seller_sku, tiktok_line_item_ids: l.tiktok_line_item_ids },
           })),
-          shipping_methods: [{ name: "TikTok Shop delivery", amount: plan.shipping_amount, data: {} }],
+          shipping_methods: [
+            { name: "TikTok Shop delivery", amount: plan.shipping_amount, shipping_option_id: await shippingOptionFor(plan.address.country_code), data: {} },
+          ],
           // Paid outside Medusa: TikTok collects and pays out. Recorded as a transaction so the order shows as paid.
           transactions: [{ amount: plan.total, currency_code: plan.currency_code, reference: "tiktok_shop", reference_id: order.id }],
           metadata: plan.metadata,
@@ -154,7 +171,7 @@ export function connector(container: MedusaContainer, deps: SyncDeps = {}) {
       return { order: order.id, result: "import", medusa_order_id: created.id }
     } catch (e: any) {
       await service.updateTikTokShopOrders({ id: row.id, state: "failed", hold_reason: e.message })
-      await alert("import_failed", order.id, `Import failed: ${e.message} (e.g. not enough stock). Retried on the next run.`)
+      await alert("import_failed", order.id, `Import failed: ${e.message} (often: not enough stock in Medusa). Retried on the next run.`)
       return { order: order.id, result: "failed", reason: e.message }
     }
   }
