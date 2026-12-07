@@ -18,7 +18,7 @@
     "content:posted": "node src/cli/content.ts posted",
     "content:week": "node src/cli/content.ts week",
     "weekly": "node src/cli/products.ts score && node src/cli/content.ts week",
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {

@@ -56,6 +56,7 @@ export async function generateWeek(args: {
     const product = productFacts(store, book, handle ?? null)
     for (const hook of pick.hooks) {
       for (const channel of channels) {
+        if (channel === "tiktok-shop" && /roll|dice/i.test(pick.angle.name)) continue // D-031: no dice on TikTok Shop
         const presenter = choosePresenter(hook, channel)
         const item: ContentItem = {
           id: `${week}-${store.id}-${channel}-${pick.angle.id}-${hook.id}`.toLowerCase(),

@@ -58,6 +58,7 @@ export class MedusaAdmin {
   /** The only place requests leave this module. Enforces the safety rail. */
   private async request(method: "GET" | "POST", path: string, body?: unknown): Promise<any> {
     const bare = path.split("?")[0]
+    if (method !== "GET" && method !== "POST") throw new SafetyError(`Refused: ${method} is never allowed (automation doesn't delete or replace anything)`)
     if (!bare.startsWith("/admin/")) throw new SafetyError(`Refused: ${path} is not an Admin API path`)
     if (method === "POST") {
       if (bare !== "/admin/products") throw new SafetyError(`Refused: automation may only create products (POST /admin/products), not ${method} ${bare}`)
