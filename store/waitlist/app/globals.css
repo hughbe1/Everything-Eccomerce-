@@ -110,6 +110,7 @@ section.page { padding: clamp(40px, 7vw, 88px) 0; }
 .wl .done h3 { font-size: 1.2rem; margin-bottom: 6px; }
 .wl .linkbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .hero .wl input[type="email"] { border-color: #F6F3EE; background: #F6F3EE; color: #1F1D1B; }
+.hero .wl .btn { background: #1F1D1B; color: #FFFFFF; border-color: #1F1D1B; }
 .hero .wl .consent input { accent-color: #F6F3EE; }
 .hero .wl .msg.err { color: #F2C4B6; }
 @media (max-width: 420px) { .wl .row { flex-direction: column; } .wl input[type="email"] { border-right: 1px solid; } .wl .btn { width: 100%; } }
