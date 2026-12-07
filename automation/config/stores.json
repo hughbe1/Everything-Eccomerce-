@@ -1,0 +1,46 @@
+{
+  "_readme": "One entry per store. The pipeline reads everything store-specific from here, so a new niche is a new entry (plus a sales channel in Medusa). Paths are relative to the repo root.",
+  "sleep": {
+    "name": "Sleep",
+    "sales_channel": "sleep",
+    "marketplace_channels": ["sleep-tiktok-shop"],
+    "pillar": "rest",
+    "sku_prefix": "SLP",
+    "currency": "gbp",
+    "brand_default": "Evenfall",
+    "dice_roll": true,
+    "catalogue_file": "store/backend/data/sleep-products.json",
+    "copy_dir": "content/products",
+    "listings_file": "content/marketplace/listings.md",
+    "angles_file": "stores/sleep/angles.md",
+    "content": {
+      "_readme": "Which angles from angles_file lead each week. Evergreen angles run every week; seasonal ones only inside their window (MM-DD, inclusive). Source: the priority order in stores/sleep/angles.md (2026-12-04).",
+      "evergreen": ["A6", "A7"],
+      "seasonal": [
+        { "angle": "A5", "from": "12-27", "to": "01-31", "why": "January sleep reset" },
+        { "angle": "A2", "from": "01-20", "to": "02-14", "why": "Valentine's Day 14 Feb" },
+        { "angle": "A2", "from": "02-15", "to": "03-07", "why": "Mothering Sunday 7 Mar 2027" },
+        { "angle": "A4", "from": "05-01", "to": "08-31", "why": "Summer, hot sleepers" }
+      ],
+      "fallback": ["A3", "A1"],
+      "angles_per_week": 3,
+      "hooks_per_angle": 2,
+      "location": "a calm bedroom in warm neutral tones, made bed with plain linen, soft daylight from a window on the left"
+    }
+  },
+  "studio": {
+    "name": "Studio",
+    "sales_channel": "studio",
+    "marketplace_channels": [],
+    "pillar": "movement",
+    "sku_prefix": "STU",
+    "currency": "gbp",
+    "brand_default": "Studio",
+    "dice_roll": false,
+    "catalogue_file": null,
+    "copy_dir": "content/products",
+    "listings_file": null,
+    "angles_file": null,
+    "content": { "evergreen": [], "seasonal": [], "fallback": [], "angles_per_week": 3, "hooks_per_angle": 2, "location": "a bright pilates studio with a wooden floor, plain walls" }
+  }
+}
