@@ -12,6 +12,7 @@
     "settings:apply": "medusa exec ./src/scripts/apply-settings.ts",
     "admin:create": "node scripts/create-admin.mjs",
     "keys": "medusa exec ./src/scripts/print-keys.ts",
+    "dice:audit": "medusa exec ./src/modules/dice-roll/scripts/audit.ts",
     "setup": "npm run env:init && npm run db:migrate && npm run seed && npm run admin:create",
     "local": "npm run setup && npm run dev",
     "db:reset": "node scripts/reset-db.mjs && npm run setup",
@@ -24,6 +25,7 @@
     "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit --passWithNoTests"
   },
   "dependencies": {
+    "@easypayment/medusa-payment-paypal": "1.3.17",
     "@medusajs/admin-sdk": "2.23.2",
     "@medusajs/cli": "2.23.2",
     "@medusajs/framework": "2.23.2",
