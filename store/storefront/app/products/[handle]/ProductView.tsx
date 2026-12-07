@@ -2,8 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProduct } from "@/lib/catalog";
-import { ProductBuyBox } from "@/components/product/ProductBuyBox";
+import { brand } from "@/lib/brand";
+import { getProduct, type Product } from "@/lib/catalog";
+import { ProductBuyBox, type AddonVariants } from "@/components/product/ProductBuyBox";
 import { ProductAccordions, ProductSpecs } from "@/components/product/ProductDetails";
 import { ProductJsonLd } from "@/components/product/ProductJsonLd";
 import styles from "@/components/product/product.module.css";
@@ -12,6 +13,7 @@ export async function ProductView({ params }: { params: PageProps<"/products/[ha
   const { handle } = await params;
   const product = await getProduct(handle);
   if (!product) notFound();
+  const addon = await addonVariants(product);
 
   return (
     <>
@@ -35,6 +37,7 @@ export async function ProductView({ params }: { params: PageProps<"/products/[ha
         </div>
 
         <div className={styles.buy}>
+          {product.tag && <span className="tag">{product.tag}</span>}
           <h1>{product.title}</h1>
           <p className={styles.sub}>{product.subtitle}</p>
           {product.includes && (
@@ -44,11 +47,22 @@ export async function ProductView({ params }: { params: PageProps<"/products/[ha
               ))}
             </ul>
           )}
-          <ProductBuyBox product={product} />
+          <ProductBuyBox product={product} addon={addon} />
           <ProductSpecs product={product} />
           <ProductAccordions product={product} />
         </div>
       </div>
     </>
+  );
+}
+
+/** For the set only: the matching single pillowcase per colour and size, for the £29 add-on (D-024). */
+async function addonVariants(product: Product): Promise<AddonVariants | undefined> {
+  const offer = brand.offers.addonPillowcase;
+  if (!offer.enabled || product.handle !== offer.setHandle) return undefined;
+  const pillowcase = await getProduct(offer.pillowcaseHandle);
+  if (!pillowcase) return undefined;
+  return Object.fromEntries(
+    pillowcase.variants.filter((v) => v.inStock).map((v) => [`${v.options["Colour"]}|${v.options["Pillow size"]}`, v.id]),
   );
 }

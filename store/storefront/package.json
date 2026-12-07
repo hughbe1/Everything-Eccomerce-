@@ -7,13 +7,20 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "npm run content && next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.mts",
+    "content": "node scripts/sync-content.mjs",
+    "predev": "npm run content",
+    "prebuild": "npm run content"
   },
   "dependencies": {
+    "@stripe/react-stripe-js": "^3.10.0",
+    "@stripe/stripe-js": "^7.9.0",
+    "marked": "^15.0.12",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "stripe": "^23.2.0"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",

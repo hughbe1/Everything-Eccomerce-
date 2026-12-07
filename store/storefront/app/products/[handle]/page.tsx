@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getProduct, listProducts } from "@/lib/catalog";
-import { siteUrl } from "@/components/product/ProductJsonLd";
+import { siteUrl } from "@/lib/site";
 import styles from "@/components/product/product.module.css";
 import { ProductView } from "./ProductView";
 
 export async function generateStaticParams() {
-  return (await listProducts()).map((p) => ({ handle: p.handle }));
+  const handles = (await listProducts()).map((p) => ({ handle: p.handle }));
+  // Cache Components needs at least one param; without a backend (CI) this placeholder renders the 404 page.
+  return handles.length ? handles : [{ handle: "silk-sleep-set" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/products/[handle]">): Promise<Metadata> {
