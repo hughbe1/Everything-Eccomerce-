@@ -17,26 +17,10 @@ import {
 } from "@/lib/cart-server";
 import type { CartView } from "@/lib/cart-types";
 import { MedusaError } from "@/lib/medusa";
+import { availablePaymentMethods, type PaymentMethod } from "@/lib/payment-methods";
 import { countryForPostcode, normalisePostcode, validateContactAndAddress, type FieldErrors } from "@/lib/payments/validation";
 
-export type PaymentMethod = "card" | "test";
-
-export async function availablePaymentMethods(): Promise<PaymentMethod[]> {
-  try {
-    const ids = await paymentProviders();
-    const methods: PaymentMethod[] = [];
-    if (ids.some((id) => id.startsWith("pp_stripe")) && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) methods.push("card");
-    if (ids.includes("pp_system_default") && testOrdersAllowed()) methods.push("test");
-    return methods;
-  } catch (e) {
-    console.error("[checkout] providers", e);
-    return [];
-  }
-}
-
-function testOrdersAllowed(): boolean {
-  return process.env.NODE_ENV !== "production" || process.env.ALLOW_TEST_ORDERS === "true";
-}
+export type { PaymentMethod };
 
 export type PrepareInput = {
   email: string;

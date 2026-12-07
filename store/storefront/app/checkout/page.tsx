@@ -1,7 +1,7 @@
 import { CheckoutForm } from "@/components/checkout/CheckoutForm";
 import styles from "@/components/checkout/checkout.module.css";
 import { Suspense } from "react";
-import { availablePaymentMethods } from "@/lib/actions/checkout";
+import { availablePaymentMethods } from "@/lib/payment-methods";
 
 export const metadata = { title: "Checkout", robots: { index: false } };
 

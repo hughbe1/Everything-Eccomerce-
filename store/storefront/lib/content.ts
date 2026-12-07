@@ -3,8 +3,6 @@
 // from brand config / env. Unfilled placeholders show as a visible "[to be confirmed: …]" marker; with
 // CONTENT_STRICT=true (the launch build) any unfilled placeholder fails the build instead.
 import "server-only";
-import { readFile, readdir } from "node:fs/promises";
-import path from "node:path";
 import { marked } from "marked";
 import { cacheLife } from "next/cache";
 import { brand } from "@/lib/brand";
@@ -12,6 +10,8 @@ import { CART_COOKIE, CART_COOKIE_DAYS } from "@/lib/cart-server";
 import { CONSENT_COOKIE } from "@/lib/consent-names";
 import { ukDate } from "@/lib/promotion";
 import { siteOrigin } from "@/lib/site";
+// Written by scripts/sync-content.mjs (runs before dev/build/typecheck) from the repo-root content/ folder.
+import bundled from "@/generated/content.json";
 
 export type ContentSection = "policies" | "pages";
 
@@ -25,10 +25,7 @@ export type ContentDoc = {
   unfilled: string[];
 };
 
-/** content/ sits at the repo root (two levels up). CONTENT_DIR overrides it for other layouts. */
-function contentDir(): string {
-  return process.env.CONTENT_DIR ?? path.join(process.cwd(), "..", "..", "content");
-}
+const files = bundled as Record<ContentSection, Record<string, string>>;
 
 const env = (k: string) => process.env[k]?.trim() || null;
 
@@ -88,7 +85,7 @@ function fill(text: string, unfilled: Set<string>, asHtml: boolean): string {
 }
 
 async function load(section: ContentSection, file: string): Promise<ContentDoc | null> {
-  const raw = await readFile(path.join(contentDir(), section, file), "utf8");
+  const raw = files[section][file];
   const { meta, body } = parse(raw);
   if (meta.internal === "true") return null;
   const unfilled = new Set<string>();
@@ -114,14 +111,7 @@ async function load(section: ContentSection, file: string): Promise<ContentDoc |
 export async function listContent(section: ContentSection): Promise<ContentDoc[]> {
   "use cache";
   cacheLife("max");
-  let files: string[];
-  try {
-    files = (await readdir(path.join(contentDir(), section))).filter((f) => f.endsWith(".md")).sort();
-  } catch {
-    console.warn(`[content] ${section}: content/ folder not found (set CONTENT_DIR).`);
-    return [];
-  }
-  const docs = await Promise.all(files.map((f) => load(section, f)));
+  const docs = await Promise.all(Object.keys(files[section]).sort().map((f) => load(section, f)));
   return docs.filter((d): d is ContentDoc => d !== null);
 }
 

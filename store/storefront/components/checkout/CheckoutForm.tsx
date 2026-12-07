@@ -4,13 +4,15 @@
 // loaded only after the details step so the page stays light. Totals always come from Medusa.
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { brand } from "@/lib/brand";
 import { useCart } from "@/lib/cart";
 import { getConsent } from "@/lib/consent";
 import { formatPrice } from "@/lib/money";
 import { pounds, track } from "@/lib/analytics";
-import { completeCheckoutAction, prepareCheckoutAction, type PaymentMethod } from "@/lib/actions/checkout";
+import { completeCheckoutAction, prepareCheckoutAction } from "@/lib/actions/checkout";
+import type { PaymentMethod } from "@/lib/payment-methods";
 import type { CartView } from "@/lib/cart-types";
 import {
   countryForPostcode,
@@ -79,6 +81,7 @@ type Step = { kind: "details" } | { kind: "pay"; clientSecret: string; cart: Car
 
 export function CheckoutForm({ methods, stripeKey }: { methods: PaymentMethod[]; stripeKey: string | null }) {
   const { cart, ready, replace, clear } = useCart();
+  const router = useRouter();
   const [values, setValues] = useState<Values>(EMPTY);
   const [marketing, setMarketing] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -135,7 +138,7 @@ export function CheckoutForm({ methods, stripeKey }: { methods: PaymentMethod[];
     const done = await completeCheckoutAction();
     if (done.ok) {
       clear();
-      window.location.assign(`/thank-you?order=${encodeURIComponent(done.orderId)}`);
+      router.push(`/thank-you?order=${encodeURIComponent(done.orderId)}`);
       return true;
     }
     setFormError(done.error);

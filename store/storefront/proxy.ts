@@ -1,9 +1,8 @@
 // Real 404 status for unknown product handles. With Cache Components a page streams before it can call
 // notFound(), so the status would stay 200 (Next 16 docs: not-found.md). This proxy asks Medusa first and
 // rewrites unknown handles with a 404 status; the page then renders the normal not-found UI.
-import { readdir } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
+import bundled from "@/generated/content.json";
 
 const TTL_MS = 5 * 60_000;
 let productCache: { handles: Set<string>; at: number } | null = null;
@@ -27,28 +26,21 @@ async function knownHandles(): Promise<Set<string> | null> {
   }
 }
 
-// Policy and page slugs = markdown file names in content/ (A7 keeps slug == file name).
-let contentSlugs: Record<string, Set<string>> | null = null;
-async function knownContent(section: string): Promise<Set<string> | null> {
-  if (!contentSlugs) {
-    try {
-      const dir = process.env.CONTENT_DIR ?? path.join(process.cwd(), "..", "..", "content");
-      const read = async (s: string) => new Set((await readdir(path.join(dir, s))).map((f) => f.replace(/\.md$/, "")));
-      contentSlugs = { policies: await read("policies"), pages: await read("pages") };
-    } catch {
-      return null;
-    }
-  }
-  return contentSlugs[section] ?? null;
-}
+// Policy and page slugs = markdown file names in content/ (A7 keeps slug == file name; bundled at build time).
+const contentSlugs: Record<string, Set<string>> = Object.fromEntries(
+  Object.entries(bundled as Record<string, Record<string, string>>).map(([section, files]) => [
+    section,
+    new Set(Object.keys(files).map((f) => f.replace(/\.md$/, ""))),
+  ]),
+);
 
 export async function proxy(request: NextRequest) {
   if (request.method !== "GET") return NextResponse.next();
   const [, section, rawSlug = ""] = request.nextUrl.pathname.split("/");
   const slug = decodeURIComponent(rawSlug);
-  const known = section === "products" ? await knownHandles() : await knownContent(section);
+  const known = section === "products" ? await knownHandles() : (contentSlugs[section] ?? null);
   if (known && !known.has(slug)) {
-    return NextResponse.rewrite(new URL(`/${section}/__not-found__`, request.url), { status: 404 });
+    return NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
   }
   return NextResponse.next();
 }
