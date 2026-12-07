@@ -1,0 +1,9 @@
+{
+  "_note": "A paid order containing a SKU that isn't in Medusa: must be held, never guessed.",
+  "id": "576461413038785999",
+  "status": "AWAITING_SHIPMENT",
+  "update_time": 1765066000,
+  "payment": { "currency": "GBP", "shipping_fee": "3.95", "total_amount": "42.95" },
+  "recipient_address": { "name": "Test Buyer", "address_line1": "1 Test Street", "postal_code": "SW1A 1AA", "region_code": "GB" },
+  "line_items": [ { "id": "li-9", "seller_sku": "SLP-CASE-TEAL-STAN", "product_name": "Old listing", "sale_price": "39.00", "currency": "GBP" } ]
+}
