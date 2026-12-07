@@ -30,7 +30,8 @@ export const PRODUCT_FIELDS = [
   "variants.calculated_price.*",
 ]
 
-export type LoadedProduct = FeedProduct & { id: string; variants: (FeedProduct["variants"][number] & { id: string })[] }
+type LoadedVariant = FeedProduct["variants"][number] & { id: string; weight?: number | null }
+export type LoadedProduct = Omit<FeedProduct, "variants"> & { id: string; variants: LoadedVariant[] }
 
 export async function loadChannelProducts(container: MedusaContainer, channelName: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
@@ -47,7 +48,7 @@ export async function loadChannelProducts(container: MedusaContainer, channelNam
       variants: { calculated_price: QueryContext({ region_id: region.id, currency_code: region.currency_code }) },
     },
   })
-  const products = feedableProducts(data as unknown as FeedProduct[], channelName) as LoadedProduct[]
+  const products = feedableProducts(data as unknown as FeedProduct[], channelName) as unknown as LoadedProduct[]
 
   const variantIds = products.flatMap((p) => p.variants.map((v) => v.id))
   const availability = variantIds.length
