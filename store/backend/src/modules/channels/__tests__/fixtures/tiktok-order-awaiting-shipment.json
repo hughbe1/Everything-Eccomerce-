@@ -1,0 +1,28 @@
+{
+  "_note": "Recorded shape of a 202309 Get Order Detail order (made-up ids and person, fake address). One line item per unit.",
+  "id": "576461413038785752",
+  "status": "AWAITING_SHIPMENT",
+  "create_time": 1765065600,
+  "update_time": 1765065900,
+  "buyer_email": "v2abc123@scs2.tiktok.com",
+  "buyer_message": "",
+  "payment": { "currency": "GBP", "sub_total": "108.00", "shipping_fee": "0.00", "seller_discount": "0.00", "platform_discount": "0.00", "total_amount": "108.00" },
+  "recipient_address": {
+    "name": "Test Buyer",
+    "phone_number": "(+44)7700900123",
+    "address_line1": "1 Test Street",
+    "address_line2": "",
+    "postal_code": "SW1A 1AA",
+    "region_code": "GB",
+    "district_info": [
+      { "address_level_name": "Country", "address_name": "United Kingdom" },
+      { "address_level_name": "County", "address_name": "Greater London" },
+      { "address_level_name": "Post Town", "address_name": "London" }
+    ]
+  },
+  "line_items": [
+    { "id": "li-1", "sku_id": "1729-1", "product_id": "1729", "seller_sku": "SLP-CASE-MIST-STAN", "product_name": "Evenfall 22 Momme Mulberry Silk Pillowcase, Zip", "original_price": "39.00", "sale_price": "39.00", "currency": "GBP" },
+    { "id": "li-2", "sku_id": "1729-1", "product_id": "1729", "seller_sku": "SLP-CASE-MIST-STAN", "product_name": "Evenfall 22 Momme Mulberry Silk Pillowcase, Zip", "original_price": "39.00", "sale_price": "39.00", "currency": "GBP" },
+    { "id": "li-3", "sku_id": "1730-1", "product_id": "1730", "seller_sku": "SLP-MASK-MIDN", "product_name": "Evenfall Contoured Mulberry Silk Eye Mask", "original_price": "24.00", "sale_price": "30.00", "currency": "GBP" }
+  ]
+}

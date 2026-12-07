@@ -43,6 +43,9 @@ module.exports = defineConfig({
   },
   modules: [
     ...redisModules,
+    // Channels (agent A10): TikTok Shop sync tables, ad-event log and alerts. Always registered so
+    // its tables exist; every connector inside stays off until its env flag + credentials are set.
+    { resolve: "./src/modules/channels" },
     {
       resolve: "@medusajs/medusa/payment",
       options: {
