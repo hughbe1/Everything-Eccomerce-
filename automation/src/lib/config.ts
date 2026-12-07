@@ -24,6 +24,8 @@ export type StoreConfig = {
     angles_per_week: number
     hooks_per_angle: number
     location: string
+    channels: ("tiktok" | "reels" | "tiktok-shop")[]
+    angle_products: Record<string, string | null>
   }
 }
 
