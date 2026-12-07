@@ -36,8 +36,16 @@ comment on table marketing.waitlist is
 
 -- Lock it down: no public access. The service role bypasses RLS; anon/authenticated get nothing.
 alter table marketing.waitlist enable row level security;
-revoke all on schema marketing from anon, authenticated;
-revoke all on marketing.waitlist from anon, authenticated;
 
-grant usage on schema marketing to service_role;
-grant select, insert, update on marketing.waitlist to service_role;
+-- Supabase roles only exist on Supabase; skip quietly on plain local Postgres.
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    revoke all on schema marketing from anon, authenticated;
+    revoke all on marketing.waitlist from anon, authenticated;
+  end if;
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant usage on schema marketing to service_role;
+    grant select, insert, update on marketing.waitlist to service_role;
+  end if;
+end $$;
